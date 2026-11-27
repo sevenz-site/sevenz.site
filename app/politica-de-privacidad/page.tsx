@@ -32,9 +32,10 @@ export default function PoliticaDePrivacidadPage() {
       // The day this text is PUBLISHED, not the day it was written: owner's decision of
       // 2026-11-09, after the date sat on 2 November through four later changes. Changed for
       // dashboard v0.14.0 (the catalogue's WhatsApp button and extra link), written on
-      // 2026-11-26 for a launch that night; if the release ships on another day, change it on
-      // the release branch before publishing.
-      updated="26 noviembre 2026"
+      // 2026-11-26 for a launch that night. It did not ship that day: moved to 27 November on
+      // 2026-11-27, the planned launch day (owner: «ponlo en la política a la fecha del día
+      // que salga»). If the release ships on another day, change it again before publishing.
+      updated="27 noviembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación
