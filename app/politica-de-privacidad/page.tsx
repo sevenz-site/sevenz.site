@@ -655,10 +655,16 @@ export default function PoliticaDePrivacidadPage() {
         desactivación se anota junto a él, con su propia fecha, en vez de reemplazarlo.
       </p>
       <p>
-        El Comercio puede solicitar en cualquier momento que se borren sus datos, escribiendo a{" "}
-        <a href="mailto:sevenz.mvp@gmail.com">sevenz.mvp@gmail.com</a>. Atenderemos esa solicitud
-        salvo que exista una obligación legal de conservar algún dato concreto, y en ese caso le
-        diremos cuál y por cuánto tiempo.
+        El Comercio puede solicitar en cualquier momento que se borre su cuenta y sus datos: desde
+        la app, en Mi negocio, con <strong>«Eliminar mi cuenta»</strong>; sin la app, en{" "}
+        <a href="/eliminar-cuenta">sevenz.site/eliminar-cuenta</a>; o escribiendo a{" "}
+        <a href="mailto:sevenz.mvp@gmail.com">sevenz.mvp@gmail.com</a>. En los dos primeros casos se
+        confirma con un código que enviamos a su correo. La cuenta se elimina{" "}
+        <strong>30 días después</strong> de la solicitud, y hasta entonces puede cancelarla desde Mi
+        negocio. Atenderemos la solicitud salvo que exista una obligación legal de conservar algún
+        dato concreto, y en ese caso le diremos cuál y por cuánto tiempo. Al eliminarla conservamos
+        el registro del consentimiento de WhatsApp descrito arriba y una constancia de que la cuenta
+        se eliminó y en qué fecha.
       </p>
 
       <h2>8. Derechos de los titulares</h2>
@@ -691,8 +697,10 @@ export default function PoliticaDePrivacidadPage() {
         contacto, el Comercio involucrado y una descripción de la solicitud.
       </p>
       <p>
-        <strong>Para el Comercio:</strong> puede ejercer estos derechos desde la configuración de
-        su cuenta o escribiendo a <a href="mailto:sevenz.mvp@gmail.com">sevenz.mvp@gmail.com</a>.
+        <strong>Para el Comercio:</strong> puede corregir sus datos y pedir que se elimine su
+        cuenta desde Mi negocio, en la app. La eliminación también puede pedirse sin la app en{" "}
+        <a href="/eliminar-cuenta">sevenz.site/eliminar-cuenta</a>. Para lo demás, o si lo
+        prefiere, puede escribir a <a href="mailto:sevenz.mvp@gmail.com">sevenz.mvp@gmail.com</a>.
       </p>
       <p>
         En Colombia, la Superintendencia de Industria y Comercio es la autoridad de vigilancia en
