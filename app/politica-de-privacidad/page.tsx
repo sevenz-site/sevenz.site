@@ -34,8 +34,10 @@ export default function PoliticaDePrivacidadPage() {
       // dashboard v0.14.0 (the catalogue's WhatsApp button and extra link), written on
       // 2026-11-26 for a launch that night. It did not ship that day: moved to 27 November on
       // 2026-11-27, the planned launch day (owner: «ponlo en la política a la fecha del día
-      // que salga»). If the release ships on another day, change it again before publishing.
-      updated="27 noviembre 2026"
+      // que salga»). It did not ship on the 27th either: moved to 28 November on 2026-11-28,
+      // with the launch set for that night (owner: «Sí, esta noche»). If the release ships on
+      // another day, change it again before publishing.
+      updated="28 noviembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación

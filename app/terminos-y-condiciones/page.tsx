@@ -34,9 +34,10 @@ export default function TerminosYCondicionesPage() {
       // The day this text is PUBLISHED, same rule as the Política de privacidad (owner's
       // decision of 2026-11-09). Section 5 bis changes with dashboard v0.14.0 (the catalogue's
       // extra link and WhatsApp button), written on 2026-11-26 for a launch that night. It did
-      // not ship that day: moved to 27 November on 2026-11-27, the planned launch day. If the
-      // release goes out on another day, change it again before publishing.
-      updated="27 noviembre 2026"
+      // not ship that day: moved to 27 November on 2026-11-27, the planned launch day. Nor on
+      // the 27th: moved to 28 November on 2026-11-28, with the launch set for that night. If
+      // the release goes out on another day, change it again before publishing.
+      updated="28 noviembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra actualmente en fase de
