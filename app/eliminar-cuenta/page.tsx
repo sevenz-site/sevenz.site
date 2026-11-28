@@ -26,7 +26,7 @@ export default function EliminarCuentaPage() {
   return (
     <LegalLayout eyebrow="Tu cuenta" title="Eliminar tu cuenta de Sevenz" updated="28 noviembre 2026">
       <p>
-        Puedes pedir que borremos tu cuenta y todos sus datos: tu negocio, tus clientes, tus productos y tu historial.
+        Puedes pedir que borremos tu cuenta y los datos de tu negocio: tus clientes, tus productos y tu historial.
       </p>
 
       <h2>Desde la app</h2>
@@ -54,13 +54,16 @@ export default function EliminarCuentaPage() {
       <h2>Qué pasa después</h2>
       <p>
         Tienes <strong>30 días para arrepentirte</strong>: entra a tu cuenta y cancélalo desde Mi negocio. Hasta ese día
-        puedes seguir usándola con normalidad. Pasados los 30 días se borra todo y no se puede recuperar, y los enlaces
-        de saldo y el catálogo que compartiste con tus clientes dejan de funcionar.
+        puedes seguir usándola con normalidad. Pasados los 30 días se borran tu acceso, tus clientes, tu historial, tus
+        productos, tu catálogo y tus fotos, y no se pueden recuperar. Los enlaces de saldo y el catálogo que compartiste
+        con tus clientes dejan de funcionar.
       </p>
+      {/* What stays: owner's decision of 2026-11-28 (dashboard migration 229), the account record
+          kept in Sevenz's admin «para trazar el historial», and payments with their receipts. */}
       <p>
-        Solo conservamos lo que la ley o WhatsApp nos obligan a guardar, como el registro de tu permiso para recibir
-        mensajes, y un registro de que la cuenta se eliminó y en qué fecha. Lo explica la{" "}
-        <a href="/politica-de-privacidad">Política de Privacidad</a>.
+        Conservamos los datos de tu cuenta (nombre del negocio, correo, teléfono y país), los pagos de tu plan con sus
+        comprobantes, el registro de seguridad y tu permiso para recibir WhatsApp, para nuestra contabilidad y para el
+        historial de la cuenta. Lo explica la <a href="/politica-de-privacidad">Política de Privacidad</a>.
       </p>
     </LegalLayout>
   );

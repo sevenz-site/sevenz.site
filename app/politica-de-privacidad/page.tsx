@@ -661,10 +661,13 @@ export default function PoliticaDePrivacidadPage() {
         <a href="mailto:sevenz.mvp@gmail.com">sevenz.mvp@gmail.com</a>. En los dos primeros casos se
         confirma con un código que enviamos a su correo. La cuenta se elimina{" "}
         <strong>30 días después</strong> de la solicitud, y hasta entonces puede cancelarla desde Mi
-        negocio. Atenderemos la solicitud salvo que exista una obligación legal de conservar algún
-        dato concreto, y en ese caso le diremos cuál y por cuánto tiempo. Al eliminarla conservamos
-        el registro del consentimiento de WhatsApp descrito arriba y una constancia de que la cuenta
-        se eliminó y en qué fecha.
+        negocio. Al eliminarla se borran su acceso, sus clientes, su historial, sus productos, su
+        catálogo, sus pedidos, sus fotos y sus archivos. Conservamos, para la contabilidad de
+        Sevenz y el historial de la cuenta, los datos de la cuenta (nombre del negocio, correo, teléfono,
+        país y fechas), el historial de su plan y de sus pagos con sus comprobantes, el registro de
+        seguridad de la cuenta, el registro del consentimiento de WhatsApp descrito arriba y una
+        constancia de que la cuenta se eliminó y en qué fecha. Si existiera otra obligación legal de
+        conservar algún dato concreto, se lo diremos, con cuál y por cuánto tiempo.
       </p>
 
       <h2>8. Derechos de los titulares</h2>
