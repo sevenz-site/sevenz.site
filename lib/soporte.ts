@@ -76,7 +76,13 @@ export const TEMAS: Tema[] = [
         imagen: "registrar-un-fiado/4",
       },
       { texto: "Pulsa [[Ver carrito]].", imagen: "registrar-un-fiado/5" },
-      { texto: "En [[2/4 Carrito]] revisa las cantidades y pulsa [[Ir a pago]].", imagen: "registrar-un-fiado/6" },
+      {
+        // v0.14.0: «Agregar más productos» above the lines, and «Editar» on every line (until
+        // then only on a product created in that sale). Owner's requests of 2026-11-26.
+        texto: "En [[2/4 Carrito]] revisa las cantidades y pulsa [[Ir a pago]].",
+        pista: "Si falta algo, pulsa [[Agregar más productos]] y vuelves a la lista. Con [[Editar]] corriges el nombre o el precio de un producto sin salir de la venta.",
+        imagen: "registrar-un-fiado/6",
+      },
       {
         texto: "En [[3/4 Pago]] hay una tarjeta por moneda. Pulsa [[Pagar]] en cada una.",
         pista: "Si la venta mezcla monedas, cada una lleva su propio pago. Nunca se suman entre ellas.",
@@ -88,12 +94,12 @@ export const TEMAS: Tema[] = [
         imagen: "registrar-un-fiado/8",
       },
       {
-        // v0.10.0 (migration 214). The field opens on «Pago móvil» for an amount typed in
-        // bolívares and on «Efectivo» for one in dollars or euros (dashboard
-        // lib/payments/methods.ts, `defaultMethod`). It only shows when something is paid now.
+        // v0.10.0 (migration 214). It only shows when something is paid now. Since v0.14.0 it
+        // opens empty on «Seleccionar opción» and is required, and «Otro» closes both lists
+        // (owner's request of 2026-11-26, dashboard lib/payments/methods.ts). v0.13.0 added
+        // «Biopago» to the Venezuelan list, after «Punto».
         texto: "En [[Método de pago]] elige cómo te pagó.",
-        // v0.13.0 added «Biopago» to the Venezuelan list, after «Punto».
-        pista: "Viene en [[Pago móvil]] si el monto está en bolívares, y en [[Efectivo]] si está en dólares o euros. Si te pagó de otra forma, como [[Punto]] o [[Biopago]], tócalo y cámbialo.",
+        pista: "Es obligatorio: si no eliges uno, la app no te deja seguir. Por ejemplo [[Pago móvil]], [[Efectivo]], [[Punto]] o [[Biopago]]; si no está en la lista, elige [[Otro]].",
         imagen: "registrar-un-fiado/9",
       },
       { texto: "Si se lo lleva fiado, elige [[Fiado o crédito]].", imagen: "registrar-un-fiado/10" },
@@ -319,11 +325,11 @@ export const TEMAS: Tema[] = [
       },
       {
         // v0.10.0 (migration 214). Asked once for the whole payment, also when it is split
-        // across several fiados. Since v0.13.0 it always opens on «Pago móvil», in any
-        // currency (owner's request of 2026-11-25), and on «Efectivo» in Colombia (dashboard
-        // lib/payments/methods.ts, `defaultAbonoMethod`). Picture re-taken that night.
+        // across several fiados. Since v0.14.0 it opens empty and is required, with «Otro» at
+        // the end of the list (owner's request of 2026-11-26). It displaced «Pago móvil» by
+        // default, which v0.13.0 had set on 2026-11-25.
         texto: "En [[Método de pago]] elige cómo te pagó.",
-        pista: "Viene en [[Pago móvil]]; en Colombia, en [[Efectivo]]. Si te pagó de otra forma, tócalo y cámbialo. Vale para el abono entero, aunque se reparta entre varios fiados.",
+        pista: "Es obligatorio: si no eliges uno, la app no te deja guardar el abono. Si no está en la lista, elige [[Otro]]. Vale para el abono entero, aunque se reparta entre varios fiados.",
         imagen: "registrar-un-abono/5",
       },
       {
@@ -396,7 +402,8 @@ export const TEMAS: Tema[] = [
       {
         // v0.10.0 (migration 214): the same field as in a sale.
         texto: "En [[Método de pago]] elige cómo te pagó.",
-        pista: "Sale cuando te paga algo ahora. Viene en [[Pago móvil]] si el monto está en bolívares, y en [[Efectivo]] si está en dólares o euros.",
+        // Since v0.14.0 empty and required, as in a sale (2026-11-26).
+        pista: "Sale cuando te paga algo ahora, y es obligatorio. Si no está en la lista, elige [[Otro]].",
         imagen: "atender-un-pedido/8",
       },
       { texto: "Pulsa [[Pagar]].", imagen: "atender-un-pedido/9" },
@@ -895,6 +902,14 @@ export const TEMAS: Tema[] = [
           // v0.9.0: «Editar» on the cart line of a product created in that sale.
           "Si el cliente se lleva algo que no tenías cargado, en [[1/4 Producto]] de la venta pulsa [[Agregar producto]] y lo creas ahí mismo. Si te equivocaste en el nombre o en el precio, en el carrito pulsa [[Editar]] en ese producto y lo corriges.",
       },
+      {
+        // v0.14.0 (owner's request of 2026-11-26): «Editar» on any product, from the cart line and
+        // from the product's detail in the sale. The quick sheet changes the basics; what it
+        // cannot change without losing data shows locked (dashboard `editarProductoDesdeVenta`).
+        titulo: "También puedes editar un producto desde la venta",
+        texto:
+          "En la venta, [[Editar]] está en la ficha del producto, al lado del nombre, y en cada producto del carrito. Ahí cambias lo básico: nombre, costo, precio, foto, descripción y si se publica. El inventario, el precio al mayor y el resto se editan en [[Catálogo]].",
+      },
       // The duplicate-name warning (CT-178, v0.8.0). A note and not a step: it only comes
       // up when the name is already in the catalogue. No picture for the same reason.
       {
@@ -945,7 +960,8 @@ export const TEMAS: Tema[] = [
         // logo is a new link that WhatsApp reads again (dashboard lib/catalog/link-version.ts).
         titulo: "Tu logo en WhatsApp",
         texto:
-          "Si subiste tu logo en [[Mi negocio]], al compartir el catálogo por WhatsApp sale tu logo. Si lo cambias, compártelo de nuevo desde [[Compartir]]: el enlace cambia con el logo para que no salga el viejo.",
+          // v0.14.0: the client's balance link draws the same card (owner's request of 2026-11-26).
+          "Si subiste tu logo en [[Mi negocio]], al compartir el catálogo por WhatsApp sale tu logo. También sale al compartir el saldo de un cliente. Si lo cambias, compártelo de nuevo desde [[Compartir]]: el enlace cambia con el logo para que no salga el viejo.",
       },
       {
         titulo: "Un producto también se comparte solo",
@@ -959,14 +975,16 @@ export const TEMAS: Tema[] = [
     // branding is put back afterwards. Labels read off the dev app on 2026-11-15.
     // 2026-11-18: the address box moved to Mi negocio (owner's request), so its step left this
     // topic and the address is told in a note; the screen is entered from Mi negocio too.
+    // v0.14.0 (dashboard migration 225, 2026-11-26): steps 6 and 7, the WhatsApp box and the
+    // extra link, so the pictures after them moved two numbers on (all re-taken that day).
     slug: "personalizar-tu-catalogo",
     numero: 15,
     grupo: "una-vez",
     titulo: "Personalizar tu catálogo",
     resumen:
-      "Ponle a tu catálogo una foto de portada y un saludo para tus clientes. Lo ven todos los que abren tu enlace. Además guardas el color y la descripción de tu marca.",
+      "Ponle a tu catálogo una foto de portada, un saludo, un botón para que te escriban por WhatsApp y un enlace a tu página o tu red social. Lo ven todos los que abren tu enlace. Además guardas el color y la descripción de tu marca.",
     descripcion:
-      "Cómo poner una portada y un mensaje de bienvenida en el catálogo que compartes con Sevenz, y guardar el color y la descripción de tu marca.",
+      "Cómo poner una portada, un mensaje de bienvenida, el botón de WhatsApp y un enlace adicional en el catálogo que compartes con Sevenz, y guardar el color y la descripción de tu marca.",
     pasos: [
       {
         texto: "En [[Catálogo]], abre el menú de los tres puntos y elige [[Personalizar catálogo]].",
@@ -996,28 +1014,43 @@ export const TEMAS: Tema[] = [
         imagen: "personalizar-tu-catalogo/5",
       },
       {
-        texto: "Pulsa [[Ver cómo queda]] para mirarlo antes de guardar.",
+        // The section's title and not the box's own label: «Mostrar «Contactar vía WhatsApp»
+        // en mi catálogo» is one unbreakable chip, 411px wide at 375 (measured 2026-11-26),
+        // and pushed the page sideways on a phone.
+        texto: "En [[Botón de WhatsApp]], marca la casilla para que tus clientes te escriban desde tu catálogo.",
+        pista:
+          "Les abre WhatsApp con el número de [[Mi negocio]] y un saludo ya escrito, que pueden cambiar antes de enviarlo. Viene sin marcar, y sin un número en Mi negocio no se puede marcar.",
         imagen: "personalizar-tu-catalogo/6",
       },
       {
-        texto: "Así lo verán tus clientes. Todavía no está guardado.",
+        texto: "En [[Enlace adicional]], elige qué es —[[Sitio web]], [[Instagram]], [[Facebook]] o [[TikTok]]— y pega el enlace.",
+        pista:
+          "Tiene que empezar con https:// y ser de lo que elegiste: el de Instagram, de instagram.com. No se aceptan enlaces acortados. Sale como un botón con ese nombre y su icono. Para quitarlo, borra el enlace y guarda.",
         imagen: "personalizar-tu-catalogo/7",
+      },
+      {
+        texto: "Pulsa [[Ver cómo queda]] para mirarlo antes de guardar.",
+        imagen: "personalizar-tu-catalogo/8",
+      },
+      {
+        texto: "Así lo verán tus clientes. Todavía no está guardado.",
+        imagen: "personalizar-tu-catalogo/9",
       },
       {
         texto: "Pulsa [[Guardar cambios]].",
         pista: "Desde ese momento, todos los que abran tu enlace ven el catálogo con tu marca.",
-        imagen: "personalizar-tu-catalogo/8",
+        imagen: "personalizar-tu-catalogo/10",
       },
       {
         texto: "Esto es lo que ve tu cliente al abrir tu enlace.",
-        imagen: "personalizar-tu-catalogo/9",
+        imagen: "personalizar-tu-catalogo/11",
       },
     ],
     notas: [
       {
         titulo: "Todo es opcional",
         texto:
-          "Puedes poner solo la portada, solo el saludo o lo que quieras. Si no guardas nada, tu catálogo se ve como siempre. En cuanto guardas algo, la cabecera pasa a blanca, y si no subiste portada lleva una franja gris.",
+          "Puedes poner solo la portada, solo el saludo o lo que quieras. Si no guardas nada, tu catálogo se ve como siempre. En cuanto guardas un color, una portada o un saludo, o muestras tu dirección, la cabecera pasa a blanca, y si no subiste portada lleva una franja gris. El botón de WhatsApp y el enlace no la cambian: salen también en la cabecera oscura.",
       },
       {
         titulo: "El logo, el nombre y la dirección salen de Mi negocio",
