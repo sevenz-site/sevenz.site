@@ -37,7 +37,10 @@ export default function PoliticaDePrivacidadPage() {
       // que salga»). It did not ship on the 27th either: moved to 28 November on 2026-11-28,
       // with the launch set for that night (owner: «Sí, esta noche»). If the release ships on
       // another day, change it again before publishing.
-      updated="28 noviembre 2026"
+      // Dashboard v0.15.0 changes this text again («Eliminar mi cuenta» and the promotions), so
+      // the date moves to 30 November 2026, the night planned for its launch. Same rule: if it
+      // ships on another day, change it on the release branch before publishing.
+      updated="30 noviembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación
@@ -105,6 +108,17 @@ export default function PoliticaDePrivacidadPage() {
           cuenta y no se muestran en el catálogo: la descripción solo la ve el Comercio. La portada se almacena del mismo modo que el logo: si se quita o se reemplaza, se
           borra al guardar el cambio, y una portada que se sube y no se llega a guardar se borra
           automáticamente cuando han pasado siete días.
+        </li>
+        {/* CT-184 (dashboard v0.15.0, migrations 228 to 232). A promotion is new data the
+            Comercio writes and the catalogue link shows in public: its name, its dates, its
+            percents and an optional banner image, which lives in the logo's storage and which
+            the nightly cleanup keeps while a promotion names it (migration 228). Found missing
+            by the v0.15.0 checklist, section 4b; sentence approved by the owner on 2026-11-30
+            («Sí, las dos»). With the catalogue channels off, the customer sees none of it. */}
+        <li>
+          Las promociones (opcional): su nombre, sus fechas, sus porcentajes y una imagen de
+          banner, que se muestran en el link de catálogo mientras la promoción está activa. El
+          banner se almacena del mismo modo que el logo.
         </li>
         <li>RIF/NIT (opcional)</li>
         <li>

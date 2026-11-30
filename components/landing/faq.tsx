@@ -91,6 +91,10 @@ export const FAQS: { q: string; a: string; href?: string; hrefLabel?: string }[]
     //     que lo dice explícitamente). Ni la página pública consulta el
     //     bloqueo.
     //   - el correo es el mismo que ya aparece en la §7.
+    //   - "desde Mi negocio, con «Eliminar mi cuenta»" → the card the dashboard ships in
+    //     v0.15.0 (PL-48 step 1.3), read off the dev app on 2026-11-30. Until then the answer
+    //     said deletion was asked for by email only, which stopped being the whole truth the
+    //     day that card shipped. Approved by the owner on 2026-11-30 («Sí, las dos»).
     //
     // LO QUE ESTA RESPUESTA NO DICE, Y ES DELIBERADO: los avisos por WhatsApp
     // SIGUEN llegándole a una cuenta bloqueada. Una versión anterior de esta
@@ -100,7 +104,7 @@ export const FAQS: { q: string; a: string; href?: string; hrefLabel?: string }[]
     // pregunta es qué pasa con LO QUE LE DEBEN; explicar que le siguen llegando
     // avisos que no puede atender abriría una duda que nadie hizo.
     q: "¿Qué pasa con lo que me deben si me doy de baja?",
-    a: "No se borra nada. Si terminas la prueba sin contratar, o pasan 5 días desde que venció tu pago, tu cuenta pasa sola a solo lectura: sigues entrando y viendo todo lo que te deben y todo el historial, pero no puedes registrar ventas, fiados, abonos, clientes ni productos. Los links que ya le compartiste a tus clientes siguen funcionando, así que ellos también siguen viendo su saldo, y tu catálogo sigue recibiendo pedidos, aunque no podrás registrarlos hasta reactivar la cuenta. Y si lo que quieres es que borremos tus datos de verdad, lo pides por correo y lo hacemos.",
+    a: "No se borra nada. Si terminas la prueba sin contratar, o pasan 5 días desde que venció tu pago, tu cuenta pasa sola a solo lectura: sigues entrando y viendo todo lo que te deben y todo el historial, pero no puedes registrar ventas, fiados, abonos, clientes ni productos. Los links que ya le compartiste a tus clientes siguen funcionando, así que ellos también siguen viendo su saldo, y tu catálogo sigue recibiendo pedidos, aunque no podrás registrarlos hasta reactivar la cuenta. Y si lo que quieres es que borremos tus datos de verdad, lo pides desde Mi negocio, con «Eliminar mi cuenta», o por correo.",
     href: "/politica-de-privacidad",
     hrefLabel: "Leer qué guardamos y por cuánto tiempo",
   },
