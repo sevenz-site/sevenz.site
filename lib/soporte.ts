@@ -270,6 +270,10 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "Si ningún producto tiene ese código, pulsa [[Crear producto]]: se abre con el código ya puesto.",
+        // v0.15.0 (owner's request of 2026-11-29): scanned on the Catálogo screen, the button
+        // opens the full «Crear producto»; anywhere else it is still the short sheet with
+        // «Guardar y vender». The picture is taken on Inicio, so it did not change.
+        pista: "Si escaneas desde [[Catálogo]], se abre [[Crear producto]] completo, con todos sus pasos. Desde las demás pantallas se abre una hoja corta, para crearlo y venderlo de una vez con [[Guardar y vender]].",
         imagen: "escanear-codigos-de-barras/6",
       },
       {
@@ -843,6 +847,9 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "En [[2/4 Precio]], escribe el [[Costo unitario (opcional)]] y su moneda: lo que te costó a ti.",
+        // v0.15.0 (owner's request of 2026-11-28): «Bs. … hoy» under the cost, with today's
+        // rate of the chosen currency. Not shown in bolívares, with «Otra» or in Colombia.
+        pista: "Debajo del costo sale cuánto es en bolívares con la tasa de hoy.",
         imagen: "crear-un-producto/7",
       },
       {
@@ -860,6 +867,9 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "Si también lo vendes al mayor, deja activa [[Venta al mayor]] y elige desde cuántas unidades aplica. Pulsa [[Continuar]].",
+        // v0.15.0 (CT-184): the campaign's checkbox sits at the end of this step, only while a
+        // promotion is running or scheduled. The demo has none, so the picture does not show it.
+        pista: "Si tienes una promoción activa o programada, en este paso sale una casilla con su nombre: marcada, el producto entra en la promoción.",
         imagen: "crear-un-producto/11",
       },
       {
@@ -1385,6 +1395,144 @@ export const TEMAS: Tema[] = [
         texto:
           "Perdiste el teléfono y no entras al correo: escríbenos por el canal de soporte. Comprobamos que eres tú y te ayudamos a entrar.",
         cuidado: true,
+      },
+    ],
+  },
+  {
+    // CT-184, v0.15.0. Every label below was read off the dev screens on 2026-11-30 by
+    // `dashboard/scripts/ayuda/temas/promociones.mjs`, which also takes the pictures: it
+    // activates one campaign on the demo business and deletes it at the end.
+    slug: "hacer-una-promocion",
+    numero: 21,
+    grupo: "ocasional",
+    titulo: "Hacer una promoción",
+    resumen:
+      "Rebajas tus precios por unos días, como en el Black Friday. Tus clientes ven el descuento en tu catálogo y, al vender, Sevenz lo cobra por ti.",
+    pasos: [
+      {
+        texto: "En [[Catálogo]], abre el menú de los tres puntos y elige [[Promociones]].",
+        imagen: "hacer-una-promocion/1",
+      },
+      { texto: "Pulsa [[Crear promoción]].", imagen: "hacer-una-promocion/2" },
+      {
+        texto: "En [[1/3 Datos]], escribe el [[Nombre]] y elige la [[Fecha de inicio]] y la [[Fecha de cierre]].",
+        pista: "El nombre lo ven tus clientes. Empieza a las 12:00 a. m. del día de inicio y termina a las 11:59 p. m. del día de cierre. Con [[Subir banner]] le pones una imagen horizontal, que sale arriba de tus productos.",
+        imagen: "hacer-una-promocion/3",
+      },
+      {
+        texto: "En [[¿Dónde aplica el descuento?]] deja marcado dónde vale: en los pedidos de tu catálogo, en tus ventas de contado y en tus ventas a fiado. Pulsa [[Siguiente]].",
+        pista: "En los pedidos del catálogo cuenta cómo lo registras tú: [[Registro de contado]] o [[Registro fiado o crédito]]. Un fiado con abono parcial cuenta como fiado.",
+        imagen: "hacer-una-promocion/4",
+      },
+      {
+        texto: "En [[2/3 Descuentos]], escribe el porcentaje. Con [[Todos los productos]] marcado, baja el precio de todos tus productos.",
+        pista: "Con [[Excluir productos]] dejas algunos fuera. Con [[+ Agregar otro porcentaje]] haces otro grupo, con otro descuento y sus propios productos. Un producto solo puede estar en un grupo.",
+        imagen: "hacer-una-promocion/5",
+      },
+      {
+        texto: "En [[3/3 Resumen]] revísalo todo y pulsa [[Activar promoción]].",
+        pista: "Si empieza otro día, el botón dice [[Programar promoción]]: queda guardada y arranca sola en su fecha.",
+        imagen: "hacer-una-promocion/6",
+      },
+      {
+        texto: "Esto es lo que ve tu cliente en tu catálogo: el descuento, el precio de siempre tachado y hasta cuándo dura.",
+        imagen: "hacer-una-promocion/7",
+      },
+      {
+        texto: "Para terminarla antes de su fecha, entra a la promoción y pulsa [[Finalizar promoción]].",
+        pista: "Con [[Editar]] cambias las fechas, los porcentajes o los productos. Los cambios valen para los pedidos nuevos.",
+        imagen: "hacer-una-promocion/8",
+      },
+    ],
+    cierre: [
+      "Al registrar una venta o un pedido, el descuento se aplica solo si la forma de pago es una de las que marcaste. Si no lo es, Sevenz te avisa del total antes de guardar.",
+    ],
+    notas: [
+      {
+        titulo: "Una promoción a la vez",
+        texto:
+          "Dos promociones no pueden coincidir en las mismas fechas. Si las fechas se cruzan con otra, Sevenz te dice con cuál para que elijas otras.",
+      },
+      {
+        titulo: "Los pedidos que ya llegaron guardan su precio",
+        texto:
+          "Si cambias o finalizas la promoción, los pedidos que tus clientes ya enviaron se quedan con el precio que vieron ese día. Los nuevos van al precio de siempre.",
+      },
+      {
+        titulo: "Si un precio queda por debajo del costo",
+        texto: "El resumen te avisa antes de activar. Es solo un aviso: tú decides si la activas así.",
+        cuidado: true,
+      },
+      {
+        titulo: "Extender la promoción",
+        texto:
+          "En el primer paso, [[Extender la promoción]] le pone una segunda fecha. Al llegar el cierre, la promoción sigue hasta esa fecha y tu catálogo dice «¡Extendida!».",
+      },
+      {
+        titulo: "Productos que creas durante una promoción",
+        texto:
+          "Al crear o editar un producto mientras hay una promoción activa o programada, sale una casilla con su nombre para decidir si ese producto entra.",
+      },
+    ],
+  },
+  {
+    // PL-48 step 1.3, v0.15.0. Labels read off the dev screens on 2026-11-30 by
+    // `dashboard/scripts/ayuda/temas/eliminar-cuenta.mjs`, on a throwaway account with the
+    // demo's name (the code goes by email, and the demo's address is invented). The first
+    // picture is the one of «Mi negocio»: the same menu.
+    slug: "eliminar-tu-cuenta",
+    numero: 22,
+    grupo: "una-vez",
+    titulo: "Eliminar tu cuenta",
+    resumen:
+      "Puedes pedir que borremos tu cuenta y los datos de tu negocio. Se elimina 30 días después, y hasta ese día puedes cancelarlo.",
+    pasos: [
+      { texto: "Abre el menú y entra a [[Mi negocio]].", imagen: "mi-negocio/1" },
+      {
+        texto: "Baja hasta [[Eliminar mi cuenta]] y toca [[Eliminar]].",
+        imagen: "eliminar-tu-cuenta/1",
+      },
+      {
+        texto: "Lee lo que se va a borrar y toca [[Enviar código]].",
+        pista: "El código llega al correo de tu cuenta. Así comprobamos que eres tú.",
+        imagen: "eliminar-tu-cuenta/2",
+      },
+      {
+        texto: "Escribe el código de 6 dígitos y toca [[Eliminar mi cuenta]].",
+        pista: "Vence en 10 minutos. Si no te llega, [[Reenviar código]] pide otro.",
+        imagen: "eliminar-tu-cuenta/3",
+      },
+      {
+        texto: "Listo: [[Mi negocio]] dice la fecha en que se eliminará. Hasta ese día puedes seguir usando tu cuenta.",
+        pista: "También te enviamos un correo con la fecha.",
+        imagen: "eliminar-tu-cuenta/4",
+      },
+      {
+        texto: "Si cambias de opinión, toca [[Cancelar eliminación]]. Está en [[Mi negocio]] y arriba de [[Inicio]].",
+        imagen: "eliminar-tu-cuenta/5",
+      },
+    ],
+    notas: [
+      {
+        titulo: "Qué se borra",
+        texto:
+          "Tu negocio, tus clientes, tus productos y todo tu historial. Los enlaces de saldo que les mandaste a tus clientes y tu catálogo dejan de funcionar. Pasados los 30 días no se puede recuperar.",
+        cuidado: true,
+      },
+      {
+        titulo: "Sin la app",
+        texto:
+          "También puedes pedirlo en sevenz.site/eliminar-cuenta: escribes el correo de tu cuenta y el código que te llega. Los 30 días cuentan igual.",
+      },
+      {
+        titulo: "Lo que conservamos",
+        texto:
+          "Los datos de la cuenta, el historial de tu plan y de tus pagos, y la constancia de que la cuenta se eliminó. El detalle está en la Política de privacidad.",
+      },
+      {
+        titulo: "Si solo quieres dejar de usarla",
+        texto:
+          "No hace falta eliminarla. Una cuenta sin plan pasa a solo lectura: sigues viendo lo que te deben y tu historial, y nada se borra.",
       },
     ],
   },
