@@ -55,3 +55,10 @@ porque cada repo tiene su copia del componente y la regla solo estaba escrita en
 uno de los dos.
 
 Antes de tocar un componente de `components/ui/`, lee ese archivo.
+
+# Para cualquier asistente de IA, no solo Claude
+
+Las reglas del producto, incluidas las de este sitio («A change ships in four places», las de
+despliegue de `Web/`), están en `../dashboard/CLAUDE.md`. El nombre es histórico: valen para
+cualquier asistente. Léelo, y `../dashboard/AGENTS.md` explica dónde están las skills.
+Decisión del dueño del 2026-11-30: *«nada debe depender de claude»*.
