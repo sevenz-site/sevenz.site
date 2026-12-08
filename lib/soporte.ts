@@ -717,9 +717,18 @@ export const TEMAS: Tema[] = [
         imagen: "ver-tus-reportes/2",
       },
       {
-        texto: "Toca las fechas para cambiar el periodo que miras.",
-        pista: "«Por cobrar» no cambia con el periodo: es todo lo que te deben hoy. Tampoco cambian el cierre del día ni el del mes.",
+        // v0.16.0: Reportes opens with no date, on everything since the business started (owner's
+        // decision of 2026-12-08). Until then it opened on the last 30 days.
+        texto: "Al entrar ves todo desde que empezaste. Para mirar solo unos días, toca [[Fecha]].",
         imagen: "ver-tus-reportes/3",
+      },
+      {
+        // The screen WITH a date chosen is not captured: on the dev branch it errored until
+        // migration 240 was applied there (2026-12-08). «Quitar fecha» is read from
+        // dashboard components/dashboard/fecha-sheet.tsx; it only shows once a date is chosen.
+        texto: "Elige un atajo, como [[Últimos 7 días]], o marca los días en el calendario y pulsa [[Aplicar]].",
+        pista: "Un atajo se aplica solo. Para volver a ver todo, abre otra vez la fecha y toca [[Quitar fecha]].",
+        imagen: "ver-tus-reportes/4",
       },
       {
         texto: "El [[Asistente]] te resume la semana y te da hasta tres recomendaciones.",
@@ -727,44 +736,64 @@ export const TEMAS: Tema[] = [
         // names (dashboard lib/reports/assistant/links.ts). «Ver clientes» was pressed on dev
         // on 2026-11-17 and opened the «Críticos» list.
         pista: "Se escribe una vez al día con las cifras de tu app. Cada recomendación trae un enlace, como [[Ver clientes]], [[Ver productos]] o [[Ver pedidos]], que te lleva a esa lista. Con [[Poco]] o [[Mucho]] nos dices si te sirvió.",
-        imagen: "ver-tus-reportes/4",
+        imagen: "ver-tus-reportes/5",
       },
       {
         // v0.10.0: «Cierre del día» opens Facturación, under the assistant. «Ver todo» opens
         // the sheet «Ventas de hoy», one row per transaction, with «Buscar cliente».
-        texto: "Debajo está el [[Cierre del día]]: lo que vendiste hoy, de contado y fiado, los abonos, las devoluciones y tu ganancia estimada.",
+        // v0.16.0: the three closes are accordions; the day's starts open.
+        texto: "Debajo están los cierres. El [[Cierre del día]] sale abierto: lo que vendiste hoy, de contado y fiado, los abonos, las devoluciones y tu ganancia estimada.",
         pista: "Con [[Ver todo]] ves cada venta, abono, fiado y devolución de hoy, y puedes buscar por cliente.",
-        imagen: "ver-tus-reportes/5",
-      },
-      {
-        // v0.10.0: the month's close moved here from Inventario, where v0.9.0 had put it. Its
-        // title carries the month, so the label below is an example and says so.
-        texto: "Después viene el cierre del mes anterior, por ejemplo [[Cierre de octubre]]: lo mismo, del mes completo.",
-        // v0.11.0: the card lost its own «Descargar» (owner's request of 2026-11-19); the month
-        // still downloads from the header's menu.
-        pista: "Ya descuenta las devoluciones. Para llevártelo en un archivo, usa [[Descargar]], arriba.",
         imagen: "ver-tus-reportes/6",
       },
       {
-        // The blocks of the tab, in the order of the screen on 2026-11-17. Until v0.10.0 this
-        // step had no picture and the first block was called «Cartera».
+        // v0.16.0: new, between the day's and the month's. Closed, its header shows the total
+        // sold per currency («$3,05 · 1 venta») or «Sin ventas» / «Sin movimientos».
+        texto: "Toca [[Cierre de la semana]] para abrirlo: lo mismo, de esta semana.",
+        pista: "Cerrado, ya te dice cuánto vendiste. Abierto, con [[Ver días]] lo ves día por día.",
+        imagen: "ver-tus-reportes/7",
+      },
+      {
+        // v0.10.0: the month's close moved here from Inventario, where v0.9.0 had put it. Its
+        // title carries the month, so the labels below are examples and say so.
+        // v0.16.0: it opens on the month in course (until then, the last closed one) and has a
+        // month selector under its title.
+        texto: "El último es el del mes en curso, por ejemplo [[Cierre de diciembre]]. Tócalo para abrirlo.",
+        // v0.11.0: the card lost its own «Descargar» (owner's request of 2026-11-19).
+        pista: "Ya descuenta las devoluciones. Para ver otro mes, toca el mes que sale debajo del título, como [[Diciembre 2026]], y elígelo de la lista.",
+        imagen: "ver-tus-reportes/8",
+      },
+      {
+        texto: "Con [[Ver semanas]] ves ese mes semana por semana.",
+        imagen: "ver-tus-reportes/9",
+      },
+      {
+        // v0.16.0: the drill-down sheet (dashboard components/dashboard/reportes-cierres-sheet.tsx).
+        // Each transaction is a link to its own detail; the button at the top goes back a level.
+        texto: "Toca una semana para ver sus días, y un día para ver cada venta, abono, fiado y devolución.",
+        pista: "Tocando una transacción abres su detalle. Con la flecha de arriba vuelves un paso atrás.",
+        imagen: "ver-tus-reportes/10",
+      },
+      {
+        // The blocks of the tab, in the order of the screen on 2026-12-08. Until v0.10.0 this
+        // step had no picture and the first block was called «Cartera». v0.16.0 removed the
+        // «De contado y fiados por catálogo» cards from «Transacciones»; the hint named them.
         texto:
           "Más abajo ves [[Por cobrar]], [[Ventas de contado]], [[Transacciones]], [[Abonos]], [[Fiados]], [[Devoluciones]], [[Pedidos]], [[Métodos de pago]], [[Plazos de pago]] y [[Mejores pagadores]].",
-        pista: "En [[Transacciones]], la tarjeta [[De contado y fiados por catálogo]] es lo que entró por pedidos de tu catálogo.",
-        imagen: "ver-tus-reportes/7",
+        imagen: "ver-tus-reportes/11",
       },
       {
         // v0.10.0 (migration 214). «Sin registrar» is every payment with no method: the ones
         // from before the field existed, and the paths that do not ask for it.
         texto: "En [[Métodos de pago]] ves cuánto cobraste con cada método, de mayor a menor.",
         pista: "Sale de lo que eliges en [[Método de pago]] al cobrar, y ya descuenta lo que devolviste por cada uno. Lo que cobraste sin método sale como [[Sin registrar]].",
-        imagen: "ver-tus-reportes/8",
+        imagen: "ver-tus-reportes/12",
       },
       {
         texto: "En [[Inventario]] ves cuántos productos tienes, cuáles están por agotarse y cuáles se agotaron.",
         // v0.10.0: the «Cierre de …» card left this tab for Facturación; the hint named it.
         pista: "También el margen de cada producto, lo que más se vende y lo que más te devuelven.",
-        imagen: "ver-tus-reportes/9",
+        imagen: "ver-tus-reportes/13",
       },
       {
         // Until 2026-11-03 this said only «cuenta como por agotarse», on
@@ -773,21 +802,32 @@ export const TEMAS: Tema[] = [
         // and separately when it hits 0. A threshold of 0 turns them off.
         texto: "Con [[Avísame cuando queden]] decides desde cuántas unidades te avisa la campana de que un producto se está agotando.",
         pista: "Te avisa una vez al día mientras siga así, y aparte cuando se agota. Si pones 0, no te avisa.",
-        imagen: "ver-tus-reportes/10",
+        imagen: "ver-tus-reportes/14",
       },
       {
         texto: "En [[Proveedores]] ves, de cada proveedor, cuántos productos le compras y cuánto ganas con ellos.",
         pista: "Sale de lo que pones en [[Proveedor]] al crear cada producto.",
-        imagen: "ver-tus-reportes/11",
+        imagen: "ver-tus-reportes/15",
       },
       {
         texto: "Con [[Descargar]] te llevas cada pestaña en un archivo.",
         // v0.10.0: the menu also offers «Descargar cierre del día» and «Descargar cierre de <mes>».
-        pista: "También el cierre del día y el del mes.",
-        imagen: "ver-tus-reportes/12",
+        // The month is the last CLOSED one («Descargar cierre de noviembre» on 2026-12-08), not
+        // the one in course that the card opens on since v0.16.0. No week download.
+        // The three tab files carry the range on screen; the two closes do not (reportes-descargar.tsx).
+        pista: "Cada pestaña sale con el periodo que estés mirando. También están el cierre del día y el del mes pasado.",
+        imagen: "ver-tus-reportes/16",
       },
     ],
     notas: [
+      {
+        // v0.16.0 (migration 240). Read from dashboard components/dashboard/reportes-facturacion.tsx:
+        // with no date these four read today's state; with one, each block's subtitle says what
+        // it counts. The three closes never follow the date.
+        titulo: "Qué cambia al elegir una fecha",
+        texto:
+          "Casi todo se corta a esos días. [[Por cobrar]] pasa a ser lo que te debían al terminar el periodo, con la deuda de antes incluida. [[Pedidos]] cuenta los que llegaron esos días y aún no atiendes, [[Plazos de pago]] solo los fiados que hiciste esos días, y [[Mejores pagadores]] solo los fiados que se cerraron en ellos. Los cierres del día, de la semana y del mes no cambian con la fecha.",
+      },
       {
         // v0.13.0: owner's request of 2026-11-25. Gone once the day's analysis is on screen.
         titulo: "El punto rojo en Reportes",
