@@ -786,11 +786,13 @@ export const TEMAS: Tema[] = [
         imagen: "ver-tus-reportes/10",
       },
       {
-        // The blocks of the tab, in the order of the screen on 2026-12-08. Until v0.10.0 this
+        // The blocks of the tab, in the order of the screen on 2026-12-09. Until v0.10.0 this
         // step had no picture and the first block was called «Cartera». v0.16.0 removed the
         // «De contado y fiados por catálogo» cards from «Transacciones»; the hint named them.
+        // v0.17.0: «Métodos de pago» moved up, right after «Ventas de contado» (owner's request
+        // of 2026-12-09). It sat after «Pedidos» until then.
         texto:
-          "Más abajo ves [[Por cobrar]], [[Ventas de contado]], [[Transacciones]], [[Abonos]], [[Fiados]], [[Devoluciones]], [[Pedidos]], [[Métodos de pago]], [[Plazos de pago]] y [[Mejores pagadores]].",
+          "Más abajo ves [[Por cobrar]], [[Ventas de contado]], [[Métodos de pago]], [[Transacciones]], [[Abonos]], [[Fiados]], [[Devoluciones]], [[Pedidos]], [[Plazos de pago]] y [[Mejores pagadores]].",
         imagen: "ver-tus-reportes/11",
       },
       {
@@ -801,9 +803,12 @@ export const TEMAS: Tema[] = [
         imagen: "ver-tus-reportes/12",
       },
       {
-        texto: "En [[Inventario]] ves cuántos productos tienes, cuáles están por agotarse y cuáles se agotaron.",
+        // v0.17.0: «Dinero en inventario» opens the tab (owner's request of 2026-12-09). Read off
+        // the release server: the card says «Lo que te costó la mercancía que tienes hoy.» and
+        // its sheet lists each product as units × cost = amount, with «Ganancia estimada».
+        texto: "En [[Inventario]] ves primero [[Dinero en inventario]]: lo que te costó la mercancía que tienes hoy. Debajo, cuántos productos tienes, cuáles están por agotarse y cuáles se agotaron.",
         // v0.10.0: the «Cierre de …» card left this tab for Facturación; the hint named it.
-        pista: "También el margen de cada producto, lo que más se vende y lo que más te devuelven.",
+        pista: "Toca [[Dinero en inventario]] para ver cada producto con lo que te costó y su ganancia estimada. Más abajo están el margen de cada producto, lo que más se vende y lo que más te devuelven.",
         imagen: "ver-tus-reportes/13",
       },
       {
