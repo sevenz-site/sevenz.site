@@ -750,37 +750,39 @@ export const TEMAS: Tema[] = [
         imagen: "ver-tus-reportes/5",
       },
       {
-        // v0.10.0: «Cierre del día» opens Facturación, under the assistant. «Ver todo» opens
-        // the sheet «Ventas de hoy», one row per transaction, with «Buscar cliente».
-        // v0.16.0: the three closes are accordions; the day's starts open.
-        texto: "Debajo están los cierres. El [[Cierre del día]] sale abierto: lo que vendiste hoy, de contado y fiado, los abonos, las devoluciones y tu ganancia estimada.",
-        pista: "Con [[Ver todo]] ves cada venta, abono, fiado y devolución de hoy, y puedes buscar por cliente.",
+        // v0.10.0: «Cierre del día» opens Facturación, under the assistant.
+        // v0.16.0: the three closes were accordions, the day's open.
+        // v0.18.0: three cards under a «Cierres» title that carries the eye; each opens a sheet
+        // (owner's request of 2026-12-09, frame 2560:21828). A card shows what was sold in each
+        // currency and how many sales, or «Sin ventas» / «Sin movimientos». «Ver todo», «Ver
+        // días» and «Ver semanas» are gone: the card opens the same lists.
+        texto: "Debajo están los [[Cierres]]: el del día, el de la semana y el del mes en curso. Cada uno te dice cuánto vendiste y cuántas ventas fueron.",
+        pista: "El ojo al lado de [[Cierres]] oculta los montos de toda la pestaña.",
         imagen: "ver-tus-reportes/6",
       },
       {
-        // v0.16.0: new, between the day's and the month's. Closed, its header shows the total
-        // sold per currency («$3,05 · 1 venta») or «Sin ventas» / «Sin movimientos».
-        texto: "Toca [[Cierre de la semana]] para abrirlo: lo mismo, de esta semana.",
-        pista: "Cerrado, ya te dice cuánto vendiste. Abierto, con [[Ver días]] lo ves día por día.",
+        // The day's sheet (dashboard components/dashboard/reportes-cierres-sheet.tsx, level
+        // «hoy»): the figures on top, then «Transacciones» with «Buscar cliente».
+        texto: "Toca [[Cierre del día]]. Arriba ves lo que vendiste hoy, de contado y fiado, los abonos, las devoluciones y tu ganancia estimada.",
+        pista: "Debajo está cada venta, abono, fiado y devolución de hoy, y puedes buscar por cliente.",
         imagen: "ver-tus-reportes/7",
       },
       {
-        // v0.10.0: the month's close moved here from Inventario, where v0.9.0 had put it. Its
-        // title carries the month, so the labels below are examples and say so.
-        // v0.16.0: it opens on the month in course (until then, the last closed one) and has a
-        // month selector under its title.
-        texto: "El último es el del mes en curso, por ejemplo [[Cierre de diciembre]]. Tócalo para abrirlo.",
-        // v0.11.0: the card lost its own «Descargar» (owner's request of 2026-11-19).
-        pista: "Ya descuenta las devoluciones. Para ver otro mes, toca el mes que sale debajo del título, como [[Diciembre 2026]], y elígelo de la lista.",
+        texto: "[[Cierre de la semana]] te enseña lo mismo de esta semana, y debajo sus días.",
+        pista: "Toca un día para ver cada transacción. Con la flecha de arriba vuelves un paso atrás.",
         imagen: "ver-tus-reportes/8",
       },
       {
-        texto: "Con [[Ver semanas]] ves ese mes semana por semana.",
+        // Its title carries the month, so the labels are examples and say so. Since v0.18.0 the
+        // month selector is inside the sheet, and the card always shows the month in course.
+        // v0.11.0: the card lost its own «Descargar» (owner's request of 2026-11-19).
+        texto: "El del mes en curso, por ejemplo [[Cierre de diciembre]], te enseña ese mes y debajo sus semanas. Ya descuenta las devoluciones.",
+        pista: "Para ver otro mes, toca el mes de arriba, como [[Diciembre 2026]], y elígelo de la lista.",
         imagen: "ver-tus-reportes/9",
       },
       {
-        // v0.16.0: the drill-down sheet (dashboard components/dashboard/reportes-cierres-sheet.tsx).
-        // Each transaction is a link to its own detail; the button at the top goes back a level.
+        // v0.16.0: the drill-down. Each transaction is a link to its own detail; the button at
+        // the top goes back a level.
         texto: "Toca una semana para ver sus días, y un día para ver cada venta, abono, fiado y devolución.",
         pista: "Tocando una transacción abres su detalle. Con la flecha de arriba vuelves un paso atrás.",
         imagen: "ver-tus-reportes/10",
