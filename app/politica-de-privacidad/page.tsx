@@ -642,6 +642,20 @@ export default function PoliticaDePrivacidadPage() {
           su teléfono, ni el código de su link. Sevenz usa esos eventos para entender cómo se usa
           el producto; no son una lista de personas, y el Comercio no los ve.
         </li>
+        {/* Added 2026-12-09 with the login screen's calculator, usable with no account
+            (dashboard: lib/analytics/login-calculator.ts). The owner chose to follow its
+            use until signup, which needs this cookie, so the policy has to say so. */}
+        <li>
+          <strong>En la calculadora de la pantalla de entrada (app.sevenz.site/login):</strong>{" "}
+          se puede usar sin cuenta. Para saber si quien la usa crea después una cuenta, la
+          primera vez que se usa guardamos en ese navegador una cookie con un{" "}
+          <strong>código al azar</strong>, que no contiene nombre, correo, teléfono ni ningún
+          otro dato de la persona. Mixpanel registra con ese código que la calculadora se abrió
+          o se compartió. Si desde ese mismo navegador se crea una cuenta, el código se une al
+          registro de esa cuenta y la cookie se borra. Si no, la cookie caduca a los 180 días
+          del último uso. Se puede borrar en cualquier momento desde la configuración del
+          navegador; la calculadora funciona igual sin ella.
+        </li>
       </ul>
 
       <h2>7. Conservación de los datos</h2>
