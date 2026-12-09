@@ -1391,7 +1391,7 @@ export const TEMAS: Tema[] = [
     grupo: "una-vez",
     titulo: "Verificación en dos pasos",
     resumen:
-      "Un código de 6 dígitos además de tu contraseña cuando entras desde un teléfono que Sevenz no conoce. Si alguien se queda con tu contraseña, no le basta.",
+      "Un código de 6 dígitos además de tu contraseña cuando entras desde un teléfono que Sevenz no conoce, o después de 3 días sin entrar. Si alguien se queda con tu contraseña, no le basta.",
     pasos: [
       { texto: "Abre el menú y entra a [[Mi negocio]].", imagen: "verificacion-en-dos-pasos/1" },
       {
@@ -1422,9 +1422,11 @@ export const TEMAS: Tema[] = [
     ],
     notas: [
       {
-        titulo: "Solo en aparatos nuevos",
+        // v0.16.1: the device is remembered for 72 hours without use, not 400 days
+        // (owner's decision of 2026-12-08), so the same phone asks again after 3 idle days.
+        titulo: "En aparatos nuevos, o tras 3 días sin entrar",
         texto:
-          "En el teléfono donde ya entraste no te lo pide cada vez. Lo pide cuando entras desde otro aparato, o si borraste los datos del navegador.",
+          "En el teléfono donde ya entraste no te lo pide cada vez. Lo pide cuando entras desde otro aparato, si borraste los datos del navegador o si pasaste 3 días sin abrir Sevenz.",
       },
       {
         titulo: "Si tu cuenta no tiene WhatsApp",
