@@ -37,8 +37,8 @@ export default function TerminosYCondicionesPage() {
       // not ship that day: moved to 27 November on 2026-11-27, the planned launch day. Nor on
       // the 27th: moved to 28 November on 2026-11-28, with the launch set for that night. If
       // the release goes out on another day, change it again before publishing.
-      // DATE PENDING: dashboard v0.17.0 (the layaway, CT-186) changes sections 5 and 5 bis on
-      // 2026-12-08. The date moves to the day v0.17.0 ships, on its release branch; no launch
+      // DATE PENDING: dashboard v0.18.0 (the layaway, CT-186) changes sections 5 and 5 bis on
+      // 2026-12-08. The date moves to the day v0.18.0 ships, on its release branch; no launch
       // day is set yet.
       updated="28 noviembre 2026"
     >
@@ -245,7 +245,7 @@ export default function TerminosYCondicionesPage() {
         entregado por WhatsApp, o que un dato registrado sea suficiente para exigir judicial o
         extrajudicialmente un pago.
       </p>
-      {/* Dashboard v0.17.0 (CT-186, the layaway). Sentence approved by the owner on 2026-12-08
+      {/* Dashboard v0.18.0 (CT-186, the layaway). Sentence approved by the owner on 2026-12-08
           («Sí, aplícalas»). */}
       <p>
         En un apartado, Sevenz no guarda ni devuelve dinero: la retención si el cliente cancela

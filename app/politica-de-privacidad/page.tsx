@@ -40,8 +40,8 @@ export default function PoliticaDePrivacidadPage() {
       // Dashboard v0.15.0 changes this text again («Eliminar mi cuenta» and the promotions), so
       // the date moves to 30 November 2026, the night planned for its launch. Same rule: if it
       // ships on another day, change it on the release branch before publishing.
-      // DATE PENDING: dashboard v0.17.0 (the layaway, CT-186) changes this text again on
-      // 2026-12-08. The date moves to the day v0.17.0 ships, on its release branch; no launch
+      // DATE PENDING: dashboard v0.18.0 (the layaway, CT-186) changes this text again on
+      // 2026-12-08. The date moves to the day v0.18.0 ships, on its release branch; no launch
       // day is set yet (CLAUDE.md, «Una página legal que cambia lleva la fecha del día en que se
       // PUBLICA»).
       updated="30 noviembre 2026"
@@ -417,7 +417,7 @@ export default function PoliticaDePrivacidadPage() {
           <strong>recordatorio a los 7 y a los 15 días de una cuota vencida</strong>, que advierte
           que el negocio puede marcarlo como mala paga y dejar de fiarle; y un{" "}
           <strong>comprobante cuando registra un abono</strong>, con el saldo que le queda.{" "}
-          {/* Dashboard v0.17.0 (CT-186): the three layaway templates. Sentence approved by the
+          {/* Dashboard v0.18.0 (CT-186): the three layaway templates. Sentence approved by the
               owner on 2026-12-08 («Sí, aplícalas»). The weekly cap is shared by the fiado's and
               the layaway's installment notices (migration 243). */}
           Si el negocio le apartó productos y tiene esos avisos encendidos, también recibe{" "}
