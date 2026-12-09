@@ -102,7 +102,12 @@ export const TEMAS: Tema[] = [
         pista: "Es obligatorio: si no eliges uno, la app no te deja seguir. Por ejemplo [[Pago móvil]], [[Efectivo]], [[Punto]] o [[Biopago]]; si no está en la lista, elige [[Otro]].",
         imagen: "registrar-un-fiado/9",
       },
-      { texto: "Si se lo lleva fiado, elige [[Fiado o crédito]].", imagen: "registrar-un-fiado/10" },
+      {
+        texto: "Si se lo lleva fiado, elige [[Fiado o crédito]].",
+        // v0.16.0 (CT-186): the third chip. Its flow is topic 23.
+        pista: "La tercera opción, [[Apartado]], es para guardarle los productos hasta que termine de pagar. Tiene su propio tema en esta guía.",
+        imagen: "registrar-un-fiado/10",
+      },
       {
         texto: "En [[Monto]] escribe lo que te entrega ahora. Si no te entrega nada, déjalo en blanco.",
         pista: "Lo que no pague ahora es lo que queda fiado. Si te entrega algo, debajo sale [[Método de pago]] para que digas cómo te lo dio.",
@@ -463,6 +468,12 @@ export const TEMAS: Tema[] = [
       "Tu cliente solo ve lo suyo: no ve tus otros clientes, ni tus cuentas, ni cuánto vendes.",
     ],
     notas: [
+      {
+        // v0.16.0 (CT-186): `dashboard/components/public/tus-apartados.tsx`.
+        titulo: "Si le apartaste algo",
+        texto:
+          "En su enlace también ve [[Tus apartados]]: cada uno con lo que abonó y lo que le falta para retirar. En Colombia se llaman planes separe.",
+      },
       {
         titulo: "Mándaselo solo a él",
         texto:
@@ -1231,6 +1242,12 @@ export const TEMAS: Tema[] = [
           "Mientras un cliente esté en la papelera, no puedes restaurar lo que le eliminaste. Restáuralo primero a él.",
       },
       {
+        // v0.16.0 (CT-186): its own section in /papelera, `papelera-apartados.tsx`.
+        titulo: "Los apartados tienen su propia sección",
+        texto:
+          "Un apartado que eliminas va a [[Papelera]], en la sección [[Apartados]], y vuelve con [[Restaurar]]. Solo se puede eliminar uno sin abonos o ya cancelado.",
+      },
+      {
         titulo: "Ocultar definitivamente lo saca de todas partes",
         texto:
           "Dentro de la papelera hay [[Ocultar definitivamente]]. Eso lo saca también de la papelera, así que desde ahí ya no lo encuentras. Su historial y su enlace siguen intactos. La única forma de traerlo de vuelta es subir una libreta con su cédula: Sevenz lo reconoce y te ofrece recuperarlo. Úsalo solo si estás seguro.",
@@ -1296,6 +1313,13 @@ export const TEMAS: Tema[] = [
         texto: "Toca [[Notificaciones]] para abrirla: con [[Consejos de Sevenz]] decides si te enviamos ideas para sacarle provecho a Sevenz.",
         pista: "Solo llegan durante tu prueba y si llevas días sin registrar ventas: cada 3 semanas, por WhatsApp y por correo. Apagarlos no apaga el resumen semanal.",
         imagen: "mi-negocio/8",
+      },
+      {
+        // v0.16.0 (CT-186, migration 244): a third switch in the same accordion, saved on its
+        // own. Max plan or trial only; without the plan it opens the Max notice instead.
+        texto: "Ahí mismo, con [[Notificaciones de apartado]] decides si Sevenz les avisa por WhatsApp a tus clientes de sus apartados.",
+        pista: "Les llega el resumen al apartar, un aviso antes de cada cuota y otro al completar el pago, solo a los que aceptaron recibir avisos. Vienen con el plan Max y durante tu prueba.",
+        imagen: "mi-negocio/13",
       },
       {
         // v0.13.0 (CT-182): the card between Notificaciones and Seguridad. Saved on the switch
@@ -1573,6 +1597,193 @@ export const TEMAS: Tema[] = [
         titulo: "Si solo quieres dejar de usarla",
         texto:
           "No hace falta eliminarla. Una cuenta sin plan pasa a solo lectura: sigues viendo lo que te deben y tu historial, y nada se borra.",
+      },
+    ],
+  },
+  {
+    // CT-186, v0.16.0. Labels read off the dev screens on 2026-12-08 by
+    // `dashboard/scripts/ayuda/temas/apartado.mjs`, which also takes the pictures; with
+    // `--finalizar` it creates the demo layaway that topic 24 walks through. In Colombia the app
+    // says «Plan separe» (`dashboard/lib/layaways/naming.ts`): the steps are the same.
+    slug: "apartar-un-producto",
+    numero: 23,
+    grupo: "ocasional",
+    titulo: "Apartar un producto",
+    resumen:
+      "Le guardas los productos a un cliente mientras te los paga por partes. Se los entregas cuando termine, o antes si tú quieres.",
+    descripcion:
+      "Cómo apartar productos en Sevenz: abono inicial, fecha límite, cuotas, qué pasa si el cliente cancela y los avisos por WhatsApp.",
+    pasos: [
+      {
+        texto: "Arma la venta como siempre, con [[Registrar]] y [[Fiado o venta]]. En [[3/4 Pago]], pulsa [[Pagar]].",
+        imagen: "apartar-un-producto/1",
+      },
+      {
+        texto: "En [[¿Cuánto paga?]] elige [[Apartado]].",
+        pista: "Un apartado necesita un cliente: no se puede apartar a Mostrador.",
+        imagen: "apartar-un-producto/2",
+      },
+      {
+        texto: "Si te deja algo hoy, escríbelo en [[Abono inicial (opcional)]] y elige la moneda en que te lo da.",
+        pista: "Si no abona hoy, déjalo vacío. Si abona, elige también el [[Método de pago]]. Debajo, en [[Equivalencia]], ves lo que queda guardado y qué parte del total es.",
+        imagen: "apartar-un-producto/3",
+      },
+      {
+        texto: "En [[Fecha límite]] elige hasta cuándo tiene para pagarlo.",
+        pista: "Vienen 30 días. Si llega la fecha sin completar el pago, el apartado sale como «Vencido». La app no lo cancela sola.",
+        imagen: "apartar-un-producto/4",
+      },
+      {
+        texto: "En [[Cuotas]] elige si lo paga de una vez o por partes.",
+        pista: "Lo que falta se reparte en cuotas iguales hasta la fecha límite.",
+        imagen: "apartar-un-producto/5",
+      },
+      {
+        texto: "En [[Si el cliente cancela]] elige qué pasa con lo abonado si se arrepiente.",
+        pista: "Puedes devolverle todo, quedarte con un porcentaje del total o escribir [[Otro monto]].",
+        imagen: "apartar-un-producto/6",
+      },
+      {
+        texto: "Debajo ves cuánto retendrías si cancela, en dinero y en porcentaje.",
+        imagen: "apartar-un-producto/7",
+      },
+      {
+        // The box (1d-1g) depends on the plan and on the Mi negocio switch: with it on, a green
+        // notice stands in its place; without Max or trial, ticking it opens the Max notice.
+        texto: "Si quieres que Sevenz le avise a tu cliente por WhatsApp, marca [[Activar notificaciones de sistema de apartado vía WhatsApp]].",
+        pista: "Le llega el resumen al apartar, el aviso antes de cada cuota y el aviso cuando termina de pagar. Si ya los tienes activos, en su lugar ves un aviso verde que lo dice. Vienen con el plan Max y durante tu prueba.",
+        imagen: "apartar-un-producto/8",
+      },
+      {
+        texto: "Pulsa [[Apartar]].",
+        pista: "Los productos quedan guardados: salen del disponible de tu catálogo hasta que los entregues o se cancele el apartado.",
+        imagen: "apartar-un-producto/9",
+      },
+      {
+        texto: "Revisa el abono inicial y lo que falta para retirar, y pulsa [[Continuar]].",
+        imagen: "apartar-un-producto/10",
+      },
+      {
+        texto: "En [[Buscar cliente]] escribe su nombre o su cédula, y tócalo cuando aparezca.",
+        pista: "Si no existe todavía, lo creas ahí mismo, como en una venta fiada.",
+        imagen: "apartar-un-producto/11",
+      },
+      {
+        texto: "Pulsa [[Finalizar]], que lleva el nombre de tu cliente.",
+        imagen: "apartar-un-producto/12",
+      },
+      {
+        texto: "Listo. Con [[Compartir]] le mandas el detalle del apartado, y con [[Ver apartado]] lo abres.",
+        pista: "Si Sevenz le mandó el resumen por WhatsApp, la pantalla te lo dice.",
+        imagen: "apartar-un-producto/13",
+      },
+    ],
+    notas: [
+      {
+        // `dashboard/components/dashboard/order-currency-payment-form.tsx` mounts the same fields.
+        titulo: "También desde un pedido",
+        texto:
+          "Al registrar un pedido de tu catálogo, la forma de pago ofrece [[Apartado]] con los mismos campos.",
+      },
+      {
+        titulo: "Cada moneda por su lado",
+        texto:
+          "Si apartas productos en dólares y en euros, cada moneda lleva su propio abono y lo que falta. Nunca se suman entre ellas.",
+      },
+      {
+        titulo: "En Colombia se llama plan separe",
+        texto: "Si tu negocio está en Colombia, la app dice «Plan separe» donde aquí dice «Apartado». Los pasos son los mismos.",
+      },
+    ],
+  },
+  {
+    // CT-186, v0.16.0. Read only: `dashboard/scripts/ayuda/temas/apartado-gestion.mjs <id>`
+    // opens every sheet of the demo layaway and closes it without saving.
+    slug: "abonar-entregar-o-cancelar-un-apartado",
+    numero: 24,
+    grupo: "ocasional",
+    titulo: "Abonar, entregar o cancelar un apartado",
+    resumen:
+      "Todo lo que pasa después de apartar: los abonos, la entrega, darle más tiempo o cancelarlo.",
+    descripcion:
+      "Cómo registrar abonos a un apartado en Sevenz, entregar los productos, cambiar la fecha límite o cancelarlo con su retención.",
+    pasos: [
+      {
+        texto: "En [[Inicio]], toca la tarjeta [[Apartados]].",
+        pista: "El número en rojo son los que ya están pagados y esperan que los entregues.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/1",
+      },
+      {
+        texto: "Toca el apartado que quieres ver.",
+        pista: "Primero salen los pagados por entregar, luego los vencidos, y el resto por fecha límite.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/2",
+      },
+      {
+        texto: "En el detalle ves lo abonado, lo que falta y las cuotas. Cuando te traiga dinero, pulsa [[Abonar]].",
+        pista: "También llegas aquí desde la ficha del cliente.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/3",
+      },
+      {
+        texto: "Escribe el [[Monto]], elige la moneda y el [[Método de pago]], y pulsa [[Abonar]].",
+        pista: "Arriba te dice cuánto falta para retirar, también en bolívares.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/4",
+      },
+      {
+        texto: "Cuando venga a buscarlo, pulsa [[Entregar]] y marca lo que se lleva.",
+        pista: "Solo se entrega lo que ya está cubierto por lo abonado en su moneda. Puede llevarse una parte hoy y el resto otro día.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/5",
+      },
+      {
+        texto: "Si se lleva un producto sin terminar de pagarlo, toca «Entregar … sin completar el pago» en ese producto.",
+        pista: "Lo que le falta de ese producto queda como fiado, con el plazo de pago que elijas.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/6",
+      },
+      {
+        texto: "Para darle más tiempo o cancelarlo, abre el menú de los tres puntos.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/7",
+      },
+      {
+        texto: "Con [[Cambiar fecha límite]] eliges la [[Nueva fecha límite]] y las cuotas de lo que falta.",
+        pista: "Las cuotas pagadas no cambian. Debajo ves cómo quedan las nuevas antes de guardar.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/8",
+      },
+      {
+        texto: "Con [[Cancelar apartado]], primero dices quién cancela.",
+        pista: "Si el negocio no puede entregarlo, no se aplica la retención.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/9",
+      },
+      {
+        texto: "Después eliges qué pasa con lo abonado y pulsas [[Cancelar apartado]].",
+        pista: "Puedes devolverlo todo, devolverlo menos la retención acordada, dejarlo a favor del cliente o pasarlo a otro producto. Los productos vuelven al disponible de tu catálogo.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/10",
+      },
+      {
+        texto: "Con [[Compartir]] le mandas a tu cliente el detalle del apartado.",
+        pista: "Le llega su enlace de siempre, abierto en este apartado.",
+        imagen: "abonar-entregar-o-cancelar-un-apartado/11",
+      },
+    ],
+    notas: [
+      {
+        titulo: "Cada entrega es una venta",
+        texto:
+          "Lo que entregas sale en el historial del cliente como «Apartado entregado» y cuenta en tus Reportes como venta.",
+      },
+      {
+        titulo: "Un apartado vencido no se cancela solo",
+        texto:
+          "Si pasa la fecha límite sin completar el pago, sale como «Vencido». Tú decides si le das más tiempo o lo cancelas.",
+      },
+      {
+        titulo: "Los avisos por WhatsApp",
+        texto:
+          "Con el plan Max, o durante tu prueba, Sevenz le avisa a tu cliente antes de cada cuota y cuando termina de pagar. Se encienden y se apagan en [[Mi negocio]], en [[Notificaciones de apartado]].",
+      },
+      {
+        titulo: "Eliminar un apartado",
+        texto:
+          "En el menú de los tres puntos está [[Eliminar]]. Si tiene abonos, primero hay que cancelarlo para decidir qué pasa con el dinero. Si ya entregó productos, no se puede eliminar.",
+        cuidado: true,
       },
     ],
   },
