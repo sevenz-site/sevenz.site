@@ -378,7 +378,7 @@ export const TEMAS: Tema[] = [
     grupo: "diario",
     titulo: "Atender un pedido del catálogo",
     resumen:
-      "Cuando un cliente te pide desde tu catálogo, el pedido te llega a la app. Lo revisas y lo registras como venta, de contado o fiado, sin escribir nada de nuevo.",
+      "Cuando un cliente te pide desde tu catálogo, el pedido te llega a la app. Lo revisas y lo registras como venta, de contado o fiado, o como apartado, sin escribir nada de nuevo.",
     pasos: [
       {
         texto: "En [[Inicio]], la tarjeta [[Pedidos]] te dice cuántos tienes sin atender. Tócala.",
@@ -405,7 +405,8 @@ export const TEMAS: Tema[] = [
       },
       { texto: "Pulsa [[Confirmar y continuar]].", imagen: "atender-un-pedido/6" },
       {
-        texto: "En [[2/3 Pago]] elige [[De contado]] o [[Fiado o crédito]], igual que en una venta.",
+        // v0.18.0 (CT-186): the payment of an order offers «Apartado» too.
+        texto: "En [[2/3 Pago]] elige [[De contado]], [[Fiado o crédito]] o [[Apartado]], igual que en una venta.",
         imagen: "atender-un-pedido/7",
       },
       {
@@ -426,7 +427,7 @@ export const TEMAS: Tema[] = [
         imagen: "atender-un-pedido/11",
       },
       { texto: "Pulsa [[Registrar y finalizar]].", imagen: "atender-un-pedido/12" },
-      { texto: "Listo. El pedido queda registrado como venta.", imagen: "atender-un-pedido/13" },
+      { texto: "Listo. El pedido queda registrado como venta. Si elegiste [[Apartado]], queda como apartado.", imagen: "atender-un-pedido/13" },
     ],
     notas: [],
   },
@@ -794,7 +795,7 @@ export const TEMAS: Tema[] = [
         // v0.17.0: «Métodos de pago» moved up, right after «Ventas de contado» (owner's request
         // of 2026-12-09). It sat after «Pedidos» until then.
         texto:
-          "Más abajo ves [[Por cobrar]], [[Ventas de contado]], [[Métodos de pago]], [[Transacciones]], [[Abonos]], [[Fiados]], [[Devoluciones]], [[Pedidos]], [[Plazos de pago]] y [[Mejores pagadores]].",
+          "Más abajo ves [[Por cobrar]], [[Ventas de contado]], [[Métodos de pago]], [[Transacciones]], [[Abonos]], [[Fiados]], [[Devoluciones]], [[Pedidos]], [[Plazos de pago]] y [[Mejores pagadores]]. Si tu negocio tiene apartados, también sale [[Abonos a apartados]].",
         imagen: "ver-tus-reportes/11",
       },
       {
@@ -940,8 +941,12 @@ export const TEMAS: Tema[] = [
         // v0.7.0 (CT-174): «Foto» takes one with the camera, next to «Agregar». Phones only.
         // Cap of two since 2026-11-15 (owner's request); it said «Hasta 5». Capture retaken
         // that day: the counter reads «0/2».
-        texto: "En [[Fotos (opcional)]] toca [[Agregar]] para elegirlas de tu galería, o [[Foto]] para tomarla con la cámara. Hasta 2: la primera es la portada.",
-        pista: "Con foto se vende mejor desde el catálogo. Para cambiar la portada, quita la primera: la siguiente pasa a serlo. [[Foto]] sale en el teléfono, no en la computadora.",
+        // v0.18.0 (migration 235): the cap depends on the plan, 1 photo, or 5 with Max
+        // (owner's decision of 2026-12-02). It said «Hasta 2». A product that already had more
+        // keeps them, and since 2026-12-09 the ones over the cap are blurred for the owner and
+        // hidden from the customer (`isPhotoHiddenFromCustomer`).
+        texto: "En [[Fotos (opcional)]] toca [[Agregar]] para elegirla de tu galería, o [[Foto]] para tomarla con la cámara. Va una foto por producto, que es la portada. Con el plan Max, hasta 5.",
+        pista: "Con foto se vende mejor desde el catálogo. Con el plan Max, la primera es la portada: para cambiarla, quita la primera y la siguiente pasa a serlo. Si un producto ya tenía más fotos de las que permite tu plan, las conserva: tú las ves borrosas y tu cliente solo ve las que entran en tu plan. [[Foto]] sale en el teléfono, no en la computadora.",
         imagen: "crear-un-producto/13",
       },
       {
@@ -1493,8 +1498,8 @@ export const TEMAS: Tema[] = [
         imagen: "hacer-una-promocion/3",
       },
       {
-        texto: "En [[¿Dónde aplica el descuento?]] deja marcado dónde vale: en los pedidos de tu catálogo, en tus ventas de contado y en tus ventas a fiado. Pulsa [[Siguiente]].",
-        pista: "En los pedidos del catálogo cuenta cómo lo registras tú: [[Registro de contado]] o [[Registro fiado o crédito]]. Un fiado con abono parcial cuenta como fiado.",
+        texto: "En [[¿Dónde aplica el descuento?]] deja marcado dónde vale: en los pedidos de tu catálogo y en tus ventas de contado, a fiado y en apartado. Pulsa [[Siguiente]].",
+        pista: "En los pedidos del catálogo cuenta cómo lo registras tú: [[Registro de contado]], [[Registro fiado o crédito]] o [[Registro apartado]]. Un fiado con abono parcial cuenta como fiado.",
         imagen: "hacer-una-promocion/4",
       },
       {
@@ -1763,7 +1768,7 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "Después eliges qué pasa con lo abonado y pulsas [[Cancelar apartado]].",
-        pista: "Puedes devolverlo todo, devolverlo menos la retención acordada, dejarlo a favor del cliente o pasarlo a otro producto. Los productos vuelven al disponible de tu catálogo.",
+        pista: "Puedes devolverlo todo, devolverlo menos la retención acordada, dejarlo a favor del cliente o pasarlo a otro producto. Si el cliente te debe fiados, también sale [[Abonar a sus fiados]]. Los productos vuelven al disponible de tu catálogo.",
         imagen: "abonar-entregar-o-cancelar-un-apartado/10",
       },
       {
