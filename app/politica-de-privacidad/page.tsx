@@ -156,8 +156,11 @@ export default function PoliticaDePrivacidadPage() {
               one (checked 2026-11-25: nothing under app/c, app/s or components/public reads
               product_barcodes), so the sentence after the cost says they are not published. */}
           Los productos de su catálogo: nombre, unidad, descripción, categoría, precios, sus
-          códigos de barras si trabaja con ellos, y hasta dos fotografías por producto (los
-          productos que ya tenían más conservan hasta cinco) —{" "}
+          {/* v0.18.0: photos go by plan -- one, or up to five with Max. Photos a product already
+              had over its cap stay stored (blurred for the owner, hidden from the customer), which
+              is what «las conservan» covers. Sentence approved by the owner on 2026-12-10. */}
+          códigos de barras si trabaja con ellos, y una fotografía por producto, o hasta cinco con
+          el plan Max (los productos que ya tenían más las conservan) —{" "}
           <strong>
             el nombre, la unidad, la descripción, la categoría, el precio y las fotografías se
             muestran en el link de catálogo que el Comercio comparta, de forma pública para quien
