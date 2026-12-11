@@ -40,7 +40,7 @@ export default function TerminosYCondicionesPage() {
       // DATE PENDING: dashboard v0.18.0 (the layaway, CT-186) changes sections 5 and 5 bis on
       // 2026-12-08. The date moves to the day v0.18.0 ships, on its release branch; no launch
       // day is set yet.
-      updated="28 noviembre 2026"
+      updated="10 diciembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra actualmente en fase de

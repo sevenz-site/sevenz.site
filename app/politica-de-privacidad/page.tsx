@@ -44,7 +44,7 @@ export default function PoliticaDePrivacidadPage() {
       // 2026-12-08. The date moves to the day v0.18.0 ships, on its release branch; no launch
       // day is set yet (CLAUDE.md, «Una página legal que cambia lleva la fecha del día en que se
       // PUBLICA»).
-      updated="30 noviembre 2026"
+      updated="10 diciembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación
