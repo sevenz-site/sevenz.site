@@ -37,7 +37,10 @@ export default function TerminosYCondicionesPage() {
       // not ship that day: moved to 27 November on 2026-11-27, the planned launch day. Nor on
       // the 27th: moved to 28 November on 2026-11-28, with the launch set for that night. If
       // the release goes out on another day, change it again before publishing.
-      updated="28 noviembre 2026"
+      // DATE PENDING: dashboard v0.18.0 (the layaway, CT-186) changes sections 5 and 5 bis on
+      // 2026-12-08. The date moves to the day v0.18.0 ships, on its release branch; no launch
+      // day is set yet.
+      updated="10 diciembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra actualmente en fase de
@@ -242,6 +245,12 @@ export default function TerminosYCondicionesPage() {
         entregado por WhatsApp, o que un dato registrado sea suficiente para exigir judicial o
         extrajudicialmente un pago.
       </p>
+      {/* Dashboard v0.18.0 (CT-186, the layaway). Sentence approved by the owner on 2026-12-08
+          («Sí, aplícalas»). */}
+      <p>
+        En un apartado, Sevenz no guarda ni devuelve dinero: la retención si el cliente cancela
+        es un acuerdo entre el Comercio y el Cliente Final.
+      </p>
       <p>
         <strong>
           El estado de la cuenta y el puntaje que la Plataforma muestra no son una calificación
@@ -305,7 +314,8 @@ export default function TerminosYCondicionesPage() {
       </p>
       <p>
         La cantidad disponible de cada producto es la que el Comercio registra, y la Plataforma la
-        descuenta con cada venta registrada. Los avisos de productos por agotarse o agotados son
+        descuenta con cada venta registrada y la reserva mientras un apartado está en curso. Los
+        avisos de productos por agotarse o agotados son
         orientativos: Sevenz no responde por diferencias entre esa cantidad y el inventario físico
         del Comercio.
       </p>
