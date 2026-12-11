@@ -1482,7 +1482,9 @@ export const TEMAS: Tema[] = [
   {
     // CT-184, v0.15.0. Every label below was read off the dev screens on 2026-11-30 by
     // `dashboard/scripts/ayuda/temas/promociones.mjs`, which also takes the pictures: it
-    // activates one campaign on the demo business and deletes it at the end.
+    // activates one campaign on the demo business and deletes it at the end. Step 1 and
+    // the pictures were re-taken on 2026-12-11, when the way in moved from the catalogue's
+    // ⋮ menu to the purple «Promociones» card next to «Pedidos».
     slug: "hacer-una-promocion",
     numero: 21,
     grupo: "ocasional",
@@ -1491,7 +1493,8 @@ export const TEMAS: Tema[] = [
       "Rebajas tus precios por unos días, como en el Black Friday. Tus clientes ven el descuento en tu catálogo y, al vender, Sevenz lo cobra por ti.",
     pasos: [
       {
-        texto: "En [[Catálogo]], abre el menú de los tres puntos y elige [[Promociones]].",
+        texto: "En [[Catálogo]], toca la tarjeta [[Promociones]], al lado de [[Pedidos]].",
+        pista: "La tarjeta te dice cuántas promociones tienes activas.",
         imagen: "hacer-una-promocion/1",
       },
       { texto: "Pulsa [[Crear promoción]].", imagen: "hacer-una-promocion/2" },
@@ -1517,6 +1520,7 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "Esto es lo que ve tu cliente en tu catálogo: el descuento, el precio de siempre tachado y hasta cuándo dura.",
+        pista: "Con [[Ver]] tu cliente ve solo los productos de la promoción y, si le subiste banner, la imagen completa arriba. Con la X vuelve a todo el catálogo.",
         imagen: "hacer-una-promocion/7",
       },
       {
