@@ -1,5 +1,5 @@
 // COPIA DELIBERADA de dashboard/lib/share-card.ts, igual que rate-history.ts,
-// calculator.tsx y tasa-prevista.ts. Dos repos, dos despliegues: compartir un
+// calculator.tsx y latest-published.ts. Dos repos, dos despliegues: compartir un
 // modulo entre ellos pide un paquete comun, y un paquete comun por un archivo
 // de dibujo es mas mantenimiento del que ahorra. Si esto cambia, cambia en los
 // dos — y el dibujo tiene que salir IDENTICO: es la misma marca.

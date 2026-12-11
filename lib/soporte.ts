@@ -174,10 +174,11 @@ export const TEMAS: Tema[] = [
           "Créalo con [[Registrar]] › [[Nuevo cliente]]. En [[Información de deuda]] escribes su [[Deuda antigua]], y debajo ves cuánto es en bolívares. [[Continuar con venta]] la guarda y abre una venta para ese cliente. [[Registrar y finalizar]] la guarda y te lleva a su ficha.",
       },
       {
-        // Weekend-only, so it could not be captured on a Tuesday.
-        titulo: "Los fines de semana, la tasa que viene",
+        // No picture: it is a rule, not a control. Until 2026-12-11 this note explained the
+        // «Aplicar tasa BCV prevista» checkbox, which the owner had removed that day.
+        titulo: "La tasa con la que se hace la cuenta",
         texto:
-          "Si ya se publicó la tasa del lunes, en el pago sale la casilla [[Aplicar tasa BCV prevista]]. Márcala si estás cobrando a esa tasa: cambia el equivalente en bolívares y queda guardado que usaste esa y no la del día.",
+          "La app usa siempre la última tasa que el BCV publicó. Cuando el BCV publica la del día siguiente (el viernes, la del lunes), el equivalente en bolívares pasa a calcularse con esa. No tienes que marcar nada.",
       },
     ],
   },
@@ -708,10 +709,11 @@ export const TEMAS: Tema[] = [
           "El BCV no publica sábados, domingos ni festivos. Esos días verás la última tasa publicada, y la app te lo dice.",
       },
       {
-        // Weekend-only: not captured.
-        titulo: "Para qué sirve la tasa prevista",
+        // No picture: a rule, not a control. It replaced the note on the «Aplicar tasa BCV
+        // prevista» checkbox, removed by the owner on 2026-12-11.
+        titulo: "Cuando el BCV publica la tasa del día siguiente",
         texto:
-          "El BCV publica el viernes la tasa que va a regir el lunes. Si ya salió, los fines de semana aparece la casilla [[Aplicar tasa BCV prevista]] para hacer la cuenta con esa. Nunca viene marcada, y cuando esa tasa entra en vigor la casilla desaparece sola.",
+          "El BCV publica por la tarde la tasa del día siguiente, y el viernes la del lunes. Desde ese momento la calculadora usa esa. Debajo del resultado dice de qué día es la tasa.",
       },
     ],
   },
