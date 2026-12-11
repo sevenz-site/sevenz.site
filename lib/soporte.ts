@@ -927,7 +927,8 @@ export const TEMAS: Tema[] = [
         imagen: "crear-un-producto/10",
       },
       {
-        texto: "Si también lo vendes al mayor, deja activa [[Venta al mayor]] y elige desde cuántas unidades aplica. Pulsa [[Continuar]].",
+        // «deja activa» until 2026-12-11: a new product now starts with this switch off.
+        texto: "Si también lo vendes al mayor, activa [[Venta al mayor]], pon su precio y elige desde cuántas unidades aplica. Pulsa [[Continuar]].",
         // v0.15.0 (CT-184): the campaign's checkbox sits at the end of this step, only while a
         // promotion is running or scheduled. The demo has none, so the picture does not show it.
         pista: "Si tienes una promoción activa o programada, en este paso sale una casilla con su nombre: marcada, el producto entra en la promoción.",
@@ -1656,7 +1657,9 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "En [[Si el cliente cancela]] elige qué pasa con lo abonado si se arrepiente.",
-        pista: "Puedes devolverle todo, quedarte con un porcentaje del total o escribir [[Otro monto]].",
+        // «Otro monto» until 2026-12-11, when the owner had it changed to a typed percentage.
+        // The picture still shows the old label until the release re-takes it.
+        pista: "Puedes devolverle todo, quedarte con un porcentaje del total o escribir el tuyo en [[Otro porcentaje]].",
         imagen: "apartar-un-producto/6",
       },
       {
