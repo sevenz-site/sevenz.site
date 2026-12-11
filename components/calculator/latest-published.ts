@@ -1,6 +1,6 @@
 // DELIBERATE COPY of dashboard/lib/exchange-rate/latest-published.ts, like the rest of this
 // folder: two repos, two deploys, no shared package. If the rule changes, it changes in both,
-// and in `public.latest_published_rate` (dashboard migration 253), which is the third copy.
+// and in `public.latest_published_rate` (dashboard migration 256), which is the third copy.
 //
 // THE RATE THIS PAGE USES IS THE LATEST ONE THE BCV HAS PUBLISHED. Owner's decision of
 // 2026-12-11: «El input "Aplicar tasa BCV prevista para el [Fecha]", vamos a eliminarla, el
