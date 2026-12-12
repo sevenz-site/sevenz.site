@@ -44,7 +44,10 @@ export default function PoliticaDePrivacidadPage() {
       // 2026-12-08. The date moves to the day v0.18.0 ships, on its release branch; no launch
       // day is set yet (CLAUDE.md, «Una página legal que cambia lleva la fecha del día en que se
       // PUBLICA»).
-      updated="10 diciembre 2026"
+      // DATE PENDING again: the client's email (dashboard migration 263) changes the text on
+      // 2026-12-12. Set to that day as a placeholder; the release branch moves it to the night
+      // the release that carries 263 ships.
+      updated="12 diciembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación
@@ -234,7 +237,14 @@ export default function PoliticaDePrivacidadPage() {
         </strong>
       </p>
       <ul>
-        <li>Nombre y número de WhatsApp</li>
+        {/* Dashboard migration 263 (2026-12-12): an optional email on the client's ficha, typed
+            by the Comercio or by the customer in the catalogue cart. Approved by the owner that
+            day («Sí, añádelo»). Checked in the code before writing it: the email is not in the
+            balance link's payload, nor in the catalogue, nor in any analytics event. */}
+        <li>
+          Nombre y número de WhatsApp, y su correo electrónico si se anota (es opcional). El
+          correo solo lo ve el Comercio: no se muestra en el link de saldo ni en el catálogo.
+        </li>
         <li>Montos de transacciones, abonos y saldos registrados por el Comercio</li>
         <li>Historial de esas transacciones</li>
         <li>
@@ -287,7 +297,8 @@ export default function PoliticaDePrivacidadPage() {
         </li>
         <li>
           <strong>Si hace un pedido desde el link de catálogo del Comercio</strong>: su nombre y
-          apellido, su documento de identidad y su número de WhatsApp —{" "}
+          apellido, su documento de identidad, su número de WhatsApp y, si quiere, su correo
+          electrónico —{" "}
           <strong>tecleados por la propia persona</strong>, no por el Comercio—, junto con el
           pedido en sí: qué productos pidió, en qué cantidad, a qué precio y en qué moneda, y los
           comentarios que haya escrito. El Comercio necesita esos datos para poder responderle y

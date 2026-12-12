@@ -1810,6 +1810,53 @@ export const TEMAS: Tema[] = [
       },
     ],
   },
+  {
+    // 2026-12-12, the long-press menus (dashboard 6ca66e3), asked for by the owner that day: «Un
+    // tema nuevo». Read only: `dashboard/scripts/ayuda/temas/atajos.mjs` opens each menu with
+    // the right click's event and chooses nothing. A real finger is not what it photographs.
+    slug: "atajos-al-mantener-presionado",
+    numero: 25,
+    grupo: "diario",
+    titulo: "Atajos: mantener presionado",
+    resumen:
+      "Mantén presionado un cliente, un producto o una promoción y haz lo más común sin entrar a su ficha.",
+    descripcion:
+      "Cómo usar los atajos de Sevenz: mantén presionado un cliente para registrarle un fiado o un abono, compartir su saldo o editarlo, y un producto o una promoción para editarlos o eliminarlos.",
+    pasos: [
+      {
+        texto: "En [[Clientes]] o en [[Inicio]], mantén presionado un cliente.",
+        pista: "En la computadora, haz clic derecho sobre él. Si mueves el dedo mientras lo presionas, Sevenz entiende que quieres bajar por la lista y no abre el menú.",
+        imagen: "atajos-al-mantener-presionado/1",
+      },
+      {
+        texto: "Elige qué hacer: [[Compartir saldo]], [[Editar]], [[Notificaciones]], [[Registrar fiado]], [[Registrar abono]] o [[Mover a papelera]].",
+        pista: "[[Compartir saldo]] abre WhatsApp con el mensaje de su saldo; si el cliente no tiene número guardado, Sevenz te lo pide primero. [[Mover a papelera]] te pide confirmarlo antes.",
+        imagen: "atajos-al-mantener-presionado/2",
+      },
+      {
+        texto: "En [[Catálogo]], mantén presionado un producto y elige [[Compartir]], [[Publicar en catálogo]], [[Editar]] o [[Eliminar]].",
+        pista: "La marca junto a [[Publicar en catálogo]] dice que tus clientes ya lo ven en tu catálogo: tócala para quitarlo o volver a ponerlo. [[Eliminar]] lo manda a la papelera, después de pedirte confirmarlo.",
+        imagen: "atajos-al-mantener-presionado/3",
+      },
+      {
+        texto: "En [[Catálogo]], toca la tarjeta [[Promociones]] y luego los tres puntos de una promoción.",
+        pista: "También se abre manteniendo presionada la promoción.",
+        imagen: "atajos-al-mantener-presionado/4",
+      },
+      {
+        texto: "Elige [[Editar]], [[Finalizar promoción]] o [[Eliminar promoción]].",
+        pista: "Una promoción que ya se usó en una venta o en un pedido no se puede eliminar: finalízala.",
+        imagen: "atajos-al-mantener-presionado/5",
+      },
+    ],
+    notas: [
+      {
+        titulo: "Al terminar, vuelves a donde estabas",
+        texto:
+          "Si registras un fiado o un abono desde el menú, al terminar o al volver atrás regresas a la lista desde la que lo abriste.",
+      },
+    ],
+  },
 ];
 
 export function temaPorSlug(slug: string): Tema | undefined {
