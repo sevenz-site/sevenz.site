@@ -10,21 +10,23 @@
 // calculator: «Sí, también». Until that day the next rate was a checkbox, offered from Friday
 // noon to Monday.
 //
-// The next rate replaces the one in force when it is newer and within 5 % of it. The band is a
-// safety net, not the owner's rule: a broken reading used to need a person to tick it, and
-// applied by itself it would be the figure a shopkeeper charges with.
+// The next rate replaces the one in force when it is newer and believable, with NO CAP on how far
+// it moves: owner's decision of 2026-12-12, «sin tope». Until then a jump of more than 5 % was
+// held back, a safety net of ours. A broken reading (2026-11-05: a euro of 1,006 where it was
+// 1.006,xx, the thousands dot read as a decimal) is still refused, by what it is: a dollar under
+// Bs. 100 or a euro outside 0.7 to 1.6 dollars, the dashboard's `rate-guard.ts` numbers.
 
-export const NEXT_RATE_TOLERANCE = 0.05;
+const MIN_BS_PER_USD = 100;
+const MIN_EUR_PER_USD = 0.7;
+const MAX_EUR_PER_USD = 1.6;
 
 export type RateInForce = { usd: number; eur: number; rateDate: string | null };
 export type NextRate = { fecha: string; usd: number; eur: number };
 export type LatestPublished = RateInForce & { fromNext: boolean };
 
-// Rounded to nine decimals before comparing: `105 / 100 - 1` is 0.050000000000000044 in floating
-// point, so a jump of exactly 5 % was refused here and accepted by the SQL copy, which works in
-// exact decimals. Found on 2026-12-11 by the border case of the suite.
-function within(next: number, inForce: number): boolean {
-  return Math.round(Math.abs(next / inForce - 1) * 1e9) / 1e9 <= NEXT_RATE_TOLERANCE;
+function believable(usd: number, eur: number): boolean {
+  const ratio = eur / usd;
+  return usd >= MIN_BS_PER_USD && ratio >= MIN_EUR_PER_USD && ratio <= MAX_EUR_PER_USD;
 }
 
 export function latestPublishedRate(inForce: RateInForce, next: NextRate | null | undefined): LatestPublished {
@@ -38,7 +40,7 @@ export function latestPublishedRate(inForce: RateInForce, next: NextRate | null 
     Number.isFinite(nextUsd) && Number.isFinite(nextEur) && nextUsd > 0 && nextEur > 0 && usd > 0 && eur > 0;
   if (!usable) return held;
   if (inForce.rateDate && next.fecha <= inForce.rateDate) return held;
-  if (!within(nextUsd, usd) || !within(nextEur, eur)) return held;
+  if (!believable(nextUsd, nextEur)) return held;
   return { usd: nextUsd, eur: nextEur, rateDate: next.fecha, fromNext: true };
 }
 
