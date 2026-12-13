@@ -7,13 +7,8 @@ import { convert, type Currency, type Rate } from "@/components/calculator/conve
 import { CurrencyFlagIcon } from "@/components/calculator/currency-flag-icon";
 import { BS_DECIMALS, formatBs, formatBsAmount, formatDisplayCurrency, formatRateEquivalence } from "@/components/calculator/format";
 import { useBcvRate } from "@/components/calculator/use-bcv-rate";
-import { Checkbox } from "@/components/ui/checkbox";
-import { getRateHistory } from "@/components/calculator/rate-history";
-import {
-  etiquetaDePrevista,
-  tasaPrevistaDe,
-  type TasaPrevista,
-} from "@/components/calculator/tasa-prevista";
+import { getRateHistory, type RateHistoryPoint } from "@/components/calculator/rate-history";
+import { applyLatestPublished } from "@/components/calculator/latest-published";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -140,34 +135,12 @@ function RateConverter({
   // their number.
   const [pristine, setPristine] = useState(true);
   const [shared, setShared] = useState(false);
-  // La proxima tasa publicada, si toca ofrecerla. getRateHistory esta cacheado
-  // a nivel de modulo y la tabla de abajo lo llama tambien, asi que esto no
-  // añade una segunda peticion.
-  const [prevista, setPrevista] = useState<TasaPrevista | null>(null);
-  const [usarPrevista, setUsarPrevista] = useState(false);
-
-  useEffect(() => {
-    let cancelado = false;
-    getRateHistory()
-      .then((historial) => {
-        if (!cancelado) setPrevista(tasaPrevistaDe(historial));
-      })
-      // Sin tasa prevista no se ofrece nada y la calculadora funciona igual:
-      // esto es un extra, no una dependencia.
-      .catch(() => {});
-    return () => {
-      cancelado = true;
-    };
-  }, []);
-
-  // La tasa con la que se calcula de verdad, no solo una etiqueta.
-  // `usdt` se arrastra tal cual y eso es deliberado: la tasa prevista es la
-  // PRÓXIMA TASA DEL BCV, y el BCV no publica ninguna tasa de USDT. Sin este
-  // arrastre explícito, marcar la casilla de la prevista dejaría el USDT en
-  // undefined y su pestaña se apagaría sola a mitad de uso.
-  const tasaEnUso: Rate = usarPrevista && prevista
-    ? { usd: prevista.usd, eur: prevista.eur, usdt: rate.usdt }
-    : rate;
+  // THE RATE IT IS GIVEN IS THE ONE IT USES. Until 2026-12-11 this component read the history
+  // itself and, from Friday noon to Monday, offered «Aplicar tasa BCV prevista para el lunes…»;
+  // ticking it swapped the rate. The owner had the checkbox removed: the page now applies the
+  // latest published rate by itself, in `Calculator` below, so the banner, this card and the
+  // shared image all carry the same figure. `usdt` rides along untouched, as before.
+  const tasaEnUso: Rate = rate;
 
   const pairRate =
     pair === "USD" ? tasaEnUso.usd : pair === "EUR" ? tasaEnUso.eur : (tasaEnUso.usdt ?? 0);
@@ -213,9 +186,7 @@ function RateConverter({
   // de hace un minuto. Lleva la casa, que es lo que se puede comprobar.
   const stampLabel = pair === "USDT"
     ? "Binance P2P · precio de ahora"
-    : usarPrevista && prevista
-      ? `Tasa BCV prevista para ${etiquetaDePrevista(prevista.fecha)}`
-      : rateDate
+    : rateDate
         ? `Tasa BCV del ${formatRateDate(rateDate)}`
         : "Tasa BCV";
   // This page always asks the provider live, so its rate is by definition the
@@ -439,39 +410,12 @@ function RateConverter({
             justo debajo de la cifra, que es donde más cuesta. Se veía solo en
             fin de semana o festivo, que es cuando esta página tiene más
             tráfico. Ver CT-23. */}
-        {noPublicationToday && !usarPrevista && pair !== "USDT" ? (
+        {noPublicationToday && pair !== "USDT" ? (
           <span className="text-xs opacity-70">
             El BCV no publica sábados, domingos ni festivos. Esta es la última tasa publicada.
           </span>
         ) : null}
       </div>
-
-      {/* Solo cuando hay una tasa futura publicada y estamos en la ventana del
-          fin de semana. El resto del tiempo no existe: una casilla que casi
-          siempre está apagada se vuelve decorado y deja de leerse justo el día
-          que importa.
-
-          Fuera de la tarjeta oscura, no dentro: es una decisión sobre el
-          cálculo, no un dato más del resultado.
-
-          mb-1 sobre el gap-3 del contenedor = 16px hasta "Compartir". El label
-          ocupa todo el ancho, así que con 12px el dedo caía en el botón de
-          abajo al intentar marcar la casilla. */}
-      {/* EN USDT NO SE OFRECE. La tasa prevista es la PRÓXIMA TASA DEL BCV, y
-          el BCV no publica ninguna de USDT. El cálculo ya la ignora —
-          `tasaEnUso` arrastra `rate.usdt` sin tocarlo, a propósito — así que
-          marcarla cambiaba la casilla y no movía la cifra. Una acción que
-          parece hacer algo y no hace nada. Ver CT-23. */}
-      {prevista && pair !== "USDT" ? (
-        <label className="mb-1 flex cursor-pointer items-start gap-2 text-sm">
-          <Checkbox
-            checked={usarPrevista}
-            onCheckedChange={(v) => setUsarPrevista(v === true)}
-            className="mt-0.5"
-          />
-          <span>Aplicar tasa BCV prevista para {etiquetaDePrevista(prevista.fecha)}</span>
-        </label>
-      ) : null}
 
       <Button type="button" variant="outline" onClick={handleShare}>
         {shared ? "Copiado" : "Compartir"}
@@ -481,8 +425,42 @@ function RateConverter({
   );
 }
 
+// How long the figure waits for the history before showing the rate in force alone. Without
+// the wait the banner would print today's rate and swap it for tomorrow's a second later, under
+// the eyes of somebody already reading it. If the history arrives after this, the figure is
+// corrected then: ending on the right number matters more than not moving.
+const HISTORY_WAIT_MS = 3_000;
+
 export function Calculator() {
-  const { rate, loading, error, usdt } = useBcvRate();
+  const { rate: inForce, loading: loadingRate, error, usdt } = useBcvRate();
+  const [history, setHistory] = useState<{ settled: boolean; points: RateHistoryPoint[] }>({
+    settled: false,
+    points: [],
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    const giveUp = setTimeout(() => {
+      if (!cancelled) setHistory((h) => (h.settled ? h : { settled: true, points: [] }));
+    }, HISTORY_WAIT_MS);
+    getRateHistory()
+      .then((points) => {
+        if (!cancelled) setHistory({ settled: true, points });
+      })
+      // With no history the page works as it always did, on the rate in force.
+      .catch(() => {
+        if (!cancelled) setHistory({ settled: true, points: [] });
+      });
+    return () => {
+      cancelled = true;
+      clearTimeout(giveUp);
+    };
+  }, []);
+
+  const loading = loadingRate || (inForce !== null && !error && !history.settled);
+  // THE LATEST PUBLISHED RATE, for the whole page: the banner, the card and the shared image.
+  // See `latest-published.ts` for the rule and the owner's decision of 2026-12-11.
+  const rate = inForce && !loading ? applyLatestPublished(inForce, history.points, todayInCaracas()) : null;
 
   return (
     <div className="flex w-full flex-col items-center">

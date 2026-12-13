@@ -44,7 +44,10 @@ export default function PoliticaDePrivacidadPage() {
       // 2026-12-08. The date moves to the day v0.18.0 ships, on its release branch; no launch
       // day is set yet (CLAUDE.md, «Una página legal que cambia lleva la fecha del día en que se
       // PUBLICA»).
-      updated="10 diciembre 2026"
+      // DATE PENDING again: the client's email (dashboard migration 263) changes the text on
+      // 2026-12-12. Set to that day as a placeholder; the release branch moves it to the night
+      // the release that carries 263 ships.
+      updated="13 diciembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación
@@ -234,7 +237,14 @@ export default function PoliticaDePrivacidadPage() {
         </strong>
       </p>
       <ul>
-        <li>Nombre y número de WhatsApp</li>
+        {/* Dashboard migration 263 (2026-12-12): an optional email on the client's ficha, typed
+            by the Comercio or by the customer in the catalogue cart. Approved by the owner that
+            day («Sí, añádelo»). Checked in the code before writing it: the email is not in the
+            balance link's payload, nor in the catalogue, nor in any analytics event. */}
+        <li>
+          Nombre y número de WhatsApp, y su correo electrónico si se anota (es opcional). El
+          correo solo lo ve el Comercio: no se muestra en el link de saldo ni en el catálogo.
+        </li>
         <li>Montos de transacciones, abonos y saldos registrados por el Comercio</li>
         <li>Historial de esas transacciones</li>
         <li>
@@ -287,7 +297,8 @@ export default function PoliticaDePrivacidadPage() {
         </li>
         <li>
           <strong>Si hace un pedido desde el link de catálogo del Comercio</strong>: su nombre y
-          apellido, su documento de identidad y su número de WhatsApp —{" "}
+          apellido, su documento de identidad, su número de WhatsApp y, si quiere, su correo
+          electrónico —{" "}
           <strong>tecleados por la propia persona</strong>, no por el Comercio—, junto con el
           pedido en sí: qué productos pidió, en qué cantidad, a qué precio y en qué moneda, y los
           comentarios que haya escrito. El Comercio necesita esos datos para poder responderle y
@@ -413,6 +424,16 @@ export default function PoliticaDePrivacidadPage() {
           desactivarlos desde <em>Mi negocio</em>, en Notificaciones, o con el enlace de baja que
           trae cada correo, sin perder el resumen semanal ni los avisos de su cuenta.
         </li>
+        {/* Dashboard MS-5, push notifications to the owner's devices. Sentence approved by the
+            owner on 2026-12-12 («Sí, apruébalos»). */}
+        <li>
+          <strong>Avisos en este teléfono</strong>: si el Comercio los activa, le avisamos en su
+          teléfono o computadora, aunque no tenga Sevenz abierto, de un pedido nuevo de su
+          catálogo o de un aviso de WhatsApp que no le llegó a un cliente. Para eso guardamos una
+          dirección técnica de cada aparato donde los activó, sin nombre ni número de teléfono.
+          Cada aparato se activa por separado, y puede apagarlos desde <em>Mi negocio</em>, en
+          Notificaciones.
+        </li>
         <li>
           Comunicarnos con el Cliente Final por WhatsApp, <strong>solo si dio su permiso</strong>.
           Hoy le enviamos tres cosas: un <strong>aviso antes de la fecha de cada cuota</strong> que
@@ -430,7 +451,12 @@ export default function PoliticaDePrivacidadPage() {
           </strong>
           . De los avisos de cuota, del fiado y del apartado juntos, recibe uno por semana como
           mucho. Más adelante podremos avisarle también
-          el día que vence, o recordarle su saldo pendiente si no hay fecha acordada.
+          el día que vence, o recordarle su saldo pendiente si no hay fecha acordada.{" "}
+          {/* Dashboard MS-56, the client notices in the owner's bell. Sentence approved by the
+              owner on 2026-12-12 («Sí, apruébalos»). */}
+          De cada aviso guardamos la cifra que le comunicamos y, si toca el botón del mensaje, el
+          momento en que abrió su saldo desde él, para que el Comercio lo vea en sus
+          notificaciones.
         </li>
         <li>
           <strong>De dónde sale ese permiso</strong>, porque no hay un solo camino: el Cliente Final
@@ -551,6 +577,18 @@ export default function PoliticaDePrivacidadPage() {
               <td>WhatsApp / Meta</td>
               <td>Entrega del mensaje al teléfono del Cliente Final</td>
               <td>Los mismos datos que Kapso le transmite para poder entregarlos</td>
+            </tr>
+            {/* Dashboard MS-5 (push). Row approved by the owner on 2026-12-12 («Sí, apruébalos»). */}
+            <tr>
+              <td>
+                El servicio de avisos del teléfono o del navegador (Google, Apple, Mozilla o
+                Microsoft, según el aparato)
+              </td>
+              <td>Entrega de los avisos en el teléfono o la computadora del Comercio</td>
+              <td>
+                La dirección técnica del aparato y el aviso, que viaja cifrado: el servicio lo
+                entrega sin poder leer su contenido
+              </td>
             </tr>
             <tr>
               <td>Mixpanel</td>

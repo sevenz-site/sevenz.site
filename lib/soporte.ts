@@ -84,65 +84,90 @@ export const TEMAS: Tema[] = [
         imagen: "registrar-un-fiado/6",
       },
       {
-        texto: "En [[3/4 Pago]] hay una tarjeta por moneda. Pulsa [[Pagar]] en cada una.",
-        pista: "Si la venta mezcla monedas, cada una lleva su propio pago. Nunca se suman entre ellas.",
+        // v0.19.0 (2026-12-13): the payment step is a PAGE. A sale in one currency has no card
+        // with «Pagar» and no sheet any more: «3/4 Registrar pago» is the form itself and ends
+        // in «Continuar», and the screen that summed up what was left owing is gone. The topic
+        // went from 19 steps to 18. Every label below was read off the release's screens that
+        // day; the cards with «Pagar» survive only when the sale mixes currencies (see the notes).
+        texto: "En [[3/4 Registrar pago]] ves el total de la venta. Si te paga todo ahora, deja [[De contado]]: el monto ya viene escrito.",
+        pista: "El monto está en bolívares. Si te paga en otra moneda, toca [[Bolívares]], al lado del monto, y cámbiala; debajo, en [[Equivalencia]], ves lo que va a quedar guardado.",
         imagen: "registrar-un-fiado/7",
-      },
-      {
-        texto: "Si te paga todo ahora, deja [[De contado]]: el monto ya viene escrito.",
-        pista: "El monto está en bolívares. Si te paga en otra moneda, tócala al lado del monto y cámbiala; debajo, en [[Equivalencia]], ves lo que va a quedar guardado.",
-        imagen: "registrar-un-fiado/8",
       },
       {
         // v0.10.0 (migration 214). It only shows when something is paid now. Since v0.14.0 it
         // opens empty on «Seleccionar opción» and is required, and «Otro» closes both lists
         // (owner's request of 2026-11-26, dashboard lib/payments/methods.ts). v0.13.0 added
-        // «Biopago» to the Venezuelan list, after «Punto».
+        // «Biopago» to the Venezuelan list. v0.19.0: the list is alphabetical, with «Otro»
+        // still last, and has «Cashea».
         texto: "En [[Método de pago]] elige cómo te pagó.",
-        pista: "Es obligatorio: si no eliges uno, la app no te deja seguir. Por ejemplo [[Pago móvil]], [[Efectivo]], [[Punto]] o [[Biopago]]; si no está en la lista, elige [[Otro]].",
-        imagen: "registrar-un-fiado/9",
+        pista: "Es obligatorio: si no eliges uno, la app te lo pide y no te deja seguir. Por ejemplo [[Pago móvil]], [[Efectivo]], [[Punto]], [[Biopago]] o [[Cashea]]. Van en orden alfabético; si el tuyo no está, elige [[Otro]], que es el último.",
+        imagen: "registrar-un-fiado/8",
       },
       {
         texto: "Si se lo lleva fiado, elige [[Fiado o crédito]].",
         // v0.16.0 (CT-186): the third chip. Its flow is topic 23.
         pista: "La tercera opción, [[Apartado]], es para guardarle los productos hasta que termine de pagar. Tiene su propio tema en esta guía.",
-        imagen: "registrar-un-fiado/10",
+        imagen: "registrar-un-fiado/9",
       },
       {
         texto: "En [[Monto]] escribe lo que te entrega ahora. Si no te entrega nada, déjalo en blanco.",
         pista: "Lo que no pague ahora es lo que queda fiado. Si te entrega algo, debajo sale [[Método de pago]] para que digas cómo te lo dio.",
-        imagen: "registrar-un-fiado/11",
+        imagen: "registrar-un-fiado/10",
       },
       {
         texto: "Elige el [[Plazo de pago]] que acordaron y, si va por partes, las [[Cuotas]].",
         pista: "Si acordaron unos días que no están en la lista, elige [[Otro plazo…]] y escríbelos.",
+        imagen: "registrar-un-fiado/11",
+      },
+      {
+        // v0.19.0 (owner's request of 2026-12-11): the table of cuotas has a date input per
+        // cuota. It shows with two cuotas or more and a term. The picture moves no date.
+        texto: "Si va por cuotas, debajo sale una tabla con el monto de cada una y, en [[Vence]], su fecha. Si acordaron otro día, toca la fecha y cámbiala.",
+        pista: "Si mueves la última, la app te dice en cuántos días queda el plazo. Con [[Restablecer fechas]] vuelven las que calculó la app.",
         imagen: "registrar-un-fiado/12",
       },
       {
-        texto: "Si quieres, adjunta una [[Foto (opcional)]] y una [[Descripción (opcional)]]. Pulsa [[Pagar]].",
+        texto: "Si quieres, adjunta una [[Foto (opcional)]] y una [[Descripción (opcional)]]. Pulsa [[Continuar]].",
         imagen: "registrar-un-fiado/13",
       },
-      { texto: "Revisa lo que queda debiendo y pulsa [[Continuar]].", imagen: "registrar-un-fiado/14" },
       {
+        // v0.19.0: «Correo (opcional)» is new among the fields of a client created here.
         texto: "En [[4/4 Información del cliente]], escribe su nombre o su cédula en [[Buscar cliente]].",
-        pista: "Si no existe todavía, llena ahí mismo [[Nombre del cliente]] y [[Documento]]. El [[WhatsApp (opcional)]] vale la pena: es por donde le vas a mandar su saldo.",
-        imagen: "registrar-un-fiado/15",
+        pista: "Si no existe todavía, llena ahí mismo [[Nombre del cliente]] y [[Documento]]. El [[WhatsApp (opcional)]] vale la pena: es por donde le vas a mandar su saldo. También puedes anotar su [[Correo (opcional)]] y su [[Dirección (opcional)]].",
+        imagen: "registrar-un-fiado/14",
       },
-      { texto: "Tócalo cuando aparezca.", imagen: "registrar-un-fiado/16" },
+      { texto: "Tócalo cuando aparezca.", imagen: "registrar-un-fiado/15" },
       {
         texto:
           "Marca la casilla de que acepta recibir avisos de su saldo por WhatsApp solo si se lo preguntaste y te dijo que sí.",
         pista:
           "Si ya te dio permiso antes, la casilla no sale. Y si quieres quitárselos, es en su ficha, en el menú de los tres puntos › [[Notificaciones]].",
-        imagen: "registrar-un-fiado/17",
+        imagen: "registrar-un-fiado/16",
       },
-      { texto: "Pulsa [[Finalizar]], que lleva el nombre de tu cliente.", imagen: "registrar-un-fiado/18" },
+      { texto: "Pulsa [[Finalizar]], que lleva el nombre de tu cliente.", imagen: "registrar-un-fiado/17" },
       {
         texto: "Listo. Con [[Compartir]] le mandas el resumen de la compra como imagen.",
-        imagen: "registrar-un-fiado/19",
+        imagen: "registrar-un-fiado/18",
       },
     ],
     notas: [
+      {
+        // v0.19.0 (owner's requests of 2026-12-11). Read off the release's screens on
+        // 2026-12-13: the arrow and the browser's back both went from «Registrar pago» to the
+        // cart with the cart intact, and «Cancelar» shows from the cart on. No picture: it is a
+        // behaviour of every step, not one control of this walk.
+        titulo: "Volver un paso, o cancelar la venta",
+        texto:
+          "La flecha de arriba y el botón de atrás de tu teléfono te devuelven un paso, sin perder el carrito. Para salir del todo, pulsa [[Cancelar]], arriba a la derecha, que sale desde el carrito en adelante. La app pregunta [[¿Cancelar esta venta?]]: con [[Cancelar venta]] se pierden los productos del carrito y los pagos que anotaste, y con [[Seguir con la venta]] vuelves a donde estabas.",
+      },
+      {
+        // v0.19.0: the cards with «Pagar» are only for a cart in two currencies, which gets a
+        // fifth step. Read off the release's screens on 2026-12-13 (Arroz in dollars, Aceite
+        // de oliva in euros). No picture: the steps above walk a sale in one currency.
+        titulo: "Si la venta mezcla dólares y euros",
+        texto:
+          "La venta pasa a tener cinco pasos. En [[3/5 Pago]] sale una tarjeta por moneda: pulsa [[Pagar]] en cada una y registra su pago, de contado o fiado. Cada moneda lleva el suyo y nunca se suman entre ellas.",
+      },
       {
         titulo: "El plazo no es un adorno",
         texto:
@@ -174,18 +199,20 @@ export const TEMAS: Tema[] = [
           "Créalo con [[Registrar]] › [[Nuevo cliente]]. En [[Información de deuda]] escribes su [[Deuda antigua]], y debajo ves cuánto es en bolívares. [[Continuar con venta]] la guarda y abre una venta para ese cliente. [[Registrar y finalizar]] la guarda y te lleva a su ficha.",
       },
       {
-        // Weekend-only, so it could not be captured on a Tuesday.
-        titulo: "Los fines de semana, la tasa que viene",
+        // No picture: it is a rule, not a control. Until 2026-12-11 this note explained the
+        // «Aplicar tasa BCV prevista» checkbox, which the owner had removed that day.
+        titulo: "La tasa con la que se hace la cuenta",
         texto:
-          "Si ya se publicó la tasa del lunes, en el pago sale la casilla [[Aplicar tasa BCV prevista]]. Márcala si estás cobrando a esa tasa: cambia el equivalente en bolívares y queda guardado que usaste esa y no la del día.",
+          "La app usa siempre la última tasa que el BCV publicó. Cuando el BCV publica la del día siguiente (el viernes, la del lunes), el equivalente en bolívares pasa a calcularse con esa. No tienes que marcar nada.",
       },
     ],
   },
   {
     // v0.13.0 (CT-183, «Omitir»). Captures by `dashboard/scripts/ayuda/temas/venta-sin-producto.mjs`,
-    // read only: it stops on the Pago step. The first two steps reuse the pictures of
+    // read only: it stops on the payment step. The first two steps reuse the pictures of
     // «Registrar una venta o un fiado», which show the same two taps. Labels read off the dev
-    // app on 2026-11-25.
+    // app on 2026-11-25; the last step again on 2026-12-13 (v0.19.0), when the payment step
+    // became a page with no «Pagar» card in front of it.
     slug: "vender-sin-producto",
     numero: 2,
     grupo: "diario",
@@ -218,7 +245,8 @@ export const TEMAS: Tema[] = [
         imagen: "vender-sin-producto/4",
       },
       {
-        texto: "En [[3/4 Pago]], pulsa [[Pagar]] y sigue como en cualquier venta: de contado o fiado, y al final, de quién es.",
+        texto: "En [[3/4 Registrar pago]] sigue como en cualquier venta: elige [[De contado]] o [[Fiado o crédito]], pulsa [[Continuar]] y, al final, di de quién es.",
+        pista: "En una venta sin producto no sale [[Apartado]].",
         imagen: "vender-sin-producto/5",
       },
     ],
@@ -708,10 +736,11 @@ export const TEMAS: Tema[] = [
           "El BCV no publica sábados, domingos ni festivos. Esos días verás la última tasa publicada, y la app te lo dice.",
       },
       {
-        // Weekend-only: not captured.
-        titulo: "Para qué sirve la tasa prevista",
+        // No picture: a rule, not a control. It replaced the note on the «Aplicar tasa BCV
+        // prevista» checkbox, removed by the owner on 2026-12-11.
+        titulo: "Cuando el BCV publica la tasa del día siguiente",
         texto:
-          "El BCV publica el viernes la tasa que va a regir el lunes. Si ya salió, los fines de semana aparece la casilla [[Aplicar tasa BCV prevista]] para hacer la cuenta con esa. Nunca viene marcada, y cuando esa tasa entra en vigor la casilla desaparece sola.",
+          "El BCV publica por la tarde la tasa del día siguiente, y el viernes la del lunes. Desde ese momento la calculadora usa esa. Debajo del resultado dice de qué día es la tasa.",
       },
     ],
   },
@@ -882,7 +911,8 @@ export const TEMAS: Tema[] = [
       { texto: "En [[Catálogo]], pulsa [[Crear producto]].", imagen: "crear-un-producto/1" },
       { texto: "En [[1/4 Información del producto]], escribe el [[Nombre del producto]].", imagen: "crear-un-producto/2" },
       {
-        texto: "En [[Disponible en inventario]] pon cuántos tienes.",
+        // «Disponible en inventario» until 2026-12-11, when the owner had the field renamed.
+        texto: "En [[Cantidad en inventario]] pon cuántos tienes.",
         pista: "Baja sola con cada venta. Cuando repongas, lo actualizas en la ficha del producto.",
         imagen: "crear-un-producto/3",
       },
@@ -925,7 +955,8 @@ export const TEMAS: Tema[] = [
         imagen: "crear-un-producto/10",
       },
       {
-        texto: "Si también lo vendes al mayor, deja activa [[Venta al mayor]] y elige desde cuántas unidades aplica. Pulsa [[Continuar]].",
+        // «deja activa» until 2026-12-11: a new product now starts with this switch off.
+        texto: "Si también lo vendes al mayor, activa [[Venta al mayor]], pon su precio y elige desde cuántas unidades aplica. Pulsa [[Continuar]].",
         // v0.15.0 (CT-184): the campaign's checkbox sits at the end of this step, only while a
         // promotion is running or scheduled. The demo has none, so the picture does not show it.
         pista: "Si tienes una promoción activa o programada, en este paso sale una casilla con su nombre: marcada, el producto entra en la promoción.",
@@ -1479,7 +1510,9 @@ export const TEMAS: Tema[] = [
   {
     // CT-184, v0.15.0. Every label below was read off the dev screens on 2026-11-30 by
     // `dashboard/scripts/ayuda/temas/promociones.mjs`, which also takes the pictures: it
-    // activates one campaign on the demo business and deletes it at the end.
+    // activates one campaign on the demo business and deletes it at the end. Step 1 and
+    // the pictures were re-taken on 2026-12-11, when the way in moved from the catalogue's
+    // ⋮ menu to the purple «Promociones» card next to «Pedidos».
     slug: "hacer-una-promocion",
     numero: 21,
     grupo: "ocasional",
@@ -1488,7 +1521,8 @@ export const TEMAS: Tema[] = [
       "Rebajas tus precios por unos días, como en el Black Friday. Tus clientes ven el descuento en tu catálogo y, al vender, Sevenz lo cobra por ti.",
     pasos: [
       {
-        texto: "En [[Catálogo]], abre el menú de los tres puntos y elige [[Promociones]].",
+        texto: "En [[Catálogo]], toca la tarjeta [[Promociones]], al lado de [[Pedidos]].",
+        pista: "La tarjeta te dice cuántas promociones tienes activas.",
         imagen: "hacer-una-promocion/1",
       },
       { texto: "Pulsa [[Crear promoción]].", imagen: "hacer-una-promocion/2" },
@@ -1514,6 +1548,7 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "Esto es lo que ve tu cliente en tu catálogo: el descuento, el precio de siempre tachado y hasta cuándo dura.",
+        pista: "Con [[Ver]] tu cliente ve solo los productos de la promoción y, si le subiste banner, la imagen completa arriba. Con la X vuelve a todo el catálogo.",
         imagen: "hacer-una-promocion/7",
       },
       {
@@ -1619,6 +1654,11 @@ export const TEMAS: Tema[] = [
     // `dashboard/scripts/ayuda/temas/apartado.mjs`, which also takes the pictures; with
     // `--finalizar` it creates the demo layaway that topic 24 walks through. In Colombia the app
     // says «Plan separe» (`dashboard/lib/layaways/naming.ts`): the steps are the same.
+    //
+    // v0.19.0 (2026-12-13): the payment step is a page. No «Pagar» card and no sheet: the
+    // layaway's fields are on «3/4 Registrar pago», its button reads «Continuar» (it was
+    // «Apartar») and the screen that summed up the first payment is gone, so the topic went
+    // from 13 steps to 12. Labels read again off the release's screens that day.
     slug: "apartar-un-producto",
     numero: 23,
     grupo: "ocasional",
@@ -1629,11 +1669,11 @@ export const TEMAS: Tema[] = [
       "Cómo apartar productos en Sevenz: abono inicial, fecha límite, cuotas, qué pasa si el cliente cancela y los avisos por WhatsApp.",
     pasos: [
       {
-        texto: "Arma la venta como siempre, con [[Registrar]] y [[Fiado o venta]]. En [[3/4 Pago]], pulsa [[Pagar]].",
+        texto: "Arma la venta como siempre, con [[Registrar]] y [[Fiado o venta]]. En [[2/4 Carrito]], pulsa [[Ir a pago]].",
         imagen: "apartar-un-producto/1",
       },
       {
-        texto: "En [[¿Cuánto paga?]] elige [[Apartado]].",
+        texto: "En [[3/4 Registrar pago]], en [[¿Cuánto paga?]], elige [[Apartado]].",
         pista: "Un apartado necesita un cliente: no se puede apartar a Mostrador.",
         imagen: "apartar-un-producto/2",
       },
@@ -1654,7 +1694,9 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "En [[Si el cliente cancela]] elige qué pasa con lo abonado si se arrepiente.",
-        pista: "Puedes devolverle todo, quedarte con un porcentaje del total o escribir [[Otro monto]].",
+        // «Otro monto» until 2026-12-11, when the owner had it changed to a typed percentage.
+        // The picture was re-taken with the new label on 2026-12-13 (v0.19.0).
+        pista: "Puedes devolverle todo, quedarte con un porcentaje del total o escribir el tuyo en [[Otro porcentaje]].",
         imagen: "apartar-un-producto/6",
       },
       {
@@ -1669,27 +1711,24 @@ export const TEMAS: Tema[] = [
         imagen: "apartar-un-producto/8",
       },
       {
-        texto: "Pulsa [[Apartar]].",
-        pista: "Los productos quedan guardados: salen del disponible de tu catálogo hasta que los entregues o se cancele el apartado.",
+        // «Apartar» until v0.19.0. Nothing is saved here: the layaway is written by «Finalizar».
+        texto: "Si quieres, adjunta una [[Foto (opcional)]] y una [[Descripción (opcional)]]. Pulsa [[Continuar]].",
+        pista: "Todavía no se guarda nada: el apartado queda registrado al final, con [[Finalizar]]. Desde ese momento los productos salen del disponible de tu catálogo hasta que los entregues o se cancele el apartado.",
         imagen: "apartar-un-producto/9",
       },
       {
-        texto: "Revisa el abono inicial y lo que falta para retirar, y pulsa [[Continuar]].",
+        texto: "En [[4/4 Información del cliente]], escribe su nombre o su cédula en [[Buscar cliente]], y tócalo cuando aparezca.",
+        pista: "Si no existe todavía, lo creas ahí mismo, como en una venta fiada. Debajo de su nombre ves lo que le falta para retirar.",
         imagen: "apartar-un-producto/10",
       },
       {
-        texto: "En [[Buscar cliente]] escribe su nombre o su cédula, y tócalo cuando aparezca.",
-        pista: "Si no existe todavía, lo creas ahí mismo, como en una venta fiada.",
-        imagen: "apartar-un-producto/11",
-      },
-      {
         texto: "Pulsa [[Finalizar]], que lleva el nombre de tu cliente.",
-        imagen: "apartar-un-producto/12",
+        imagen: "apartar-un-producto/11",
       },
       {
         texto: "Listo. Con [[Compartir]] le mandas el detalle del apartado, y con [[Ver apartado]] lo abres.",
         pista: "Si Sevenz le mandó el resumen por WhatsApp, la pantalla te lo dice.",
-        imagen: "apartar-un-producto/13",
+        imagen: "apartar-un-producto/12",
       },
     ],
     notas: [
@@ -1748,8 +1787,12 @@ export const TEMAS: Tema[] = [
         imagen: "abonar-entregar-o-cancelar-un-apartado/5",
       },
       {
-        texto: "Si se lleva un producto sin terminar de pagarlo, toca «Entregar … sin completar el pago» en ese producto.",
-        pista: "Lo que le falta de ese producto queda como fiado, con el plazo de pago que elijas.",
+        // «Entregar … sin completar el pago» until 2026-12-11: the owner had the label shortened.
+        // With several uncovered products each button still carries its product's name.
+        texto: "Si se lleva un producto sin terminar de pagarlo, toca [[Entregar sin completar pago]] en ese producto.",
+        // The picture has two uncovered products, so its buttons read «Entregar Harina de maíz
+        // 1 kg sin completar pago»: the hint says so, or the label above would not match it.
+        pista: "Lo que le falta de ese producto queda como fiado, con el plazo de pago que elijas. Si faltan varios productos por pagar, cada botón lleva el nombre del suyo.",
         imagen: "abonar-entregar-o-cancelar-un-apartado/6",
       },
       {
@@ -1772,7 +1815,10 @@ export const TEMAS: Tema[] = [
         imagen: "abonar-entregar-o-cancelar-un-apartado/10",
       },
       {
-        texto: "Con [[Compartir]] le mandas a tu cliente el detalle del apartado.",
+        // The last button of the detail until 2026-12-11, when the owner had «Compartir» moved
+        // into the three-dot menu, first of the list. Read off the release's screen and the
+        // picture re-taken on 2026-12-13 (v0.19.0).
+        texto: "Para mandarle a tu cliente el detalle del apartado, abre el menú de los tres puntos y pulsa [[Compartir]].",
         pista: "Le llega su enlace de siempre, abierto en este apartado.",
         imagen: "abonar-entregar-o-cancelar-un-apartado/11",
       },
@@ -1798,6 +1844,53 @@ export const TEMAS: Tema[] = [
         texto:
           "En el menú de los tres puntos está [[Eliminar]]. Si tiene abonos, primero hay que cancelarlo para decidir qué pasa con el dinero. Si ya entregó productos, no se puede eliminar.",
         cuidado: true,
+      },
+    ],
+  },
+  {
+    // 2026-12-12, the long-press menus (dashboard 6ca66e3), asked for by the owner that day: «Un
+    // tema nuevo». Read only: `dashboard/scripts/ayuda/temas/atajos.mjs` opens each menu with
+    // the right click's event and chooses nothing. A real finger is not what it photographs.
+    slug: "atajos-al-mantener-presionado",
+    numero: 25,
+    grupo: "diario",
+    titulo: "Atajos: mantener presionado",
+    resumen:
+      "Mantén presionado un cliente, un producto o una promoción y haz lo más común sin entrar a su ficha.",
+    descripcion:
+      "Cómo usar los atajos de Sevenz: mantén presionado un cliente para registrarle un fiado o un abono, compartir su saldo o editarlo, y un producto o una promoción para editarlos o eliminarlos.",
+    pasos: [
+      {
+        texto: "En [[Clientes]] o en [[Inicio]], mantén presionado un cliente.",
+        pista: "En la computadora, haz clic derecho sobre él. Si mueves el dedo mientras lo presionas, Sevenz entiende que quieres bajar por la lista y no abre el menú.",
+        imagen: "atajos-al-mantener-presionado/1",
+      },
+      {
+        texto: "Elige qué hacer: [[Compartir saldo]], [[Editar]], [[Notificaciones]], [[Registrar fiado]], [[Registrar abono]] o [[Mover a papelera]].",
+        pista: "[[Compartir saldo]] abre WhatsApp con el mensaje de su saldo; si el cliente no tiene número guardado, Sevenz te lo pide primero. [[Mover a papelera]] te pide confirmarlo antes.",
+        imagen: "atajos-al-mantener-presionado/2",
+      },
+      {
+        texto: "En [[Catálogo]], mantén presionado un producto y elige [[Compartir]], [[Publicar en catálogo]], [[Editar]] o [[Eliminar]].",
+        pista: "La marca junto a [[Publicar en catálogo]] dice que tus clientes ya lo ven en tu catálogo: tócala para quitarlo o volver a ponerlo. [[Eliminar]] lo manda a la papelera, después de pedirte confirmarlo.",
+        imagen: "atajos-al-mantener-presionado/3",
+      },
+      {
+        texto: "En [[Catálogo]], toca la tarjeta [[Promociones]] y luego los tres puntos de una promoción.",
+        pista: "También se abre manteniendo presionada la promoción.",
+        imagen: "atajos-al-mantener-presionado/4",
+      },
+      {
+        texto: "Elige [[Editar]], [[Finalizar promoción]] o [[Eliminar promoción]].",
+        pista: "Una promoción que ya se usó en una venta o en un pedido no se puede eliminar: finalízala.",
+        imagen: "atajos-al-mantener-presionado/5",
+      },
+    ],
+    notas: [
+      {
+        titulo: "Al terminar, vuelves a donde estabas",
+        texto:
+          "Si registras un fiado o un abono desde el menú, al terminar o al volver atrás regresas a la lista desde la que lo abriste.",
       },
     ],
   },
