@@ -424,6 +424,16 @@ export default function PoliticaDePrivacidadPage() {
           desactivarlos desde <em>Mi negocio</em>, en Notificaciones, o con el enlace de baja que
           trae cada correo, sin perder el resumen semanal ni los avisos de su cuenta.
         </li>
+        {/* Dashboard MS-5, push notifications to the owner's devices. Sentence approved by the
+            owner on 2026-12-12 («Sí, apruébalos»). */}
+        <li>
+          <strong>Avisos en este teléfono</strong>: si el Comercio los activa, le avisamos en su
+          teléfono o computadora, aunque no tenga Sevenz abierto, de un pedido nuevo de su
+          catálogo o de un aviso de WhatsApp que no le llegó a un cliente. Para eso guardamos una
+          dirección técnica de cada aparato donde los activó, sin nombre ni número de teléfono.
+          Cada aparato se activa por separado, y puede apagarlos desde <em>Mi negocio</em>, en
+          Notificaciones.
+        </li>
         <li>
           Comunicarnos con el Cliente Final por WhatsApp, <strong>solo si dio su permiso</strong>.
           Hoy le enviamos tres cosas: un <strong>aviso antes de la fecha de cada cuota</strong> que
@@ -441,7 +451,12 @@ export default function PoliticaDePrivacidadPage() {
           </strong>
           . De los avisos de cuota, del fiado y del apartado juntos, recibe uno por semana como
           mucho. Más adelante podremos avisarle también
-          el día que vence, o recordarle su saldo pendiente si no hay fecha acordada.
+          el día que vence, o recordarle su saldo pendiente si no hay fecha acordada.{" "}
+          {/* Dashboard MS-56, the client notices in the owner's bell. Sentence approved by the
+              owner on 2026-12-12 («Sí, apruébalos»). */}
+          De cada aviso guardamos la cifra que le comunicamos y, si toca el botón del mensaje, el
+          momento en que abrió su saldo desde él, para que el Comercio lo vea en sus
+          notificaciones.
         </li>
         <li>
           <strong>De dónde sale ese permiso</strong>, porque no hay un solo camino: el Cliente Final
@@ -562,6 +577,18 @@ export default function PoliticaDePrivacidadPage() {
               <td>WhatsApp / Meta</td>
               <td>Entrega del mensaje al teléfono del Cliente Final</td>
               <td>Los mismos datos que Kapso le transmite para poder entregarlos</td>
+            </tr>
+            {/* Dashboard MS-5 (push). Row approved by the owner on 2026-12-12 («Sí, apruébalos»). */}
+            <tr>
+              <td>
+                El servicio de avisos del teléfono o del navegador (Google, Apple, Mozilla o
+                Microsoft, según el aparato)
+              </td>
+              <td>Entrega de los avisos en el teléfono o la computadora del Comercio</td>
+              <td>
+                La dirección técnica del aparato y el aviso, que viaja cifrado: el servicio lo
+                entrega sin poder leer su contenido
+              </td>
             </tr>
             <tr>
               <td>Mixpanel</td>
