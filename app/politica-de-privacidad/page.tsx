@@ -47,7 +47,7 @@ export default function PoliticaDePrivacidadPage() {
       // DATE PENDING again: the client's email (dashboard migration 263) changes the text on
       // 2026-12-12. Set to that day as a placeholder; the release branch moves it to the night
       // the release that carries 263 ships.
-      updated="12 diciembre 2026"
+      updated="13 diciembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación
