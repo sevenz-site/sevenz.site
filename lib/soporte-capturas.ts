@@ -129,6 +129,7 @@ export const CAPTURAS: Record<string, [number, number]> = {
   "mi-negocio/11": [560, 1213],
   "mi-negocio/12": [560, 657],
   "mi-negocio/13": [560, 657],
+  "mi-negocio/14": [560, 657],
   "personalizar-tu-catalogo/1": [560, 657],
   "personalizar-tu-catalogo/2": [560, 657],
   "personalizar-tu-catalogo/3": [560, 657],

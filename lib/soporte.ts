@@ -1390,12 +1390,6 @@ export const TEMAS: Tema[] = [
         imagen: "mi-negocio/4",
       },
       {
-        // v0.20.1 (owner's request of 2026-12-18). Only a Venezuelan business sees it: in Colombia
-        // the app works in pesos.
-        texto: "En [[Decimales en dólares y euros]], elige [[2 decimales]] o [[3 decimales]].",
-        pista: "Tu cuenta empieza con 2. Tu cliente ve los mismos decimales, y las ventas que ya registraste no cambian. Se aplica al pulsar [[Guardar cambios]]. En Colombia no sale, porque trabajas en pesos.",
-      },
-      {
         texto: "En [[Personalizar catálogo]], toca [[Personalizar]] para ponerle portada y saludo a tu catálogo.",
         pista: "Tiene su propio tema en esta guía. Si tienes cambios sin guardar aquí, te preguntamos antes de salir.",
         imagen: "mi-negocio/5",
@@ -1408,6 +1402,13 @@ export const TEMAS: Tema[] = [
           "En [[Métodos de pago]] toca [[Agregar método de pago]] y escribe uno — por ejemplo tu Pago Móvil. Puedes tener varios.",
         pista: "Tu cliente no los ve en su enlace. Toca el ícono de copiar y pégalo en WhatsApp cuando te pregunte a dónde pagarte. Cada uno se guarda en cuanto lo agregas.",
         imagen: "mi-negocio/6",
+      },
+      {
+        // v0.20.1 (owner's request of 2026-12-18). Only a Venezuelan business sees it: in Colombia
+        // the app works in pesos.
+        texto: "En [[Decimales en dólares y euros]], elige [[2 decimales]] o [[3 decimales]].",
+        pista: "Tu cuenta empieza con 2. Tu cliente ve los mismos decimales, y las ventas que ya registraste no cambian. Se aplica al pulsar [[Guardar cambios]]. En Colombia no sale, porque trabajas en pesos.",
+        imagen: "mi-negocio/14",
       },
       {
         // v0.6.0: the switch's sentence is now «el resumen semanal de tu negocio y los avisos
