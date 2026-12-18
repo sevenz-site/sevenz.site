@@ -47,7 +47,7 @@ export default function PoliticaDePrivacidadPage() {
       // DATE PENDING again: the client's email (dashboard migration 263) changes the text on
       // 2026-12-12. Set to that day as a placeholder; the release branch moves it to the night
       // the release that carries 263 ships.
-      updated="13 diciembre 2026"
+      updated="18 diciembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación
@@ -425,12 +425,17 @@ export default function PoliticaDePrivacidadPage() {
           trae cada correo, sin perder el resumen semanal ni los avisos de su cuenta.
         </li>
         {/* Dashboard MS-5, push notifications to the owner's devices. Sentence approved by the
-            owner on 2026-12-12 («Sí, apruébalos»). */}
+            owner on 2026-12-12 («Sí, apruébalos»). Widened on 2026-12-18 for dashboard v0.20.0,
+            which adds the morning summary and the day, week and month closes to the two notices
+            the sentence listed; the new wording was put to the owner and approved that day
+            («Sí, apruébala»). No new data is stored for them. */}
         <li>
           <strong>Avisos en este teléfono</strong>: si el Comercio los activa, le avisamos en su
           teléfono o computadora, aunque no tenga Sevenz abierto, de un pedido nuevo de su
-          catálogo o de un aviso de WhatsApp que no le llegó a un cliente. Para eso guardamos una
-          dirección técnica de cada aparato donde los activó, sin nombre ni número de teléfono.
+          catálogo, de un aviso de WhatsApp que no le llegó a un cliente, de lo que tiene por
+          cobrar cada mañana y del cierre de sus ventas del día, la semana y el mes. Para eso
+          guardamos una dirección técnica de cada aparato donde los activó, sin nombre ni número
+          de teléfono.
           Cada aparato se activa por separado, y puede apagarlos desde <em>Mi negocio</em>, en
           Notificaciones.
         </li>

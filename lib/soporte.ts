@@ -15,6 +15,12 @@
 // fallback. Slugs of the old topics are kept so links already indexed by
 // Google keep working, even where the title changed.
 //
+// v0.20.0 (2026-12-18): the sale's product step is a list whose rows add to the cart at a tap,
+// «Fiado o venta» is «Venta», the ways of paying start with none chosen, a client's buttons are
+// «Abonar» and «Vender», dollars and euros carry three decimals, and topic 26 (push notices) is
+// new. Every label changed that day was read off the release's dev server with the demo
+// business; what could not be seen there says so in a comment beside it.
+//
 // `imagen` is a capture in `public/ayuda/<slug>/<n>.webp`, taken by
 // `dashboard/scripts/ayuda/temas/*.mjs` on a 375px phone with a ring on the control
 // the step talks about. A step without one is a step that could not be
@@ -60,27 +66,39 @@ export const TEMAS: Tema[] = [
     pasos: [
       { texto: "Pulsa [[Registrar]], el botón oscuro de abajo a la derecha.", imagen: "registrar-un-fiado/1" },
       {
-        texto: "Elige [[Fiado o venta]].",
+        // «Fiado o venta» until v0.20.0 (owner's request of 2026-12-17).
+        texto: "Elige [[Venta]].",
         pista: "[[Nuevo cliente]] es para darlo de alta sin venderle nada, y [[Abono]] para anotar un pago de lo que ya debe.",
         imagen: "registrar-un-fiado/2",
       },
       {
-        texto: "En [[1/4 Producto]], toca lo que se lleva.",
-        // v0.7.0 (CT-175): the product step pages by ten and filters by category.
-        pista: "Arriba tienes el buscador y tus [[Categorías]]: con un toque ves solo esos productos. Salen de 10 en 10; abajo pasas de página con [[Siguiente]]. Si el producto no está en tu catálogo, pulsa [[Agregar producto]] y lo creas ahí mismo. Y si no quieres crearlo, pulsa [[Omitir]], arriba a la derecha, y escribe solo el monto.",
+        // v0.20.0: the product step is a list of rows under a header with the back arrow,
+        // «Buscar producto» and «Crear». Tapping a row ADDS it and lands on the cart: the
+        // quantity sheet with «Agregar», the «Ver carrito» step and «Agregar más productos» are
+        // gone from this walk, and «Omitir» became «Continuar sin producto», at the bottom.
+        // v0.7.0 (CT-175): the step pages by ten and filters by category.
+        texto: "En [[1/4 Producto]], toca lo que se lleva: con ese toque entra al carrito.",
+        pista: "Arriba tienes [[Buscar producto]] y, debajo, tus categorías: con un toque ves solo esos productos. Salen de 10 en 10; abajo pasas de página con [[Siguiente]]. Si el producto no está en tu catálogo, pulsa [[Crear]], arriba a la derecha, y lo creas ahí mismo. Y si no quieres crearlo, pulsa [[Continuar sin producto]], abajo, y escribe solo el monto.",
         imagen: "registrar-un-fiado/3",
       },
       {
-        texto: "Elige la cantidad y pulsa [[Agregar]]. Repite con cada producto.",
-        pista: "La ficha te dice cuántos te quedan y qué precio se aplica: el de detal o, desde cierta cantidad, el de mayor.",
+        // The stepper's buttons carry no visible word (their names are for screen readers), so
+        // the step describes them. The line's menu was opened on the release server: «Ver
+        // producto», «Editar producto», «Eliminar de carrito».
+        texto: "En [[2/4 Carrito]], cambia la cantidad con los botones de más y de menos, o escríbela en el número.",
+        pista: "Con una sola unidad, el botón de menos es una papelera: quita el producto del carrito. En los tres puntos de cada producto tienes [[Ver producto]], [[Editar producto]] y [[Eliminar de carrito]].",
         imagen: "registrar-un-fiado/4",
       },
-      { texto: "Pulsa [[Ver carrito]].", imagen: "registrar-un-fiado/5" },
       {
-        // v0.14.0: «Agregar más productos» above the lines, and «Editar» on every line (until
-        // then only on a product created in that sale). Owner's requests of 2026-11-26.
-        texto: "En [[2/4 Carrito]] revisa las cantidades y pulsa [[Ir a pago]].",
-        pista: "Si falta algo, pulsa [[Agregar más productos]] y vuelves a la lista. Con [[Editar]] corriges el nombre o el precio de un producto sin salir de la venta.",
+        // The header's search works from the cart. Typed on the release server: «arros»,
+        // «blanco arroz» and «arroces» all found «Arroz blanco 1 kg» (dashboard
+        // lib/search/forgiving.ts).
+        texto: "Para sumar otro producto, escríbelo arriba, en [[Buscar producto]], y tócalo.",
+        pista: "No hace falta volver atrás: el buscador funciona desde el carrito. Lo encuentra aunque lo escribas con un error, en plural o con las palabras en otro orden: «arros» encuentra el arroz.",
+        imagen: "registrar-un-fiado/5",
+      },
+      {
+        texto: "Revisa el total, abajo, y pulsa [[Ir a pago]].",
         imagen: "registrar-un-fiado/6",
       },
       {
@@ -89,8 +107,11 @@ export const TEMAS: Tema[] = [
         // in «Continuar», and the screen that summed up what was left owing is gone. The topic
         // went from 19 steps to 18. Every label below was read off the release's screens that
         // day; the cards with «Pagar» survive only when the sale mixes currencies (see the notes).
-        texto: "En [[3/4 Registrar pago]] ves el total de la venta. Si te paga todo ahora, deja [[De contado]]: el monto ya viene escrito.",
-        pista: "El monto está en bolívares. Si te paga en otra moneda, toca [[Bolívares]], al lado del monto, y cámbiala; debajo, en [[Equivalencia]], ves lo que va a quedar guardado.",
+        // v0.20.0 (owner's rule of 2026-12-17): the three ways of paying start with NONE chosen
+        // and one is required. The total moved to the foot, beside «Continuar». Pressed with
+        // nothing chosen on the release server: «Selecciona cómo paga.».
+        texto: "En [[3/4 Registrar pago]], elige en [[¿Cómo paga?]] cómo te paga. Si te paga todo ahora, elige [[De contado]]: el monto ya viene escrito.",
+        pista: "Ninguna opción viene marcada: si no eliges una, la app te dice [[Selecciona cómo paga.]] y no te deja seguir. El monto está en bolívares. Si te paga en otra moneda, toca [[Bolívares]], al lado del monto, y cámbiala; debajo, en [[Equivalencia]], ves lo que va a quedar guardado.",
         imagen: "registrar-un-fiado/7",
       },
       {
@@ -133,7 +154,9 @@ export const TEMAS: Tema[] = [
       {
         // v0.19.0: «Correo (opcional)» is new among the fields of a client created here.
         texto: "En [[4/4 Información del cliente]], escribe su nombre o su cédula en [[Buscar cliente]].",
-        pista: "Si no existe todavía, llena ahí mismo [[Nombre del cliente]] y [[Documento]]. El [[WhatsApp (opcional)]] vale la pena: es por donde le vas a mandar su saldo. También puedes anotar su [[Correo (opcional)]] y su [[Dirección (opcional)]].",
+        // v0.20.0: «Buscar cliente» is in the header, beside the arrow. «Finalizar sin cliente»
+        // was read on a sale paid in full with no client chosen.
+        pista: "Si no existe todavía, llena ahí mismo [[Nombre del cliente]] y [[Documento]]. El [[WhatsApp (opcional)]] vale la pena: es por donde le vas a mandar su saldo. También puedes anotar su [[Correo (opcional)]] y su [[Dirección (opcional)]]. Si la venta es de contado y no quieres anotar de quién es, pulsa [[Finalizar sin cliente]].",
         imagen: "registrar-un-fiado/14",
       },
       { texto: "Tócalo cuando aparezca.", imagen: "registrar-un-fiado/15" },
@@ -152,21 +175,39 @@ export const TEMAS: Tema[] = [
     ],
     notas: [
       {
-        // v0.19.0 (owner's requests of 2026-12-11). Read off the release's screens on
-        // 2026-12-13: the arrow and the browser's back both went from «Registrar pago» to the
-        // cart with the cart intact, and «Cancelar» shows from the cart on. No picture: it is a
-        // behaviour of every step, not one control of this walk.
+        // v0.19.0 (owner's requests of 2026-12-11). Read again on the v0.20.0 release server
+        // (2026-12-18): the browser's back went from «Registrar pago» to the cart with the cart
+        // intact; the arrow went from the cart to the list, which then shows «Ver carrito»;
+        // «Cancelar» shows on the payment and client steps (the cart's header holds the search
+        // and «Crear» instead). No picture: it is a behaviour of every step.
         titulo: "Volver un paso, o cancelar la venta",
         texto:
-          "La flecha de arriba y el botón de atrás de tu teléfono te devuelven un paso, sin perder el carrito. Para salir del todo, pulsa [[Cancelar]], arriba a la derecha, que sale desde el carrito en adelante. La app pregunta [[¿Cancelar esta venta?]]: con [[Cancelar venta]] se pierden los productos del carrito y los pagos que anotaste, y con [[Seguir con la venta]] vuelves a donde estabas.",
+          "La flecha de arriba y el botón de atrás de tu teléfono te devuelven un paso, sin perder el carrito. Si vuelves a la lista de productos, abajo sale [[Ver carrito]] para regresar a él. Para salir del todo, pulsa [[Cancelar]], arriba a la derecha, que sale desde el paso del pago en adelante. La app pregunta [[¿Cancelar esta venta?]]: con [[Cancelar venta]] se pierden los productos del carrito y los pagos que anotaste, y con [[Seguir con la venta]] vuelves a donde estabas.",
       },
       {
         // v0.19.0: the cards with «Pagar» are only for a cart in two currencies, which gets a
-        // fifth step. Read off the release's screens on 2026-12-13 (Arroz in dollars, Aceite
-        // de oliva in euros). No picture: the steps above walk a sale in one currency.
+        // fifth step. Read again on 2026-12-18 (Arroz in dollars, Aceite de oliva in euros):
+        // «3/5 Pago», one card per currency, then «4/5 Registrar pago · Pago 1 de 2».
+        // No picture: the steps above walk a sale in one currency.
         titulo: "Si la venta mezcla dólares y euros",
         texto:
           "La venta pasa a tener cinco pasos. En [[3/5 Pago]] sale una tarjeta por moneda: pulsa [[Pagar]] en cada una y registra su pago, de contado o fiado. Cada moneda lleva el suyo y nunca se suman entre ellas.",
+      },
+      {
+        // v0.20.0. Read on 2026-12-18 on a demo product priced in both currencies: the sheet
+        // opens with dollars chosen, and the cart line's menu gains «Cambiar moneda». No picture:
+        // it only comes up for a product with two prices.
+        titulo: "Si un producto tiene precio en dólares y en euros",
+        texto:
+          "Al tocarlo, la app pregunta [[Selecciona moneda]]: elige [[Paga en USD]] o [[Paga en EURO]] y pulsa [[Continuar]]. Si te equivocaste, en el carrito abre los tres puntos de ese producto y elige [[Cambiar moneda]].",
+      },
+      {
+        // v0.20.0 (owner's decision of 2026-12-17, dashboard lib/money/decimals.ts): dollars and
+        // euros keep three decimals everywhere; bolívares four (2026-11-17); pesos two. Typed on
+        // the release server: «1,555» in «Monto de la venta» stayed $1,555.
+        titulo: "Los montos en dólares y en euros llevan tres decimales",
+        texto:
+          "Puedes escribir hasta tres decimales, como $13,120, y así se guardan y se muestran en toda la app, también en el enlace de tu cliente. Los bolívares llevan cuatro y los pesos, dos.",
       },
       {
         titulo: "El plazo no es un adorno",
@@ -208,6 +249,8 @@ export const TEMAS: Tema[] = [
     ],
   },
   {
+    // v0.20.0 (2026-12-18): «Omitir» is «Continuar sin producto», at the bottom of the product
+    // step, and the ways of paying start with none chosen. Pictures re-taken that day.
     // v0.13.0 (CT-183, «Omitir»). Captures by `dashboard/scripts/ayuda/temas/venta-sin-producto.mjs`,
     // read only: it stops on the payment step. The first two steps reuse the pictures of
     // «Registrar una venta o un fiado», which show the same two taps. Labels read off the dev
@@ -220,12 +263,12 @@ export const TEMAS: Tema[] = [
     resumen:
       "Para vender algo que no tienes en tu catálogo: una recarga, un servicio, algo suelto. Escribes el monto y, si quieres, qué fue.",
     descripcion:
-      "Cómo registrar en Sevenz una venta sin elegir un producto del catálogo: el botón Omitir, el monto en dólares o en euros y una descripción opcional.",
+      "Cómo registrar en Sevenz una venta sin elegir un producto del catálogo: el botón Continuar sin producto, el monto en dólares o en euros y una descripción opcional.",
     pasos: [
       { texto: "Pulsa [[Registrar]], el botón oscuro de abajo a la derecha.", imagen: "registrar-un-fiado/1" },
-      { texto: "Elige [[Fiado o venta]].", imagen: "registrar-un-fiado/2" },
+      { texto: "Elige [[Venta]].", imagen: "registrar-un-fiado/2" },
       {
-        texto: "En [[1/4 Producto]], pulsa [[Omitir]], arriba a la derecha.",
+        texto: "En [[1/4 Producto]], pulsa [[Continuar sin producto]], abajo.",
         pista: "Sale mientras no hayas agregado ningún producto.",
         imagen: "vender-sin-producto/1",
       },
@@ -246,7 +289,7 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "En [[3/4 Registrar pago]] sigue como en cualquier venta: elige [[De contado]] o [[Fiado o crédito]], pulsa [[Continuar]] y, al final, di de quién es.",
-        pista: "En una venta sin producto no sale [[Apartado]].",
+        pista: "Ninguna de las dos viene marcada: elige una para seguir. En una venta sin producto no sale [[Apartado]].",
         imagen: "vender-sin-producto/5",
       },
     ],
@@ -302,11 +345,13 @@ export const TEMAS: Tema[] = [
         imagen: "escanear-codigos-de-barras/5",
       },
       {
-        texto: "Si ningún producto tiene ese código, pulsa [[Crear producto]]: se abre con el código ya puesto.",
-        // v0.15.0 (owner's request of 2026-11-29): scanned on the Catálogo screen, the button
-        // opens the full «Crear producto»; anywhere else it is still the short sheet with
-        // «Guardar y vender». The picture is taken on Inicio, so it did not change.
-        pista: "Si escaneas desde [[Catálogo]], se abre [[Crear producto]] completo, con todos sus pasos. Desde las demás pantallas se abre una hoja corta, para crearlo y venderlo de una vez con [[Guardar y vender]].",
+        // v0.20.0 (owner's request of 2026-12-17, dashboard components/barcode/scanner-provider.tsx):
+        // outside Catálogo the sheet offers two doors. Both were pressed on the release server
+        // on 2026-12-18: «Vender» opened the short sheet ending in «Guardar y vender», and
+        // «Crear producto» the full flow with the code already in its field. From Catálogo
+        // (v0.15.0) there is only «Crear producto»; that screen was not scanned on this run.
+        texto: "Si ningún producto tiene ese código, elige [[Vender]] o [[Crear producto]].",
+        pista: "[[Vender]] abre una hoja corta para crearlo y venderlo de una vez, con [[Guardar y vender]]. [[Crear producto]] abre el producto completo, con todos sus pasos y el código ya puesto. Si escaneas desde [[Catálogo]], solo sale [[Crear producto]].",
         imagen: "escanear-codigos-de-barras/6",
       },
       {
@@ -341,8 +386,10 @@ export const TEMAS: Tema[] = [
       "Cómo anotar en Sevenz el pago de un cliente, todo o una parte, también en bolívares, y cómo se reparte entre sus fiados, empezando por el más viejo.",
     pasos: [
       {
-        texto: "Entra al cliente y pulsa [[Agregar abono]].",
-        pista: "También llegas desde [[Registrar]] › [[Abono]], eligiendo al cliente de la lista.",
+        // «Agregar abono» until v0.20.0 (owner's request of 2026-12-17). The button beside it,
+        // «Vender», was pressed on the release server: it opened a sale for that client.
+        texto: "Entra al cliente y pulsa [[Abonar]].",
+        pista: "También llegas desde [[Registrar]] › [[Abono]], eligiendo al cliente de la lista. Al lado, [[Vender]] abre una venta para ese cliente.",
         imagen: "registrar-un-abono/1",
       },
       {
@@ -410,7 +457,7 @@ export const TEMAS: Tema[] = [
     pasos: [
       {
         texto: "En [[Inicio]], la tarjeta [[Pedidos]] te dice cuántos tienes sin atender. Tócala.",
-        pista: "También te llega un aviso en [[Notificaciones]] cada vez que entra uno.",
+        pista: "También te llega un aviso en [[Notificaciones]] cada vez que entra uno. Y si activaste los avisos en tu teléfono, te llega ahí al momento, aunque no tengas Sevenz abierto.",
         imagen: "atender-un-pedido/1",
       },
       { texto: "Toca el pedido.", imagen: "atender-un-pedido/2" },
@@ -434,7 +481,9 @@ export const TEMAS: Tema[] = [
       { texto: "Pulsa [[Confirmar y continuar]].", imagen: "atender-un-pedido/6" },
       {
         // v0.18.0 (CT-186): the payment of an order offers «Apartado» too.
-        texto: "En [[2/3 Pago]] elige [[De contado]], [[Fiado o crédito]] o [[Apartado]], igual que en una venta.",
+        // v0.20.0: none of the three starts chosen, as in a sale (picture of 2026-12-18).
+        texto: "En [[2/3 Pago]], en [[¿Cómo paga?]], elige [[De contado]], [[Fiado o crédito]] o [[Apartado]], igual que en una venta.",
+        pista: "Ninguna viene marcada: tienes que elegir una para seguir.",
         imagen: "atender-un-pedido/7",
       },
       {
@@ -707,7 +756,10 @@ export const TEMAS: Tema[] = [
     pasos: [
       { texto: "En [[Inicio]], toca la tarjeta [[Calculadora]].", imagen: "calculadora-de-tasa/1" },
       {
+        // v0.20.0: dollars and euros take three decimals. Typed on the release server on
+        // 2026-12-18: «2000» became $2,000.
         texto: "Elige la moneda arriba y escribe el monto en [[Tú pones]].",
+        pista: "Los dólares y los euros llevan 3 decimales: si escribes 2000, queda $2,000, que son dos dólares. Para dos mil, escribe 2000000.",
         imagen: "calculadora-de-tasa/2",
       },
       { texto: "Debajo, en [[Tú cobras]], sale en bolívares.", imagen: "calculadora-de-tasa/3" },
@@ -1001,10 +1053,20 @@ export const TEMAS: Tema[] = [
           "En tu catálogo salen en [[Categorías]], debajo de [[Pedidos]], cada una con cuántos productos tiene: con un toque ves solo esos. Desde [[Editar]] las creas, les cambias el nombre o las eliminas. A tu cliente solo le salen las que tienen algún producto publicado, y cuentan solo los publicados.",
       },
       {
+        // v0.20.0 (dashboard 9389d712): «Cancelar» on the four steps. Pressed on the release
+        // server on 2026-12-18; both answers of the window were tried. The phone's back button
+        // going one step is from the same change and was NOT tried on this run.
+        titulo: "Si quieres dejarlo a medias",
+        texto:
+          "Pulsa [[Cancelar]], arriba a la derecha, en cualquiera de los cuatro pasos. La app pregunta [[¿Cancelar este producto?]]: con [[Cancelar producto]] se pierde lo que escribiste y el producto no se guarda, y con [[Seguir creando]] vuelves a donde estabas.",
+      },
+      {
+        // v0.20.0: «Agregar producto» became «Crear», in the header of the product step, and
+        // the cart line's «Editar» moved into its three-dot menu as «Editar producto». Both
+        // opened on the release server on 2026-12-18 («Registrar producto» and «Editar producto»).
         titulo: "Puedes crearlo a mitad de una venta",
         texto:
-          // v0.9.0: «Editar» on the cart line of a product created in that sale.
-          "Si el cliente se lleva algo que no tenías cargado, en [[1/4 Producto]] de la venta pulsa [[Agregar producto]] y lo creas ahí mismo. Si te equivocaste en el nombre o en el precio, en el carrito pulsa [[Editar]] en ese producto y lo corriges.",
+          "Si el cliente se lleva algo que no tenías cargado, en la venta pulsa [[Crear]], arriba a la derecha, y lo creas ahí mismo. Si te equivocaste en el nombre o en el precio, en el carrito abre los tres puntos de ese producto, elige [[Editar producto]] y lo corriges.",
       },
       {
         // v0.14.0 (owner's request of 2026-11-26): «Editar» on any product, from the cart line and
@@ -1012,7 +1074,9 @@ export const TEMAS: Tema[] = [
         // cannot change without losing data shows locked (dashboard `editarProductoDesdeVenta`).
         titulo: "También puedes editar un producto desde la venta",
         texto:
-          "En la venta, [[Editar]] está en la ficha del producto, al lado del nombre, y en cada producto del carrito. Ahí cambias lo básico: nombre, costo, precio, foto, descripción y si se publica. El inventario, el precio al mayor y el resto se editan en [[Catálogo]].",
+          // v0.20.0: on the cart line it is «Editar producto», inside the three-dot menu; the
+          // product's sheet («Ver producto», or a tap on the line) still has «Editar».
+          "En la venta, en el carrito, abre los tres puntos de un producto y elige [[Editar producto]]. También está [[Editar]] en la ficha del producto, que se abre con [[Ver producto]]. Ahí cambias lo básico: nombre, costo, precio, foto, descripción y si se publica. El inventario, el precio al mayor y el resto se editan en [[Catálogo]].",
       },
       // The duplicate-name warning (CT-178, v0.8.0). A note and not a step: it only comes
       // up when the name is already in the catalogue. No picture for the same reason.
@@ -1351,9 +1415,16 @@ export const TEMAS: Tema[] = [
         imagen: "mi-negocio/7",
       },
       {
+        // v0.19.0 put «Avisos en este teléfono» first in the accordion; this step and topic 26
+        // are from v0.20.0. The picture is topic 26's: the same switch.
+        texto: "Toca [[Notificaciones]] para abrirla. Lo primero es [[Avisos en este teléfono]]: te avisa en el teléfono aunque no tengas Sevenz abierto.",
+        pista: "Cada teléfono o computadora se activa por separado. Tiene su propio tema en esta guía.",
+        imagen: "avisos-en-tu-telefono/3",
+      },
+      {
         // v0.10.0 (migration 217): a second switch inside the same accordion, saved on its own.
         // It covers WhatsApp and email at once, and turning it off keeps the weekly summary.
-        texto: "Toca [[Notificaciones]] para abrirla: con [[Consejos de Sevenz]] decides si te enviamos ideas para sacarle provecho a Sevenz.",
+        texto: "Más abajo, con [[Consejos de Sevenz]] decides si te enviamos ideas para sacarle provecho a Sevenz.",
         pista: "Solo llegan durante tu prueba y si llevas días sin registrar ventas: cada 3 semanas, por WhatsApp y por correo. Apagarlos no apaga el resumen semanal.",
         imagen: "mi-negocio/8",
       },
@@ -1669,11 +1740,13 @@ export const TEMAS: Tema[] = [
       "Cómo apartar productos en Sevenz: abono inicial, fecha límite, cuotas, qué pasa si el cliente cancela y los avisos por WhatsApp.",
     pasos: [
       {
-        texto: "Arma la venta como siempre, con [[Registrar]] y [[Fiado o venta]]. En [[2/4 Carrito]], pulsa [[Ir a pago]].",
+        // «Fiado o venta» until v0.20.0.
+        texto: "Arma la venta como siempre, con [[Registrar]] y [[Venta]]. En [[2/4 Carrito]], pulsa [[Ir a pago]].",
         imagen: "apartar-un-producto/1",
       },
       {
-        texto: "En [[3/4 Registrar pago]], en [[¿Cuánto paga?]], elige [[Apartado]].",
+        // «¿Cuánto paga?» until v0.20.0, when the card took the same question as a sale's.
+        texto: "En [[3/4 Registrar pago]], en [[¿Cómo paga?]], elige [[Apartado]].",
         pista: "Un apartado necesita un cliente: no se puede apartar a Mostrador.",
         imagen: "apartar-un-producto/2",
       },
@@ -1891,6 +1964,85 @@ export const TEMAS: Tema[] = [
         titulo: "Al terminar, vuelves a donde estabas",
         texto:
           "Si registras un fiado o un abono desde el menú, al terminar o al volver atrás regresas a la lista desde la que lo abriste.",
+      },
+    ],
+  },
+  {
+    // v0.20.0 (MS-5, push notices), new topic. Captures by
+    // `dashboard/scripts/ayuda/temas/avisos.mjs`, read only: the window is closed with «Ahora
+    // no» and nothing is switched. Seen on the release's dev server on 2026-12-18: the window on
+    // Inicio and the switch in Mi negocio. NOT seen there, and written from the code instead
+    // (dashboard components/dashboard/push-prompt-dialog.tsx, push-settings.tsx, lib/push/*.ts):
+    // the phone's own question, the two confirmations, the blocked and iPhone texts, and every
+    // notice with its hour. A headless browser cannot grant the permission, and no notice was
+    // sent on this run.
+    slug: "avisos-en-tu-telefono",
+    numero: 26,
+    grupo: "una-vez",
+    titulo: "Avisos en tu teléfono",
+    resumen:
+      "Sevenz te avisa en el teléfono aunque no tengas la app abierta: cuando entra un pedido, cada mañana lo que tienes por cobrar y, por la tarde, cómo cerró tu día.",
+    descripcion:
+      "Cómo activar en Sevenz los avisos en tu teléfono: pedidos nuevos, resumen de la mañana y cierre del día, de la semana y del mes. Qué hacer si están bloqueados o si usas iPhone.",
+    pasos: [
+      {
+        texto: "Al abrir Sevenz, en [[Inicio]], sale [[Recibe avisos en este teléfono]]. Pulsa [[Activar]].",
+        pista: "Si no los quieres ahora, pulsa [[Ahora no]]: la app te lo vuelve a ofrecer la próxima vez que la abras, hasta que los actives.",
+        imagen: "avisos-en-tu-telefono/1",
+      },
+      {
+        // No picture: the question is the phone's own, drawn by the browser or the system, and
+        // the capture browser cannot show it. Its wording changes with each phone.
+        texto: "Tu teléfono te pregunta si le das permiso a Sevenz para mandarte avisos. Acéptalo.",
+        pista: "Al aceptar, la app te confirma: «Listo, te llegarán avisos en este teléfono.».",
+      },
+      {
+        texto: "Para apagarlos o volver a encenderlos, abre el menú, entra a [[Mi negocio]] y toca [[Notificaciones]].",
+        imagen: "avisos-en-tu-telefono/2",
+      },
+      {
+        texto: "Usa el interruptor [[Avisos en este teléfono]].",
+        pista: "Vale solo para el aparato que tienes en la mano: cada teléfono o computadora se activa por separado. Es un solo interruptor para todos los avisos.",
+        imagen: "avisos-en-tu-telefono/3",
+      },
+    ],
+    notas: [
+      {
+        // dashboard lib/push/notices.ts, morning-summary.ts and closes.ts. The hours are the
+        // business's own clock.
+        titulo: "Qué avisos llegan, y cuándo",
+        texto:
+          "Un pedido nuevo de tu catálogo, al momento. El resumen de la mañana, entre las 7 y las 9, con lo que tienes por cobrar, los clientes con el plazo vencido y los pedidos por atender. Y por la tarde, uno solo: el cierre del día a las 5, el viernes el cierre de la semana a las 5:30, y el último día del mes el cierre del mes a las 7 de la noche. Además te avisa cuando un recibo o un aviso de WhatsApp no le llegó a tu cliente.",
+      },
+      {
+        titulo: "Al tocar un aviso, se abre lo que nombra",
+        texto:
+          "El del pedido abre ese pedido. El resumen de la mañana abre [[Inicio]]. Los cierres abren su tarjeta en [[Reportes]]. El de un aviso que no llegó abre [[Notificaciones]]. Y [[Hoy no registraste ventas]] abre una venta nueva.",
+      },
+      {
+        // morning-summary.ts and closes.ts: nothing is sent with every figure at zero, the
+        // summary gets rarer after 7 days without registering, and Monday to Wednesday a day
+        // with no sale sends «Hoy no registraste ventas» instead of the close.
+        titulo: "No todos los días llegan todos",
+        texto:
+          "Si no tienes nada por cobrar ni pedidos por atender, esa mañana no llega el resumen. Los lunes y los jueves, si ese día te llega el resumen por WhatsApp, el de la mañana no se repite en el teléfono. Y si llevas más de una semana sin registrar nada, llegan menos avisos. De lunes a miércoles, si a las 5 no has registrado ventas, el aviso es [[Hoy no registraste ventas]], para que no se te pase anotarlas.",
+      },
+      {
+        // push-settings.tsx and push-prompt-dialog.tsx, the two texts for a blocked permission.
+        titulo: "Si dice que los avisos están bloqueados",
+        texto:
+          "Es que alguna vez le dijiste a tu teléfono que no. Sevenz no puede cambiarlo por ti. En el navegador, toca el candado junto a la dirección › Permisos › Notificaciones › Permitir. Si tienes Sevenz instalada, mantén presionado su ícono › Información de la app › Notificaciones › Permitir.",
+        cuidado: true,
+      },
+      {
+        titulo: "En iPhone, primero agrega Sevenz a tu pantalla de inicio",
+        texto:
+          "En iPhone los avisos solo llegan si agregaste Sevenz a tu pantalla de inicio: abre Compartir › Agregar a inicio. Mientras no lo hagas, la app no te los ofrece. Cómo se hace está en «Instalar la app en tu teléfono».",
+      },
+      {
+        titulo: "No son los avisos de WhatsApp",
+        texto:
+          "El resumen semanal por WhatsApp se enciende y se apaga aparte, en [[Avisos por WhatsApp]], ahí mismo en [[Notificaciones]]. Puedes tener los dos, uno o ninguno.",
       },
     ],
   },
