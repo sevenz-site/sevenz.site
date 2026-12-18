@@ -2025,7 +2025,7 @@ export const TEMAS: Tema[] = [
         // with no sale sends «Hoy no registraste ventas» instead of the close.
         titulo: "No todos los días llegan todos",
         texto:
-          "Si no tienes nada por cobrar ni pedidos por atender, esa mañana no llega el resumen. Y si llevas más de una semana sin registrar nada, llegan menos avisos. De lunes a miércoles, si a las 5 no has registrado ventas, el aviso es [[Hoy no registraste ventas]], para que no se te pase anotarlas.",
+          "Si no tienes nada por cobrar ni pedidos por atender, esa mañana no llega el resumen. Los lunes y los jueves, si ese día te llega el resumen por WhatsApp, el de la mañana no se repite en el teléfono. Y si llevas más de una semana sin registrar nada, llegan menos avisos. De lunes a miércoles, si a las 5 no has registrado ventas, el aviso es [[Hoy no registraste ventas]], para que no se te pase anotarlas.",
       },
       {
         // push-settings.tsx and push-prompt-dialog.tsx, the two texts for a blocked permission.
