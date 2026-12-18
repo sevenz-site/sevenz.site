@@ -17,7 +17,7 @@
 //
 // v0.20.0 (2026-12-18): the sale's product step is a list whose rows add to the cart at a tap,
 // «Fiado o venta» is «Venta», the ways of paying start with none chosen, a client's buttons are
-// «Abonar» and «Vender», dollars and euros carry three decimals, and topic 26 (push notices) is
+// «Abonar» and «Vender», and topic 26 (push notices) is
 // new. Every label changed that day was read off the release's dev server with the demo
 // business; what could not be seen there says so in a comment beside it.
 //
@@ -202,12 +202,12 @@ export const TEMAS: Tema[] = [
           "Al tocarlo, la app pregunta [[Selecciona moneda]]: elige [[Paga en USD]] o [[Paga en EURO]] y pulsa [[Continuar]]. Si te equivocaste, en el carrito abre los tres puntos de ese producto y elige [[Cambiar moneda]].",
       },
       {
-        // v0.20.0 (owner's decision of 2026-12-17, dashboard lib/money/decimals.ts): dollars and
-        // euros keep three decimals everywhere; bolívares four (2026-11-17); pesos two. Typed on
-        // the release server: «1,555» in «Monto de la venta» stayed $1,555.
-        titulo: "Los montos en dólares y en euros llevan tres decimales",
+        // v0.20.1 (owner's request of 2026-12-18, dashboard migration 278): each business chooses
+        // two or three decimals, two from the start. It replaces «three for everybody», which
+        // lasted one day. Bolívares four (2026-11-17); pesos two.
+        titulo: "Dos o tres decimales en dólares y en euros",
         texto:
-          "Puedes escribir hasta tres decimales, como $13,120, y así se guardan y se muestran en toda la app, también en el enlace de tu cliente. Los bolívares llevan cuatro y los pesos, dos.",
+          "Los montos van con dos decimales, como $13,12. Si vendes cosas de centavos, en [[Mi negocio]] puedes elegir tres, como $13,120. Se aplica a toda la app y también a lo que ve tu cliente. Los bolívares llevan cuatro y los pesos, dos.",
       },
       {
         titulo: "El plazo no es un adorno",
@@ -756,10 +756,9 @@ export const TEMAS: Tema[] = [
     pasos: [
       { texto: "En [[Inicio]], toca la tarjeta [[Calculadora]].", imagen: "calculadora-de-tasa/1" },
       {
-        // v0.20.0: dollars and euros take three decimals. Typed on the release server on
-        // 2026-12-18: «2000» became $2,000.
+        // v0.20.1: the mask has the decimals the business chose, two from the start.
         texto: "Elige la moneda arriba y escribe el monto en [[Tú pones]].",
-        pista: "Los dólares y los euros llevan 3 decimales: si escribes 2000, queda $2,000, que son dos dólares. Para dos mil, escribe 2000000.",
+        pista: "El monto se llena desde los decimales: si escribes 2000, queda $20,00. Para dos mil, escribe 200000. Si en Mi negocio elegiste 3 decimales, agrega un cero más.",
         imagen: "calculadora-de-tasa/2",
       },
       { texto: "Debajo, en [[Tú cobras]], sale en bolívares.", imagen: "calculadora-de-tasa/3" },
@@ -1389,6 +1388,12 @@ export const TEMAS: Tema[] = [
         texto: "Si quieres que tus clientes vean tu dirección en el catálogo, marca [[Mostrar mi dirección en el catálogo]].",
         pista: "Solo se puede marcar con la dirección escrita. Se aplica al pulsar [[Guardar cambios]].",
         imagen: "mi-negocio/4",
+      },
+      {
+        // v0.20.1 (owner's request of 2026-12-18). Only a Venezuelan business sees it: in Colombia
+        // the app works in pesos.
+        texto: "En [[Decimales en dólares y euros]], elige [[2 decimales]] o [[3 decimales]].",
+        pista: "Tu cuenta empieza con 2. Tu cliente ve los mismos decimales, y las ventas que ya registraste no cambian. Se aplica al pulsar [[Guardar cambios]]. En Colombia no sale, porque trabajas en pesos.",
       },
       {
         texto: "En [[Personalizar catálogo]], toca [[Personalizar]] para ponerle portada y saludo a tu catálogo.",
