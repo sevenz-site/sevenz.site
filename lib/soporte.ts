@@ -2101,6 +2101,7 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "Los que terminas quedan en verde. Sigue con el resto.",
+        pista: "Si quieres corregir uno que ya creaste o sumaste, pulsa [[Editar producto]]. Al terminar vuelves a esta lista.",
         imagen: "crear-productos-con-una-foto/8",
       },
     ],
