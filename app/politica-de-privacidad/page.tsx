@@ -320,11 +320,11 @@ export default function PoliticaDePrivacidadPage() {
           cualquier momento, lo que borra el archivo.
         </li>
         <li>
-          Las respuestas que el Cliente Final decida escribirnos desde el link de saldo, cuando le
-          preguntamos qué le gustaría poder hacer en Sevenz —{" "}
-          <strong>es voluntario y el saldo se ve igual sin responder</strong>. Se guarda el texto
-          que escriba, asociado a su ficha. Usamos esas respuestas únicamente para decidir qué
-          construir: no se publican, no se muestran al Comercio y no se usan para contactar a
+          Las respuestas que el Cliente Final nos escribió desde el link de saldo mientras le
+          preguntamos ahí qué le gustaría poder hacer en Sevenz.{" "}
+          <strong>Esa pregunta ya no se hace</strong>, pero conservamos las respuestas que
+          recibimos: el texto que escribió, asociado a su ficha. Las usamos únicamente para decidir
+          qué construir: no se publican, no se muestran al Comercio y no se usan para contactar a
           nadie.
         </li>
         <li>
@@ -373,13 +373,12 @@ export default function PoliticaDePrivacidadPage() {
         responsable de haber obtenido el consentimiento del Cliente Final para ingresarla. Esto
         aplica de forma particular a la fotografía: Sevenz no la solicita, no la exige y no la usa
         para identificar a nadie — solo la muestra en la ficha que el Comercio ve. Sevenz
-        solo recopila datos directamente del Cliente Final en cinco casos: cuando visita el link
+        solo recopila datos directamente del Cliente Final en cuatro casos: cuando visita el link
         de saldo que el Comercio le comparte (aplican los puntos de analítica descritos abajo),
-        cuando ese link le solicita su cédula por no estar aún registrado, cuando responde de
-        forma voluntaria a la pregunta sobre qué le gustaría hacer en Sevenz, cuando acepta o
+        cuando ese link le solicita su cédula por no estar aún registrado, cuando acepta o
         desactiva los avisos de su saldo por WhatsApp, y{" "}
         <strong>cuando hace un pedido desde el link de catálogo</strong> y escribe él mismo su
-        nombre, su documento y su WhatsApp — los cinco, como se describe arriba.
+        nombre, su documento y su WhatsApp — los cuatro, como se describe arriba.
       </p>
 
       <h2>2. Cómo recopilamos los datos</h2>
@@ -726,7 +725,7 @@ export default function PoliticaDePrivacidadPage() {
         continuación.
       </p>
       <p>
-        Las respuestas que un Cliente Final nos escribe voluntariamente sobre qué le gustaría
+        Las respuestas que un Cliente Final nos escribió voluntariamente sobre qué le gustaría
         poder hacer en Sevenz se conservan aunque su ficha desaparezca, pero{" "}
         <strong>desasociadas de ella</strong>: si el Comercio borra al cliente, el texto deja de
         estar vinculado a ninguna persona y queda solo como una idea suelta. La razón es que esas
