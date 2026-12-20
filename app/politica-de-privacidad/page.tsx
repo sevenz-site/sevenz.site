@@ -47,7 +47,10 @@ export default function PoliticaDePrivacidadPage() {
       // DATE PENDING again: the client's email (dashboard migration 263) changes the text on
       // 2026-12-12. Set to that day as a placeholder; the release branch moves it to the night
       // the release that carries 263 ships.
-      updated="18 diciembre 2026"
+      // DATE PENDING once more: «Crear desde foto (AI)» and «Importar excel» (dashboard CT-195 and
+      // CT-196) change the text on 2026-12-19. The release branch moves the date to the day the
+      // release that carries them ships.
+      updated="20 diciembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación
@@ -136,6 +139,32 @@ export default function PoliticaDePrivacidadPage() {
           </strong>
         </li>
         <li>Fotografías de libretas o registros físicos que decida subir para pasar sus cuentas a Sevenz</li>
+        {/* CT-195 (migrations 268 and 272). Checked in the dashboard on 2026-12-19: the photo goes
+            to the server as it is read and is written nowhere (app/api/extract-productos); what
+            stays is the text: the product lines added to the stock (stock_entries), the receipt's
+            number, date and currency (stock_receipts) and everything it says about the supplier
+            (supplier_records). ONE photo is kept: the one of a PRODUCT, which becomes its picture.
+            All of it goes with the account (on delete cascade). The supplier is a third person who
+            never accepted anything, so the sentence names what is kept and who sees it. */}
+        <li>
+          Las fotografías de facturas, notas de entrega, tickets o productos que decida subir para
+          crear productos o sumar inventario (opcional).{" "}
+          <strong>La foto de una factura, una nota de entrega o un ticket se lee y no se guarda</strong>:
+          queda solo lo que dice, es decir, los productos con su cantidad y su costo, el número, la
+          fecha, la moneda y el total del documento, y los datos del proveedor que aparezcan en él
+          (nombre, RIF o NIT, teléfono, correo, dirección, página web, redes sociales, vendedor, datos
+          bancarios y condiciones de pago). Los datos del proveedor los ve solo el Comercio, en su
+          sección de Reportes. La foto de un producto sí se guarda, como la fotografía de ese
+          producto, salvo que el Comercio la quite antes de crearlo
+        </li>
+        {/* CT-196. Checked the same day: read in memory by app/api/read-spreadsheet, stored nowhere,
+            and never sent to the AI. */}
+        <li>
+          El archivo de Excel o CSV que decida subir para crear sus productos (opcional):{" "}
+          <strong>se lee para mostrarle la lista y no se guarda</strong>. Quedan solo los productos
+          que el Comercio crea o actualiza con él. Este archivo no se envía a ningún proveedor de
+          inteligencia artificial
+        </li>
         {/* v0.13.0 (CT-182). Checked in the dashboard on 2026-11-25: the reader runs in the
             browser (BarcodeDetector, or zxing-wasm served from Sevenz's own domain), no frame is
             uploaded or kept, and only the code read goes to the server to find the product. The
@@ -320,11 +349,11 @@ export default function PoliticaDePrivacidadPage() {
           cualquier momento, lo que borra el archivo.
         </li>
         <li>
-          Las respuestas que el Cliente Final decida escribirnos desde el link de saldo, cuando le
-          preguntamos qué le gustaría poder hacer en Sevenz —{" "}
-          <strong>es voluntario y el saldo se ve igual sin responder</strong>. Se guarda el texto
-          que escriba, asociado a su ficha. Usamos esas respuestas únicamente para decidir qué
-          construir: no se publican, no se muestran al Comercio y no se usan para contactar a
+          Las respuestas que el Cliente Final nos escribió desde el link de saldo mientras le
+          preguntamos ahí qué le gustaría poder hacer en Sevenz.{" "}
+          <strong>Esa pregunta ya no se hace</strong>, pero conservamos las respuestas que
+          recibimos: el texto que escribió, asociado a su ficha. Las usamos únicamente para decidir
+          qué construir: no se publican, no se muestran al Comercio y no se usan para contactar a
           nadie.
         </li>
         <li>
@@ -373,13 +402,12 @@ export default function PoliticaDePrivacidadPage() {
         responsable de haber obtenido el consentimiento del Cliente Final para ingresarla. Esto
         aplica de forma particular a la fotografía: Sevenz no la solicita, no la exige y no la usa
         para identificar a nadie — solo la muestra en la ficha que el Comercio ve. Sevenz
-        solo recopila datos directamente del Cliente Final en cinco casos: cuando visita el link
+        solo recopila datos directamente del Cliente Final en cuatro casos: cuando visita el link
         de saldo que el Comercio le comparte (aplican los puntos de analítica descritos abajo),
-        cuando ese link le solicita su cédula por no estar aún registrado, cuando responde de
-        forma voluntaria a la pregunta sobre qué le gustaría hacer en Sevenz, cuando acepta o
+        cuando ese link le solicita su cédula por no estar aún registrado, cuando acepta o
         desactiva los avisos de su saldo por WhatsApp, y{" "}
         <strong>cuando hace un pedido desde el link de catálogo</strong> y escribe él mismo su
-        nombre, su documento y su WhatsApp — los cinco, como se describe arriba.
+        nombre, su documento y su WhatsApp — los cuatro, como se describe arriba.
       </p>
 
       <h2>2. Cómo recopilamos los datos</h2>
@@ -401,7 +429,9 @@ export default function PoliticaDePrivacidadPage() {
       <ul>
         <li>
           Operar la Plataforma: crear cuentas, procesar fotos de libretas mediante inteligencia
-          artificial para extraer transacciones, calcular saldos y tasas de cambio, generar el link
+          artificial para extraer transacciones, procesar fotos de facturas, notas de entrega,
+          tickets y productos del mismo modo para crear productos y sumar inventario, leer el archivo
+          de Excel o CSV con el que el Comercio carga sus productos, calcular saldos y tasas de cambio, generar el link
           de saldo del cliente, mostrar en ese link la fotografía que el Comercio haya adjuntado a
           una transacción, y mostrar la fotografía del cliente en su ficha cuando el Comercio la
           haya agregado.
@@ -528,8 +558,10 @@ export default function PoliticaDePrivacidadPage() {
                 que el Comercio no está enviando conscientemente. */}
             <tr>
               <td>Proveedor de IA (vía OpenRouter/Gemini)</td>
-              <td>Extracción de datos desde fotos de libretas</td>
-              <td>Contenido de las fotos subidas por el Comercio</td>
+              <td>Extracción de datos desde fotos de libretas, y desde fotos de facturas, notas de
+                entrega, tickets y productos</td>
+              <td>Contenido de las fotos subidas por el Comercio, incluidos los datos del proveedor
+                que aparezcan en una factura</td>
             </tr>
             <tr>
               <td>Proveedor de IA (Google Gemini)</td>
@@ -726,7 +758,7 @@ export default function PoliticaDePrivacidadPage() {
         continuación.
       </p>
       <p>
-        Las respuestas que un Cliente Final nos escribe voluntariamente sobre qué le gustaría
+        Las respuestas que un Cliente Final nos escribió voluntariamente sobre qué le gustaría
         poder hacer en Sevenz se conservan aunque su ficha desaparezca, pero{" "}
         <strong>desasociadas de ella</strong>: si el Comercio borra al cliente, el texto deja de
         estar vinculado a ninguna persona y queda solo como una idea suelta. La razón es que esas

@@ -905,7 +905,9 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "En [[Proveedores]] ves, de cada proveedor, cuántos productos le compras y cuánto ganas con ellos.",
-        pista: "Sale de lo que pones en [[Proveedor]] al crear cada producto.",
+        // 2026-12-19 (dashboard migration 272): the supplier's data read from an invoice, on top of
+        // the sheet its name opens. No block for a supplier without a photographed invoice.
+        pista: "Sale de lo que pones en [[Proveedor]] al crear cada producto. Toca un proveedor para ver sus productos y, si leíste una factura suya con [[Crear desde foto (AI)]], también sus datos: teléfono, dirección o cómo pagarle.",
         imagen: "ver-tus-reportes/15",
       },
       {
@@ -960,6 +962,12 @@ export const TEMAS: Tema[] = [
       "Cada producto lleva su precio, cuántos tienes y a quién se lo compras. Con eso Sevenz lleva tu inventario solo y te dice cuánto ganas.",
     pasos: [
       { texto: "En [[Catálogo]], pulsa [[Crear producto]].", imagen: "crear-un-producto/1" },
+      {
+        // 2026-12-19 (dashboard CT-195 and CT-196): the button opens three ways instead of the form.
+        texto: "Elige [[Crear producto manual]].",
+        pista: "Si tienes la factura de lo que compraste, o tu lista en Excel, no hace falta escribirlos uno por uno: usa [[Crear desde foto (AI)]] o [[Importar excel]]. Cada uno tiene su tema en esta ayuda.",
+        imagen: "crear-un-producto/17",
+      },
       { texto: "En [[1/4 Información del producto]], escribe el [[Nombre del producto]].", imagen: "crear-un-producto/2" },
       {
         // «Disponible en inventario» until 2026-12-11, when the owner had the field renamed.
@@ -2049,6 +2057,155 @@ export const TEMAS: Tema[] = [
         titulo: "No son los avisos de WhatsApp",
         texto:
           "El resumen semanal por WhatsApp se enciende y se apaga aparte, en [[Avisos por WhatsApp]], ahí mismo en [[Notificaciones]]. Puedes tener los dos, uno o ninguno.",
+      },
+    ],
+  },
+  {
+    // New on 2026-12-19 (dashboard CT-195). Captures by `dashboard/scripts/ayuda/temas/producto-foto.mjs`
+    // with an invented invoice read by the real AI, in a test business of dev. Labels read off that
+    // screen. The warning for an invoice added before, and the «Revisar» line, were seen the same day.
+    slug: "crear-productos-con-una-foto",
+    numero: 27,
+    grupo: "ocasional",
+    titulo: "Crear productos con una foto",
+    resumen:
+      "Le tomas una foto a la factura de tu proveedor y Sevenz lee los productos, las cantidades y los costos. Tú revisas y guardas.",
+    descripcion:
+      "Cómo cargar tu inventario en Sevenz con la foto de una factura, una nota de entrega, un ticket o la etiqueta de un producto, sin escribir los productos uno por uno.",
+    pasos: [
+      { texto: "En [[Catálogo]], pulsa [[Crear producto]].", imagen: "crear-productos-con-una-foto/1" },
+      { texto: "Elige [[Crear desde foto (AI)]].", imagen: "crear-productos-con-una-foto/2" },
+      {
+        texto: "Toca el recuadro para elegir las fotos de tu galería, o [[Tomar foto]] para usar la cámara.",
+        pista: "Sirven la factura, la nota de entrega, el ticket o el producto con su etiqueta. Van hasta 10 fotos a la vez. [[Tomar foto]] sale en el teléfono, no en la computadora.",
+        imagen: "crear-productos-con-una-foto/3",
+      },
+      {
+        texto: "Espera a que diga [[Listo]] y pulsa [[Ver resultados]].",
+        pista: "Puedes seguir usando la app mientras lee.",
+        imagen: "crear-productos-con-una-foto/4",
+      },
+      {
+        texto: "Si el producto es nuevo, dice [[Por crear]]. Pulsa [[Crear este producto]].",
+        imagen: "crear-productos-con-una-foto/5",
+      },
+      {
+        texto: "Se abre el producto con lo que se leyó. Revísalo, sigue con [[Continuar]] y al final pulsa [[Crear producto]].",
+        pista: "El precio ya viene calculado con 30 % de ganancia sobre el costo. Si quieres otro, cámbialo en el paso [[2/4 Precio]].",
+        imagen: "crear-productos-con-una-foto/6",
+      },
+      {
+        texto: "Si ya lo tienes, dice [[¿Ya lo tienes?]]. Pulsa el botón de sumar, por ejemplo [[Sumar 20 al inventario]], y la cantidad de la factura se suma a la que había.",
+        pista: "Si en realidad es otro, pulsa [[Es otro producto: crearlo]].",
+        imagen: "crear-productos-con-una-foto/7",
+      },
+      {
+        texto: "Los que terminas quedan en verde. Sigue con el resto.",
+        pista: "Si quieres corregir uno que ya creaste o sumaste, pulsa [[Editar producto]]. Al terminar vuelves a esta lista.",
+        imagen: "crear-productos-con-una-foto/8",
+      },
+    ],
+    notas: [
+      {
+        titulo: "Revisa siempre lo que se leyó",
+        texto:
+          "La lectura con IA acierta casi siempre, pero una foto borrosa o una letra a mano pueden confundirla. Lo que no se lee queda vacío, y los productos con dudas dicen [[Revisar]]. No se guarda nada hasta que tú lo tocas.",
+        cuidado: true,
+      },
+      {
+        titulo: "Si subes la misma factura dos veces",
+        texto:
+          "La app te avisa qué día ya sumaste ese inventario, y el botón pasa a decir «de todos modos». Si lo pulsas, se cuenta dos veces.",
+        cuidado: true,
+      },
+      {
+        titulo: "El costo no cambia al sumar",
+        texto:
+          "Al sumar al inventario cambia la cantidad, no el costo. Si tu proveedor te subió el precio, corrige el costo en la ficha del producto.",
+      },
+      {
+        titulo: "Termina antes de cerrar la página",
+        texto:
+          "Si recargas la página, la lista se pierde y hay que subir la foto otra vez. Lo que ya creaste o sumaste queda guardado.",
+      },
+      {
+        titulo: "Guarda los datos de tu proveedor",
+        texto:
+          "Si la factura trae el teléfono, la dirección o los datos de pago del proveedor, los encuentras después en [[Reportes]], pestaña [[Proveedores]], al tocar su nombre. La foto de la factura no se guarda.",
+      },
+    ],
+  },
+  {
+    // New on 2026-12-19 (dashboard CT-196). Captures by `dashboard/scripts/ayuda/temas/producto-excel.mjs`
+    // with an invented file, in a test business of dev. Labels read off that screen.
+    slug: "importar-productos-desde-excel",
+    numero: 28,
+    grupo: "una-vez",
+    titulo: "Subir tus productos desde un Excel",
+    resumen:
+      "Si ya llevas tu lista de productos en Excel, súbela como la tienes. Sevenz reconoce las columnas y los crea todos juntos.",
+    descripcion:
+      "Cómo pasar tu lista de productos de Excel o CSV a Sevenz: subir el archivo, revisar las columnas, poner un margen para todos y crear los productos de una vez.",
+    pasos: [
+      { texto: "En [[Catálogo]], pulsa [[Crear producto]] y elige [[Importar excel]].", imagen: "importar-productos-desde-excel/1" },
+      {
+        texto: "Toca el recuadro y elige tu archivo.",
+        pista: "Sirve un Excel (.xlsx) o un .csv, de hasta 4 MB y 2.000 filas, con las columnas en cualquier orden.",
+        imagen: "importar-productos-desde-excel/2",
+      },
+      {
+        texto: "En [[Revisa las columnas]], mira qué entendió Sevenz de cada una. Si una es otra cosa, cámbiala.",
+        pista: "Debajo de cada título hay tres ejemplos de tu archivo. Si una columna no te sirve, elige [[No importar]].",
+        imagen: "importar-productos-desde-excel/3",
+      },
+      {
+        texto: "Confirma en qué moneda están los precios y los costos, y pulsa [[Continuar]].",
+        pista: "Los precios se guardan en dólares o en euros. Si tu archivo los trae en bolívares, la app te lo dice.",
+        imagen: "importar-productos-desde-excel/4",
+      },
+      {
+        texto: "Si hay productos con costo y sin precio, escribe tu margen y pulsa el botón de al lado, por ejemplo [[Poner precio a 2]].",
+        pista: "Con 30 %, un aceite que te cuesta $2,80 queda en $3,64. Los precios que ya trae tu archivo no se tocan.",
+        imagen: "importar-productos-desde-excel/5",
+      },
+      {
+        texto: "Si ya tienes un producto, la app te enseña qué cambiaría. Elige [[Actualizar precio y cantidad]] o [[Dejar como está]].",
+        pista: "Aquí la cantidad del archivo reemplaza la que tienes, no se suma.",
+        imagen: "importar-productos-desde-excel/6",
+      },
+      {
+        texto: "Los que dicen [[Revisar]] tienen algo raro, como un precio por debajo del costo. Si está bien, pulsa [[Está bien así]].",
+        imagen: "importar-productos-desde-excel/7",
+      },
+      {
+        texto: "Pulsa el botón de abajo, por ejemplo [[Crear 5 productos]]. Antes de crearlos, la app te pide confirmar.",
+        pista: "Si prefieres ir uno por uno, pulsa [[Abrir y crear]] en cada producto.",
+        imagen: "importar-productos-desde-excel/8",
+      },
+      { texto: "Confirma con [[Crear]].", imagen: "importar-productos-desde-excel/9" },
+      { texto: "Listo. Con [[Ver mi catálogo]] los ves todos.", imagen: "importar-productos-desde-excel/10" },
+    ],
+    notas: [
+      {
+        titulo: "Decide si tus clientes los ven",
+        texto:
+          "[[Mostrar en tu catálogo]] viene encendido: al crearlos, salen en el enlace que compartes. Apágalo antes de crear si todavía no quieres publicarlos.",
+        cuidado: true,
+      },
+      {
+        titulo: "Si tu Excel es antiguo",
+        texto:
+          "Un archivo que termina en .xls, o uno con contraseña, no se puede leer. Ábrelo en Excel y guárdalo con «Guardar como», en el tipo «Libro de Excel (.xlsx)».",
+      },
+      {
+        titulo: "Las categorías se crean solas",
+        texto:
+          "Si tu archivo trae una columna de categoría, las que no tengas se crean con los productos. La app te dice cuáles antes de confirmar.",
+      },
+      {
+        titulo: "Termina antes de cerrar la página",
+        texto:
+          "Si recargas la página, hay que subir el archivo otra vez. Lo que ya creaste queda guardado.",
       },
     ],
   },
