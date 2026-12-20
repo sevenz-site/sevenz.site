@@ -50,7 +50,7 @@ export default function PoliticaDePrivacidadPage() {
       // DATE PENDING once more: «Crear desde foto (AI)» and «Importar excel» (dashboard CT-195 and
       // CT-196) change the text on 2026-12-19. The release branch moves the date to the day the
       // release that carries them ships.
-      updated="18 diciembre 2026"
+      updated="20 diciembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación
