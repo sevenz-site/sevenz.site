@@ -2129,9 +2129,10 @@ export const TEMAS: Tema[] = [
           "Si recargas la página, la lista se pierde y hay que subir la foto otra vez. Lo que ya creaste o sumaste queda guardado.",
       },
       {
-        titulo: "Guarda los datos de tu proveedor",
+        // Until CT-197 the photo was not kept and the supplier data lived only in Reportes.
+        titulo: "Tu factura queda guardada",
         texto:
-          "Si la factura trae el teléfono, la dirección o los datos de pago del proveedor, los encuentras después en [[Reportes]], pestaña [[Proveedores]], al tocar su nombre. La foto de la factura no se guarda.",
+          "La factura queda guardada con su foto y todo lo que dice: el proveedor, cómo pagaste, el IVA, la garantía y las devoluciones. La encuentras después en [[Proveedores]], en el menú. Mira «Ver las facturas de tus proveedores».",
       },
     ],
   },
@@ -2206,6 +2207,84 @@ export const TEMAS: Tema[] = [
         titulo: "Termina antes de cerrar la página",
         texto:
           "Si recargas la página, hay que subir el archivo otra vez. Lo que ya creaste queda guardado.",
+      },
+    ],
+  },
+  {
+    // New on 2026-12-23 (dashboard CT-197), owner's decision in the Release session: «Sí, hazlo».
+    // Captures by `dashboard/scripts/ayuda/temas/proveedores.mjs` with an invented invoice read by
+    // the real AI, in a throwaway business of dev, at 375 px. Labels read off that screen. Step 9
+    // was confirmed: the invoice and its photo were deleted, and the app went back to «Proveedores»
+    // saying «Factura eliminada.».
+    slug: "ver-las-facturas-de-tus-proveedores",
+    numero: 29,
+    grupo: "ocasional",
+    titulo: "Ver las facturas de tus proveedores",
+    resumen:
+      "Cada factura que lees con una foto queda guardada con su foto: el proveedor, cómo pagaste, el IVA, la garantía y las devoluciones. Para reclamar o comparar precios.",
+    descripcion:
+      "Cómo ver, corregir y eliminar las facturas de tus proveedores en Sevenz: dónde están, qué datos guardan y cómo usarlas para reclamar una garantía.",
+    pasos: [
+      {
+        texto: "Abre [[Menú]] y elige [[Proveedores]].",
+        pista: "En la computadora, [[Proveedores]] está en el menú de la izquierda. También llegas desde [[Reportes]], pestaña [[Proveedores]], al tocar el nombre de uno: abajo salen sus facturas.",
+        imagen: "ver-las-facturas-de-tus-proveedores/1",
+      },
+      {
+        texto: "Toca el proveedor.",
+        pista: "Debajo del nombre ves cuántas facturas tiene. Si tienes muchos, búscalo en [[Buscar proveedor]].",
+        imagen: "ver-las-facturas-de-tus-proveedores/2",
+      },
+      {
+        texto: "Arriba están sus datos: RIF, teléfono, dirección. Debajo, en [[Facturas]], toca la que quieres ver.",
+        imagen: "ver-las-facturas-de-tus-proveedores/3",
+      },
+      {
+        texto: "Toca la foto para verla completa. Debajo están los datos de la compra, la garantía, las devoluciones, los productos y los datos del proveedor.",
+        pista: "Los datos los leyó la IA de la foto. Compáralos con ella antes de reclamar. Si alguno está mal, pulsa [[Corregir datos]].",
+        imagen: "ver-las-facturas-de-tus-proveedores/4",
+      },
+      {
+        texto: "Cambia lo que esté mal. Por ejemplo, en [[Garantía]].",
+        pista: "Si algo no aparece en la factura, déjalo vacío.",
+        imagen: "ver-las-facturas-de-tus-proveedores/5",
+      },
+      {
+        texto: "Pulsa [[Guardar]], abajo.",
+        pista: "Si sales sin guardar, la app pregunta antes. Con [[Salir sin guardar]] pierdes los cambios.",
+        imagen: "ver-las-facturas-de-tus-proveedores/6",
+      },
+      {
+        texto: "Lo que corregiste dice [[Corregido por ti]].",
+        pista: "Así distingues lo que leyó la IA de lo que escribiste tú. Si vuelves a subir la misma foto, tu corrección se queda.",
+        imagen: "ver-las-facturas-de-tus-proveedores/7",
+      },
+      {
+        texto: "Para eliminar la factura, pulsa [[Eliminar factura]], al final.",
+        imagen: "ver-las-facturas-de-tus-proveedores/8",
+      },
+      {
+        texto: "Confirma con [[Eliminar]].",
+        pista: "Se borran la foto y los datos, y no se pueden recuperar: no pasan por la papelera. Tus productos y tu inventario no cambian.",
+        imagen: "ver-las-facturas-de-tus-proveedores/9",
+      },
+    ],
+    notas: [
+      {
+        titulo: "Cómo llega una factura aquí",
+        texto:
+          "Al leer una factura en [[Crear desde foto (AI)]], se guarda sola, aunque no crees ningún producto. Si subes otra foto de la misma factura, se une a ella. Mira «Crear productos con una foto».",
+      },
+      {
+        titulo: "La foto se guarda como está",
+        texto:
+          "Se guarda todo lo que tiene impreso, también el nombre de quien compra y los números de la tarjeta, si el papel los trae. Solo la ves tú, y quien de tu equipo tenga permiso de ver tus proveedores: no sale en ningún enlace que compartas.",
+        cuidado: true,
+      },
+      {
+        titulo: "Para reclamar una garantía",
+        texto:
+          "Abre la factura y enséñale al proveedor la foto. La fecha de la compra, la garantía y el plazo para devoluciones están justo debajo.",
       },
     ],
   },

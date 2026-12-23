@@ -139,23 +139,47 @@ export default function PoliticaDePrivacidadPage() {
           </strong>
         </li>
         <li>Fotografías de libretas o registros físicos que decida subir para pasar sus cuentas a Sevenz</li>
-        {/* CT-195 (migrations 268 and 272). Checked in the dashboard on 2026-12-19: the photo goes
-            to the server as it is read and is written nowhere (app/api/extract-productos); what
-            stays is the text: the product lines added to the stock (stock_entries), the receipt's
-            number, date and currency (stock_receipts) and everything it says about the supplier
-            (supplier_records). ONE photo is kept: the one of a PRODUCT, which becomes its picture.
-            All of it goes with the account (on delete cascade). The supplier is a third person who
-            never accepted anything, so the sentence names what is kept and who sees it. */}
+        {/* CT-195 (migrations 268 and 272) and CT-197 (migration 285). Until CT-197 the photo of a
+            receipt was read and kept nowhere. Since CT-197 it is kept, as it is, in the private
+            `attachments` bucket under `<owner>/facturas/` (lib/suppliers/save-invoice.ts), next to
+            what it says (supplier_records). Owner's decision of 2026-12-23, asked in the Release
+            session: «¿Las fotos de facturas se guardan tal cual, avisándolo en la política?» —
+            «Sí, tal cual». So nothing printed on the paper is masked, and the sentence says so: a
+            receipt can carry the buyer's name, the cashier's name and the card digits, sometimes
+            the whole number. The data keep only the card's last four digits.
+            Deleting an invoice removes its row and its photo at once (app/(app)/proveedores/
+            actions.ts): there is no Papelera for invoices, so the sentence does not promise one.
+            Both go with the account (on delete cascade, and the account purge empties
+            `<owner>/` in `attachments`). Who sees them is written so it stays true with or without
+            team members: the owner, and only the people he lets see his suppliers.
+            The supplier and the cashier are third persons who never accepted anything, so the
+            sentence names what is kept and who sees it. */}
         <li>
           Las fotografías de facturas, notas de entrega, tickets o productos que decida subir para
           crear productos o sumar inventario (opcional).{" "}
-          <strong>La foto de una factura, una nota de entrega o un ticket se lee y no se guarda</strong>:
-          queda solo lo que dice, es decir, los productos con su cantidad y su costo, el número, la
-          fecha, la moneda y el total del documento, y los datos del proveedor que aparezcan en él
-          (nombre, RIF o NIT, teléfono, correo, dirección, página web, redes sociales, vendedor, datos
-          bancarios y condiciones de pago). Los datos del proveedor los ve solo el Comercio, en su
-          sección de Reportes. La foto de un producto sí se guarda, como la fotografía de ese
-          producto, salvo que el Comercio la quite antes de crearlo
+          <strong>
+            La foto de una factura, una nota de entrega o un ticket se guarda tal cual, junto con
+            lo que dice
+          </strong>
+          : los productos con su cantidad y su costo; el número, la fecha, la moneda y el total del
+          documento; cómo se pagó, el IVA, los descuentos, la garantía, el plazo para devoluciones
+          y las políticas que traiga; el cajero y el cliente que compra; y los datos del proveedor
+          (nombre, RIF o NIT, teléfono, correo, dirección, página web, redes sociales, vendedor,
+          datos bancarios y condiciones de pago).{" "}
+          <strong>
+            La foto guarda todo lo que esté impreso en el papel, sin tapar nada: el nombre de quien
+            compra, el del cajero y los números de la tarjeta con que se pagó, que algunos papeles
+            imprimen completos
+          </strong>
+          . De la tarjeta, los datos guardan solo los cuatro últimos números. Estas fotos y sus
+          datos los ve solo el Comercio, en su sección de Proveedores y en Reportes, y las personas
+          de su equipo a quienes él dé permiso de ver sus proveedores; no se muestran en ningún
+          link que se comparta. Se guardan en un espacio privado y se abren con un enlace que
+          caduca. El Comercio puede corregir los datos y eliminar cualquier factura: al eliminarla,
+          su foto y sus datos se borran en el acto y no pasan por la papelera. Todo se borra
+          también con la cuenta, si el Comercio pide su eliminación. La foto de un producto sí se
+          guarda, como la fotografía de ese producto, salvo que el Comercio la quite antes de
+          crearlo
         </li>
         {/* CT-196. Checked the same day: read in memory by app/api/read-spreadsheet, stored nowhere,
             and never sent to the AI. */}
