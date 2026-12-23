@@ -1104,8 +1104,11 @@ export const TEMAS: Tema[] = [
     pasos: [
       { texto: "Toca [[Catálogo]] en la barra de abajo.", imagen: "compartir-tu-catalogo/1" },
       {
-        texto: "Activa [[Publicar]] en cada producto que quieras mostrar.",
-        pista: "Solo salen los publicados. Los demás siguen en tu app para vender, pero tu cliente no los ve.",
+        // The per-product «Publicar» switch left the catalogue rows on 2026-12-22 (owner's
+        // request): publishing lives in the product's menu, opened from its ⋮ or by a long press,
+        // and since 2026-12-23 that option carries a «Publicado» / «Oculto» chip.
+        texto: "En cada producto que quieras mostrar, toca los tres puntos y elige [[Publicar en catálogo]].",
+        pista: "El chip de esa opción dice cómo está: «Publicado» si tu cliente lo ve, «Oculto» si no. Tócala para cambiarlo. Los ocultos siguen en tu app para vender.",
         imagen: "compartir-tu-catalogo/2",
       },
       {
@@ -1958,8 +1961,8 @@ export const TEMAS: Tema[] = [
         imagen: "atajos-al-mantener-presionado/2",
       },
       {
-        texto: "En [[Catálogo]], mantén presionado un producto y elige [[Compartir]], [[Publicar en catálogo]], [[Editar]] o [[Eliminar]].",
-        pista: "La marca junto a [[Publicar en catálogo]] dice que tus clientes ya lo ven en tu catálogo: tócala para quitarlo o volver a ponerlo. [[Eliminar]] lo manda a la papelera, después de pedirte confirmarlo.",
+        texto: "En [[Catálogo]], mantén presionado un producto, o toca sus tres puntos, y elige [[Compartir]], [[Publicar en catálogo]], [[Editar]] o [[Eliminar]].",
+        pista: "El chip de [[Publicar en catálogo]] dice si tus clientes lo ven en tu catálogo («Publicado») o no («Oculto»): tócala para cambiarlo. [[Eliminar]] lo manda a la papelera, después de pedirte confirmarlo.",
         imagen: "atajos-al-mantener-presionado/3",
       },
       {
