@@ -2067,6 +2067,7 @@ export const TEMAS: Tema[] = [
     // New on 2026-12-19 (dashboard CT-195). Captures by `dashboard/scripts/ayuda/temas/producto-foto.mjs`
     // with an invented invoice read by the real AI, in a test business of dev. Labels read off that
     // screen. The warning for an invoice added before, and the «Revisar» line, were seen the same day.
+    // Steps 5 and 6 (currency and packs) and all ten captures are from 2026-12-27 (dashboard CT-198).
     slug: "crear-productos-con-una-foto",
     numero: 27,
     grupo: "ocasional",
@@ -2089,23 +2090,33 @@ export const TEMAS: Tema[] = [
         imagen: "crear-productos-con-una-foto/4",
       },
       {
-        texto: "Si el producto es nuevo, dice [[Por crear]]. Pulsa [[Crear este producto]].",
+        texto: "Si es una factura, elige arriba en qué moneda guardas sus costos: [[Bolívares]], [[Dólares]] o [[Euros]].",
+        pista: "Debajo dice el cambio que se usa. Si la factura trae su total en bolívares y en dólares, sale de ahí. Si no, es la tasa BCV del día de la factura.",
         imagen: "crear-productos-con-una-foto/5",
+      },
+      {
+        texto: "Si un producto vino en bulto, elige [[Por unidad]] o [[Por bulto]]. Si vino en saco, [[Por saco]] o [[Por kilo]].",
+        pista: "Debajo dice cuánto entra y a qué costo, por ejemplo 24 unidades a $1,10 cada una. Si el bulto no trae esa cantidad, corrígela en [[Unidades por bulto]].",
+        imagen: "crear-productos-con-una-foto/6",
+      },
+      {
+        texto: "Si el producto es nuevo, dice [[Por crear]]. Pulsa [[Crear este producto]].",
+        imagen: "crear-productos-con-una-foto/7",
       },
       {
         texto: "Se abre el producto con lo que se leyó. Revísalo, sigue con [[Continuar]] y al final pulsa [[Crear producto]].",
         pista: "El precio ya viene calculado con 30 % de ganancia sobre el costo. Si quieres otro, cámbialo en el paso [[2/4 Precio]].",
-        imagen: "crear-productos-con-una-foto/6",
+        imagen: "crear-productos-con-una-foto/8",
       },
       {
-        texto: "Si ya lo tienes, dice [[¿Ya lo tienes?]]. Pulsa el botón de sumar, por ejemplo [[Sumar 20 al inventario]], y la cantidad de la factura se suma a la que había.",
+        texto: "Si ya lo tienes, dice [[¿Ya lo tienes?]]. Pulsa el botón de sumar, por ejemplo [[Sumar 40 al inventario]], y lo que entra se suma a lo que había.",
         pista: "Si en realidad es otro, pulsa [[Es otro producto: crearlo]].",
-        imagen: "crear-productos-con-una-foto/7",
+        imagen: "crear-productos-con-una-foto/9",
       },
       {
         texto: "Los que terminas quedan en verde. Sigue con el resto.",
         pista: "Si quieres corregir uno que ya creaste o sumaste, pulsa [[Editar producto]]. Al terminar vuelves a esta lista.",
-        imagen: "crear-productos-con-una-foto/8",
+        imagen: "crear-productos-con-una-foto/10",
       },
     ],
     notas: [
@@ -2114,6 +2125,11 @@ export const TEMAS: Tema[] = [
         texto:
           "La lectura con IA acierta casi siempre, pero una foto borrosa o una letra a mano pueden confundirla. Lo que no se lee queda vacío, y los productos con dudas dicen [[Revisar]]. No se guarda nada hasta que tú lo tocas.",
         cuidado: true,
+      },
+      {
+        titulo: "Si te avisa de la tasa BCV",
+        texto:
+          "Sale cuando el cambio de la factura está lejos de la tasa BCV de ese día. Puede ser que tu proveedor cobre a otra tasa, o que un número se haya leído mal. Compara el total con el papel antes de seguir.",
       },
       {
         titulo: "Si subes la misma factura dos veces",
