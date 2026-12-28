@@ -211,7 +211,7 @@ export const TEMAS: Tema[] = [
         // lasted one day. Bolívares four (2026-11-17); pesos two.
         titulo: "Dos o tres decimales en dólares y en euros",
         texto:
-          "Los montos van con dos decimales, como $13,12. Si vendes cosas de centavos, en [[Mi negocio]] puedes elegir tres, como $13,120. Se aplica a toda la app y también a lo que ve tu cliente. Los bolívares llevan cuatro y los pesos, dos.",
+          "Los montos van con dos decimales, como $13,12. Si vendes cosas de centavos, en [[Mi negocio]], en [[Tasa y decimales]], puedes elegir tres, como $13,120. Se aplica a toda la app y también a lo que ve tu cliente. Los bolívares llevan cuatro y los pesos, dos.",
       },
       {
         titulo: "El plazo no es un adorno",
@@ -325,7 +325,7 @@ export const TEMAS: Tema[] = [
       {
         // On by default since v0.13.1 (migration 221, owner's request of 2026-11-26); until then it
         // came off and this step said to turn it on. Picture re-taken with it on.
-        texto: "En [[Mi negocio]], [[Trabajar con códigos de barras]] viene activado.",
+        texto: "En [[Mi negocio]], toca [[Códigos de barras]]: [[Trabajar con códigos de barras]] viene activado.",
         pista: "Si no trabajas con códigos, apágalo: se van el botón de escanear y el campo del código, y la app sigue como siempre.",
         imagen: "escanear-codigos-de-barras/1",
       },
@@ -1177,7 +1177,7 @@ export const TEMAS: Tema[] = [
     pasos: [
       {
         texto: "En [[Catálogo]], abre el menú de los tres puntos y elige [[Personalizar catálogo]].",
-        pista: "También entras desde [[Mi negocio]], con [[Personalizar]].",
+        pista: "También entras desde [[Mi negocio]], con [[Personalizar catálogo]].",
         imagen: "personalizar-tu-catalogo/1",
       },
       {
@@ -1244,7 +1244,7 @@ export const TEMAS: Tema[] = [
       {
         titulo: "El logo, el nombre y la dirección salen de Mi negocio",
         texto:
-          "Se cambian en [[Mi negocio]], y el catálogo los toma de ahí. La dirección solo sale si marcas [[Mostrar mi dirección en el catálogo]], debajo de la dirección.",
+          "Se cambian en [[Mi negocio]], en [[Datos del negocio]], y el catálogo los toma de ahí. La dirección solo sale si marcas [[Mostrar mi dirección en el catálogo]], debajo de la dirección.",
       },
     ],
   },
@@ -1384,108 +1384,118 @@ export const TEMAS: Tema[] = [
     ],
   },
   {
+    // Rewritten for dashboard commits fa582a26 and 3c15ac67 (2026-12-28): Mi negocio became a menu
+    // of rows, each opening its own screen, at the owner's request («Menú que abre pantallas»).
+    // Every label below was read off the dev screens that day. Pictures by
+    // `dashboard/scripts/ayuda/temas/negocio.mjs`, read only.
     slug: "mi-negocio",
     numero: 18,
     grupo: "una-vez",
     titulo: "Mi negocio: tus datos",
     resumen:
-      "Lo llenas una vez. Parte de esto lo ve tu cliente en su enlace, así que vale el minuto.",
+      "Lo llenas una vez. Cada opción abre su propia pantalla, y parte de esto lo ve tu cliente en su enlace, así que vale el minuto.",
     pasos: [
       { texto: "Abre el menú y entra a [[Mi negocio]].", imagen: "mi-negocio/1" },
       {
-        texto: "Sube tu logo con [[Subir logo]].",
-        pista: "El logo nuevo, o quitarlo, se aplica al pulsar [[Guardar cambios]]. Si sales sin guardar, se queda el de antes.",
+        texto: "Cada opción es una fila: tócala para abrir su pantalla. Para volver, toca la flecha de arriba.",
+        pista: "Están en tres grupos: [[Tu negocio]], [[Ajustes]] y [[Tu cuenta]]. Debajo de cada una ves cómo está, por ejemplo cuántos métodos de pago tienes.",
         imagen: "mi-negocio/2",
       },
       {
-        // Since v0.4.0 (C1 of PL-22) the WhatsApp field only shows the number: it changes
-        // from «Seguridad de la cuenta», with the password and a code to the new number.
+        texto: "Toca [[Datos del negocio]] y sube tu logo con [[Subir logo]].",
+        pista: "El logo nuevo, o quitarlo, se aplica al pulsar [[Guardar cambios]]. Si sales sin guardar, se queda el de antes.",
+        imagen: "mi-negocio/3",
+      },
+      {
+        // Since dashboard fa582a26 the account's WhatsApp is not shown here at all: it lives only
+        // in «Seguridad de la cuenta», where it is changed with the password and a code.
         texto:
           "Revisa [[Nombre del negocio]], [[Nombres del dueño]] y [[Apellidos del dueño]], y completa [[RIF/NIT (opcional)]] y [[Dirección de negocio (opcional)]] si aplican.",
-        pista: "El [[WhatsApp]] se ve aquí, pero se cambia más abajo, en Seguridad de la cuenta: te pedimos tu contraseña y un código al número nuevo.",
-        imagen: "mi-negocio/3",
+        pista: "El WhatsApp de tu cuenta no está aquí: se cambia en [[Seguridad de la cuenta]], con tu contraseña y un código al número nuevo.",
+        imagen: "mi-negocio/4",
       },
       {
         // 2026-11-18: the box moved here from «Personalizar catálogo», at the owner's request.
         texto: "Si quieres que tus clientes vean tu dirección en el catálogo, marca [[Mostrar mi dirección en el catálogo]].",
-        pista: "Solo se puede marcar con la dirección escrita. Se aplica al pulsar [[Guardar cambios]].",
-        imagen: "mi-negocio/4",
-      },
-      {
-        texto: "En [[Personalizar catálogo]], toca [[Personalizar]] para ponerle portada y saludo a tu catálogo.",
-        pista: "Tiene su propio tema en esta guía. Si tienes cambios sin guardar aquí, te preguntamos antes de salir.",
+        pista: "Solo se puede marcar con la dirección escrita.",
         imagen: "mi-negocio/5",
       },
       {
-        // Since 2026-11-02 payment methods are a list, each saved on its own
-        // from its dialog. Clients do NOT see them in their link (decision of
-        // 2026-09-07, kept 2026-11-02): the owner copies one into WhatsApp.
-        texto:
-          "En [[Métodos de pago]] toca [[Agregar método de pago]] y escribe uno — por ejemplo tu Pago Móvil. Puedes tener varios.",
-        pista: "Tu cliente no los ve en su enlace. Toca el ícono de copiar y pégalo en WhatsApp cuando te pregunte a dónde pagarte. Cada uno se guarda en cuanto lo agregas.",
+        texto: "Pulsa [[Guardar cambios]].",
+        pista: "Si tocas la flecha con cambios sin guardar, te preguntamos antes de salir.",
         imagen: "mi-negocio/6",
       },
       {
-        // v0.20.1 (owner's request of 2026-12-18). Only a Venezuelan business sees it: in Colombia
-        // the app works in pesos.
-        texto: "En [[Decimales en dólares y euros]], elige [[2 decimales]] o [[3 decimales]].",
-        pista: "Tu cuenta empieza con 2. Tu cliente ve los mismos decimales, y las ventas que ya registraste no cambian. Se aplica al pulsar [[Guardar cambios]]. En Colombia no sale, porque trabajas en pesos.",
-        imagen: "mi-negocio/14",
-      },
-      {
-        // v0.6.0: the switch's sentence is now «el resumen semanal de tu negocio y los avisos
-        // de tu cuenta» (dashboard lib/whatsapp-opt-in.ts, version 2), so this step says the
-        // same. Approved by the owner on 2026-11-12. The hint says only WHEN it arrives: what
-        // the Monday message holds depends on the account (with nothing to collect it is still
-        // the old collections summary, owner's decision of that day), so it names no content.
-        texto: "En [[Notificaciones]] decides si recibes por WhatsApp el resumen semanal de tu negocio y los avisos de tu cuenta.",
-        pista: "Llega los lunes y, si hay algo que atender, también los jueves. Si activaste los avisos en tu teléfono, te llega ahí en lugar de por WhatsApp. Lo apagas aquí mismo cuando quieras.",
+        texto: "Con [[Personalizar catálogo]] le pones portada y saludo a tu catálogo.",
+        pista: "Tiene su propio tema en esta guía.",
         imagen: "mi-negocio/7",
       },
       {
-        // v0.19.0 put «Avisos en este teléfono» first in the accordion; this step and topic 26
-        // are from v0.20.0. The picture is topic 26's: the same switch.
-        texto: "Toca [[Notificaciones]] para abrirla. Lo primero es [[Avisos en este teléfono]]: te avisa en el teléfono aunque no tengas Sevenz abierto.",
+        // Since 2026-11-02 payment methods are a list, each saved on its own from its dialog.
+        // Clients do NOT see them in their link (decision of 2026-09-07, kept 2026-11-02): the
+        // owner copies one into WhatsApp. With one saved, the button reads «Agregar».
+        texto:
+          "Toca [[Métodos de pago]] y luego [[Agregar método de pago]]. Escribe uno, por ejemplo tu Pago Móvil. Puedes tener varios.",
+        pista: "Tu cliente no los ve en su enlace. Toca el ícono de copiar y pégalo en WhatsApp cuando te pregunte a dónde pagarte. Cada uno se guarda en cuanto lo agregas.",
+        imagen: "mi-negocio/8",
+      },
+      {
+        // v0.20.1 (owner's request of 2026-12-18). Only a Venezuelan business has this row: in
+        // Colombia the app works in pesos.
+        texto: "En [[Tasa y decimales]] ves la tasa que usa Sevenz: la del BCV, que se actualiza sola.",
+        pista: "Esta opción solo sale en un negocio de Venezuela. En Colombia trabajas en pesos.",
+        imagen: "mi-negocio/9",
+      },
+      {
+        texto: "Ahí mismo, en [[Decimales en dólares y euros]], elige [[2 decimales]] o [[3 decimales]] y pulsa [[Guardar cambios]].",
+        pista: "Tu cuenta empieza con 2. Tu cliente ve los mismos decimales, y las ventas que ya registraste no cambian.",
+        imagen: "mi-negocio/10",
+      },
+      {
+        // v0.19.0. The picture is topic 26's: the same switch, on the screen of its own.
+        texto: "Toca [[Notificaciones]]. Lo primero es [[Avisos en este teléfono]]: te avisa en el teléfono aunque no tengas Sevenz abierto.",
         pista: "Cada teléfono o computadora se activa por separado. Tiene su propio tema en esta guía.",
         imagen: "avisos-en-tu-telefono/3",
       },
       {
-        // v0.10.0 (migration 217): a second switch inside the same accordion, saved on its own.
-        // It covers WhatsApp and email at once, and turning it off keeps the weekly summary.
-        texto: "Más abajo, con [[Consejos de Sevenz]] decides si te enviamos ideas para sacarle provecho a Sevenz.",
-        pista: "Solo llegan durante tu prueba y si llevas días sin registrar ventas: cada 3 semanas, por WhatsApp y por correo. Apagarlos no apaga el resumen semanal.",
-        imagen: "mi-negocio/8",
+        // v0.6.0: the switch's sentence is «el resumen semanal de tu negocio y los avisos de tu
+        // cuenta» (dashboard lib/whatsapp-opt-in.ts, version 2). Approved by the owner on
+        // 2026-11-12. The hint says only WHEN it arrives, never what it holds.
+        texto: "Con [[Avisos por WhatsApp]] decides si recibes por WhatsApp el resumen semanal de tu negocio y los avisos de tu cuenta.",
+        pista: "Llega los lunes y, si hay algo que atender, también los jueves. Si activaste los avisos en tu teléfono, te llega ahí en lugar de por WhatsApp.",
+        imagen: "mi-negocio/11",
       },
       {
-        // v0.16.0 (CT-186, migration 244): a third switch in the same accordion, saved on its
-        // own. Max plan or trial only; without the plan it opens the Max notice instead.
-        texto: "Ahí mismo, con [[Notificaciones de apartado]] decides si Sevenz les avisa por WhatsApp a tus clientes de sus apartados.",
+        // v0.10.0 (migration 217). It covers WhatsApp and email at once, and turning it off keeps
+        // the weekly summary.
+        texto: "Con [[Consejos de Sevenz]] decides si te enviamos ideas para sacarle provecho a Sevenz.",
+        pista: "Solo llegan durante tu prueba y si llevas días sin registrar ventas: cada 3 semanas, por WhatsApp y por correo. Apagarlos no apaga el resumen semanal.",
+        imagen: "mi-negocio/12",
+      },
+      {
+        // v0.16.0 (CT-186, migration 244). Max plan or trial only; without the plan it opens the
+        // Max notice instead.
+        texto: "Con [[Notificaciones de apartado]] decides si Sevenz les avisa por WhatsApp a tus clientes de sus apartados.",
         pista: "Les llega el resumen al apartar, un aviso antes de cada cuota y otro al completar el pago, solo a los que aceptaron recibir avisos. Vienen con el plan Max y durante tu prueba.",
         imagen: "mi-negocio/13",
       },
       {
-        // v0.13.0 (CT-182): the card between Notificaciones and Seguridad. Saved on the switch
-        // itself, not with «Guardar cambios». Picture by temas/escaner.mjs.
-        // On by default since v0.13.1 (migration 221). Picture re-taken with it on.
+        // v0.13.0 (CT-182), on by default since v0.13.1 (migration 221). Saved on the switch.
         texto: "En [[Códigos de barras]], [[Trabajar con códigos de barras]] viene activado. Apágalo si no trabajas con códigos.",
-        pista: "Se guarda al instante, sin [[Guardar cambios]]. Cómo se usa está en «Escanear códigos de barras».",
-        imagen: "mi-negocio/12",
+        pista: "Se guarda al instante. Cómo se usa está en «Escanear códigos de barras».",
+        imagen: "mi-negocio/14",
       },
       {
-        texto: "En [[Seguridad de la cuenta]], con [[Cambiar contraseña]] la cambias cuando quieras.",
+        texto: "Toca [[Seguridad de la cuenta]]. Con [[Cambiar contraseña]] la cambias cuando quieras.",
         pista: "Al cambiarla se cierra la sesión en tus otros dispositivos. Si tienes la verificación en dos pasos, antes te pedimos un código.",
-        imagen: "mi-negocio/9",
+        imagen: "mi-negocio/15",
       },
       {
         texto:
           "Ahí mismo cambias el [[WhatsApp de la cuenta]] con [[Cambiar]] y enciendes la [[Verificación en dos pasos]] con [[Activar]].",
         pista: "La verificación tiene su propio tema en esta guía: un código además de tu contraseña cuando entras desde un teléfono nuevo.",
-        imagen: "mi-negocio/10",
+        imagen: "mi-negocio/16",
       },
-      { texto: "Pulsa [[Guardar cambios]].", imagen: "mi-negocio/11" },
-    ],
-    cierre: [
-      "En [[Tasa de cambio]] ves la que usa Sevenz: la del BCV, que se actualiza sola.",
     ],
     notas: [
       {
@@ -1561,7 +1571,12 @@ export const TEMAS: Tema[] = [
     pasos: [
       { texto: "Abre el menú y entra a [[Mi negocio]].", imagen: "verificacion-en-dos-pasos/1" },
       {
-        texto: "Baja hasta [[Seguridad de la cuenta]] y, en [[Verificación en dos pasos]], toca [[Activar]].",
+        // Since dashboard fa582a26 (2026-12-28) security is a screen of its own, opened from a row.
+        texto: "Toca [[Seguridad de la cuenta]].",
+        imagen: "verificacion-en-dos-pasos/7",
+      },
+      {
+        texto: "En [[Verificación en dos pasos]], toca [[Activar]].",
         imagen: "verificacion-en-dos-pasos/2",
       },
       {
@@ -1701,7 +1716,13 @@ export const TEMAS: Tema[] = [
     pasos: [
       { texto: "Abre el menú y entra a [[Mi negocio]].", imagen: "mi-negocio/1" },
       {
-        texto: "Baja hasta [[Eliminar mi cuenta]] y toca [[Eliminar]].",
+        // Since dashboard fa582a26 (2026-12-28) the card lives in «Seguridad de la cuenta». The
+        // picture is topic 20's: the same row.
+        texto: "Toca [[Seguridad de la cuenta]].",
+        imagen: "verificacion-en-dos-pasos/7",
+      },
+      {
+        texto: "Al final, en [[Eliminar mi cuenta]], toca [[Eliminar]].",
         imagen: "eliminar-tu-cuenta/1",
       },
       {
@@ -1715,12 +1736,12 @@ export const TEMAS: Tema[] = [
         imagen: "eliminar-tu-cuenta/3",
       },
       {
-        texto: "Listo: [[Mi negocio]] dice la fecha en que se eliminará. Hasta ese día puedes seguir usando tu cuenta.",
+        texto: "Listo: [[Seguridad de la cuenta]] dice la fecha en que se eliminará, y [[Mi negocio]] te la recuerda en rojo. Hasta ese día puedes seguir usando tu cuenta.",
         pista: "También te enviamos un correo con la fecha.",
         imagen: "eliminar-tu-cuenta/4",
       },
       {
-        texto: "Si cambias de opinión, toca [[Cancelar eliminación]]. Está en [[Mi negocio]] y arriba de [[Inicio]].",
+        texto: "Si cambias de opinión, toca [[Cancelar eliminación]]. Está en [[Seguridad de la cuenta]] y arriba de [[Inicio]].",
         imagen: "eliminar-tu-cuenta/5",
       },
     ],
@@ -1943,7 +1964,7 @@ export const TEMAS: Tema[] = [
       {
         titulo: "Los avisos por WhatsApp",
         texto:
-          "Con el plan Max, o durante tu prueba, Sevenz le avisa a tu cliente antes de cada cuota y cuando termina de pagar. Se encienden y se apagan en [[Mi negocio]], en [[Notificaciones de apartado]].",
+          "Con el plan Max, o durante tu prueba, Sevenz le avisa a tu cliente antes de cada cuota y cuando termina de pagar. Se encienden y se apagan en [[Mi negocio]], en [[Notificaciones]], con [[Notificaciones de apartado]].",
       },
       {
         titulo: "Eliminar un apartado",
