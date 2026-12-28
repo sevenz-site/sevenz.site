@@ -2120,7 +2120,7 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "Si es una factura, elige arriba en qué moneda guardas sus costos: [[Bolívares]], [[Dólares]] o [[Euros]].",
-        pista: "Debajo dice el cambio que se usa. Si la factura trae su total en bolívares y en dólares, sale de ahí. Si no, es la tasa BCV del día de la factura.",
+        pista: "Debajo dice el cambio que se usa. Si la factura trae su total en bolívares y en dólares, sale de ahí. Si no, es la tasa BCV del día de la factura. En Colombia no sale: los costos van en pesos.",
         imagen: "crear-productos-con-una-foto/5",
       },
       {
