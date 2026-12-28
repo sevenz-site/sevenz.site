@@ -482,12 +482,20 @@ export default function PoliticaDePrivacidadPage() {
             owner on 2026-12-12 («Sí, apruébalos»). Widened on 2026-12-18 for dashboard v0.20.0,
             which adds the morning summary and the day, week and month closes to the two notices
             the sentence listed; the new wording was put to the owner and approved that day
-            («Sí, apruébala»). No new data is stored for them. */}
+            («Sí, apruébala»). No new data is stored for them. Widened again on 2026-12-27 for
+            dashboard v0.23.0 (MS-5, migrations 291 and 295): out of stock and running low,
+            orders still to attend at 3 p.m., and the Monday and Thursday summary that used to
+            go only by WhatsApp. Written by the Release session at the owner's order of that day
+            («Avisos de inventario al teléfono también entra»); the wording is put to him before
+            launch. What is stored for them is the business's own data (which product crossed
+            its number) and a per-device switch, nothing about a person. */}
         <li>
           <strong>Avisos en este teléfono</strong>: si el Comercio los activa, le avisamos en su
           teléfono o computadora, aunque no tenga Sevenz abierto, de un pedido nuevo de su
-          catálogo, de un aviso de WhatsApp que no le llegó a un cliente, de lo que tiene por
-          cobrar cada mañana y del cierre de sus ventas del día, la semana y el mes. Para eso
+          catálogo y de los que le quedan por atender, de un producto que se agotó o está por
+          agotarse, de un aviso de WhatsApp que no le llegó a un cliente, de lo que tiene por
+          cobrar cada mañana, del resumen de su negocio de los lunes y jueves y del cierre de
+          sus ventas del día, la semana y el mes. Para eso
           guardamos una dirección técnica de cada aparato donde los activó, sin nombre ni número
           de teléfono.
           Cada aparato se activa por separado, y puede apagarlos desde <em>Mi negocio</em>, en
@@ -757,6 +765,31 @@ export default function PoliticaDePrivacidadPage() {
           registro de esa cuenta y la cookie se borra. Si no, la cookie caduca a los 180 días
           del último uso. Se puede borrar en cualquier momento desde la configuración del
           navegador; la calculadora funciona igual sin ella.
+        </li>
+        {/* Added 2026-12-27 at the owner's order («Añade el párrafo a la política de
+            privacidad»), for dashboard v0.23.0. Three things the app keeps in the browser:
+            the sale's copy of the catalogue (lib/products/sale-catalog.ts, live since v0.22.0
+            and not named here until now), today's note of the Reportes assistant
+            (lib/reports/assistant/note-cache.ts) and the `sz_origin` cookie (lib/live/origin.ts,
+            Max-Age one year, SameSite=Strict). Checked in the code that day: the two copies
+            are deleted on sign-out (logout-dialog.tsx), and the cookie's value is not stored
+            in any table (migration 294 only passes it along in the «changed» broadcast) nor
+            sent to Mixpanel or Clarity. If any of the three changes, this paragraph changes. */}
+        <li>
+          <strong>
+            Lo que la aplicación guarda en su teléfono o computadora para abrir más rápido:
+          </strong>{" "}
+          para que sus pantallas no esperen cada vez al servidor, Sevenz guarda en el aparato
+          del Comercio una copia de sus productos con sus precios y la nota del día del
+          asistente de Reportes. Esa copia se queda en ese aparato, no se comparte con nadie y
+          se borra al cerrar sesión. Además, guardamos en ese navegador una cookie con un{" "}
+          <strong>código al azar</strong>, que no contiene nombre, correo, teléfono ni ningún
+          otro dato de la persona ni de la cuenta. Sirve para que, cuando el Comercio usa Sevenz
+          en más de un aparato, cada uno sepa si un cambio lo hizo él mismo u otro, y ponga al
+          día solo las pantallas que hace falta. Ese código no se guarda en nuestra base de
+          datos ni se envía a las herramientas de medición. La cookie caduca al año y se puede
+          borrar en cualquier momento desde la configuración del navegador; la aplicación
+          funciona igual sin ella.
         </li>
       </ul>
 
