@@ -50,7 +50,10 @@ export default function PoliticaDePrivacidadPage() {
       // DATE PENDING once more: «Crear desde foto (AI)» and «Importar excel» (dashboard CT-195 and
       // CT-196) change the text on 2026-12-19. The release branch moves the date to the day the
       // release that carries them ships.
-      updated="26 diciembre 2026"
+      // Dashboard v0.23.0 changes this text (what the app keeps on the device, and the list of
+      // phone notices), so the date moves to 28 December 2026, the night planned for its launch.
+      // Same rule: if it ships on another day, change it on the release branch before publishing.
+      updated="28 diciembre 2026"
     >
       <blockquote>
         <strong>Nota de estado del proyecto:</strong> Sevenz se encuentra en fase de validación
