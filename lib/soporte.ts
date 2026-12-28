@@ -2139,7 +2139,7 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "Si ya lo tienes, dice [[¿Ya lo tienes?]]. Pulsa el botón de sumar, por ejemplo [[Sumar 40 al inventario]], y lo que entra se suma a lo que había.",
-        pista: "Si en realidad es otro, pulsa [[Es otro producto: crearlo]].",
+        pista: "Encima del botón ves cómo quedan el costo y el precio. Si en realidad es otro, pulsa [[Es otro producto: crearlo]].",
         imagen: "crear-productos-con-una-foto/9",
       },
       {
@@ -2167,9 +2167,11 @@ export const TEMAS: Tema[] = [
         cuidado: true,
       },
       {
-        titulo: "El costo no cambia al sumar",
+        // Until 2026-12-27 it said the cost did not change (dashboard CT-194, migration 299).
+        titulo: "Al sumar, el producto toma el costo de la factura",
         texto:
-          "Al sumar al inventario cambia la cantidad, no el costo. Si tu proveedor te subió el precio, corrige el costo en la ficha del producto.",
+          "Si el costo subió y el producto tiene un margen guardado, el precio sube con ese margen. Por ejemplo, un café que costaba $5 y ahora cuesta $6, con 30 % de margen, pasa de $6,50 a $7,80. Si el costo bajó, el precio se queda igual. También se queda igual el precio que escribiste a mano: la app te lo dice, y te avisa si queda por debajo del costo. Una factura anterior a tu última compra no cambia ni el costo ni el precio.",
+        cuidado: true,
       },
       {
         titulo: "Termina antes de cerrar la página",
@@ -2284,7 +2286,12 @@ export const TEMAS: Tema[] = [
         imagen: "ver-las-facturas-de-tus-proveedores/2",
       },
       {
-        texto: "Arriba están sus datos: RIF o NIT, teléfono, dirección. Debajo, en [[Facturas]], toca la que quieres ver.",
+        texto: "Arriba están sus datos: RIF o NIT, teléfono, dirección. En [[Costos de sus productos]], toca un producto para ver a cuánto te lo vendió en cada factura.",
+        pista: "En rojo sale cuánto subió desde la compra anterior, y en verde cuánto bajó. Un producto aparece aquí cuando lo creas o lo sumas desde una factura.",
+        imagen: "ver-las-facturas-de-tus-proveedores/10",
+      },
+      {
+        texto: "Más abajo, en [[Facturas]], toca la que quieres ver.",
         imagen: "ver-las-facturas-de-tus-proveedores/3",
       },
       {
@@ -2328,6 +2335,11 @@ export const TEMAS: Tema[] = [
         texto:
           "Se guarda todo lo que tiene impreso, también el nombre de quien compra y los números de la tarjeta, si el papel los trae. Solo la ves tú, y quien de tu equipo tenga permiso de ver tus proveedores: no sale en ningún enlace que compartas.",
         cuidado: true,
+      },
+      {
+        titulo: "También en cada producto",
+        texto:
+          "En la ficha del producto, [[Compras]] enseña todas las facturas con las que lo compraste, de cualquier proveedor: la fecha, la cantidad, el costo y cuánto cambió. Toca una para abrir la factura. Una compra que se sumó sin costo no aparece.",
       },
       {
         titulo: "Para reclamar una garantía",

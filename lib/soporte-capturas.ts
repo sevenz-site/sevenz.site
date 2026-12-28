@@ -214,6 +214,7 @@ export const CAPTURAS: Record<string, [number, number]> = {
   "ver-las-facturas-de-tus-proveedores/7": [560, 1213],
   "ver-las-facturas-de-tus-proveedores/8": [560, 1213],
   "ver-las-facturas-de-tus-proveedores/9": [560, 1213],
+  "ver-las-facturas-de-tus-proveedores/10": [560, 1213],
   "ver-tus-reportes/1": [560, 657],
   "ver-tus-reportes/2": [560, 657],
   "ver-tus-reportes/3": [560, 657],
