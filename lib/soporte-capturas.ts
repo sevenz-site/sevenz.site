@@ -47,6 +47,7 @@ export const CAPTURAS: Record<string, [number, number]> = {
   "avisos-en-tu-telefono/1": [560, 1213],
   "avisos-en-tu-telefono/2": [560, 657],
   "avisos-en-tu-telefono/3": [560, 657],
+  "avisos-en-tu-telefono/4": [560, 657],
   "calculadora-de-tasa/1": [560, 657],
   "calculadora-de-tasa/2": [560, 657],
   "calculadora-de-tasa/3": [560, 657],

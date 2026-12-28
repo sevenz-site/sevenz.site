@@ -899,8 +899,8 @@ export const TEMAS: Tema[] = [
         // purpose: no notice existed. CT-162 (migration 183) made it true:
         // the bell warns once a day while a product stays at or under it,
         // and separately when it hits 0. A threshold of 0 turns them off.
-        texto: "Con [[Avísame cuando queden]] decides desde cuántas unidades te avisa la campana de que un producto se está agotando.",
-        pista: "Te avisa una vez al día mientras siga así, y aparte cuando se agota. Si pones 0, no te avisa.",
+        texto: "Con [[Avísame cuando queden]] decides desde cuántas unidades te avisa Sevenz de que un producto se está agotando.",
+        pista: "La campana te avisa una vez al día mientras siga así, y aparte cuando se agota. Si activaste los avisos en tu teléfono, ahí te llega cada vez que baja. Si pones 0, no te avisa.",
         imagen: "ver-tus-reportes/14",
       },
       {
@@ -1428,7 +1428,7 @@ export const TEMAS: Tema[] = [
         // the Monday message holds depends on the account (with nothing to collect it is still
         // the old collections summary, owner's decision of that day), so it names no content.
         texto: "En [[Notificaciones]] decides si recibes por WhatsApp el resumen semanal de tu negocio y los avisos de tu cuenta.",
-        pista: "Llega los lunes y, si hay algo que atender, también los jueves. Lo apagas aquí mismo cuando quieras.",
+        pista: "Llega los lunes y, si hay algo que atender, también los jueves. Si activaste los avisos en tu teléfono, te llega ahí en lugar de por WhatsApp. Lo apagas aquí mismo cuando quieras.",
         imagen: "mi-negocio/7",
       },
       {
@@ -1998,9 +1998,9 @@ export const TEMAS: Tema[] = [
     grupo: "una-vez",
     titulo: "Avisos en tu teléfono",
     resumen:
-      "Sevenz te avisa en el teléfono aunque no tengas la app abierta: cuando entra un pedido, cada mañana lo que tienes por cobrar y, por la tarde, cómo cerró tu día.",
+      "Sevenz te avisa en el teléfono aunque no tengas la app abierta: cuando entra un pedido, cuando un producto se está agotando, cada mañana lo que tienes por cobrar y, por la tarde, cómo cerró tu día.",
     descripcion:
-      "Cómo activar en Sevenz los avisos en tu teléfono: pedidos nuevos, resumen de la mañana y cierre del día, de la semana y del mes. Qué hacer si están bloqueados o si usas iPhone.",
+      "Cómo activar en Sevenz los avisos en tu teléfono: pedidos nuevos, productos por agotarse, resumen de la mañana y cierre del día, de la semana y del mes. Qué hacer si están bloqueados o si usas iPhone.",
     pasos: [
       {
         texto: "Al abrir Sevenz, en [[Inicio]], sale [[Recibe avisos en este teléfono]]. Pulsa [[Activar]].",
@@ -2019,8 +2019,21 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "Usa el interruptor [[Avisos en este teléfono]].",
-        pista: "Vale solo para el aparato que tienes en la mano: cada teléfono o computadora se activa por separado. Es un solo interruptor para todos los avisos.",
+        pista: "Vale solo para el aparato que tienes en la mano: cada teléfono o computadora se activa por separado. Si lo apagas, a ese aparato no le llega ninguno.",
         imagen: "avisos-en-tu-telefono/3",
+      },
+      {
+        // Dashboard migrations 291 and 295 (MS-5): the stock notices and their own switch, drawn
+        // only while the device's switch is on. Picture taken on dev.sevenz.site on 2026-12-27
+        // by `dashboard/scripts/ayuda/raw/avisos-inventario-1227-capturas.mjs ayuda`.
+        texto: "Debajo sale [[Avisos de inventario]]. Con él decides si ese teléfono te avisa de los productos que se están agotando.",
+        pista: "Viene encendido y solo sale con [[Avisos en este teléfono]] activado. Si lo apagas, los demás avisos te siguen llegando.",
+        imagen: "avisos-en-tu-telefono/4",
+      },
+      {
+        texto: "Para elegir desde cuántas unidades te avisa, entra a [[Reportes]], toca [[Inventario]] y cambia [[Avísame cuando queden]].",
+        pista: "Si pones 5, te avisa cuando quedan 5 y cada vez que baja más, hasta que se agota. Si pones 0, no te llega ningún aviso de inventario.",
+        imagen: "ver-tus-reportes/14",
       },
     ],
     notas: [
@@ -2029,12 +2042,12 @@ export const TEMAS: Tema[] = [
         // business's own clock.
         titulo: "Qué avisos llegan, y cuándo",
         texto:
-          "Un pedido nuevo de tu catálogo, al momento. El resumen de la mañana, entre las 7 y las 9, con lo que tienes por cobrar, los clientes con el plazo vencido y los pedidos por atender. Y por la tarde, uno solo: el cierre del día a las 5, el viernes el cierre de la semana a las 5:30, y el último día del mes el cierre del mes a las 7 de la noche. Además te avisa cuando un recibo o un aviso de WhatsApp no le llegó a tu cliente.",
+          "Un pedido nuevo de tu catálogo, al momento. Un producto que se está agotando o que se agotó, también al momento: uno por producto, cada vez que baja. A las 3 de la tarde, los pedidos que siguen sin atender. El resumen de la mañana, entre las 7 y las 9, con lo que tienes por cobrar, los clientes con el plazo vencido y los pedidos por atender. Y por la tarde, uno solo: el cierre del día a las 5, el viernes el cierre de la semana a las 5:30, y el último día del mes el cierre del mes a las 7 de la noche. Además te avisa cuando un recibo o un aviso de WhatsApp no le llegó a tu cliente.",
       },
       {
         titulo: "Al tocar un aviso, se abre lo que nombra",
         texto:
-          "El del pedido abre ese pedido. El resumen de la mañana abre [[Inicio]]. Los cierres abren su tarjeta en [[Reportes]]. El de un aviso que no llegó abre [[Notificaciones]]. Y [[Hoy no registraste ventas]] abre una venta nueva.",
+          "El del pedido abre ese pedido, y el de los pedidos sin atender, la lista. El de un producto abre su ficha. El resumen de la mañana abre [[Inicio]], y el de los lunes y los jueves abre [[Reportes]] cuando habla de lo que te deben, de tus ventas o de tus productos. Los cierres abren su tarjeta en [[Reportes]]. El de un aviso que no llegó abre [[Notificaciones]]. Y [[Hoy no registraste ventas]] abre una venta nueva.",
       },
       {
         // morning-summary.ts and closes.ts: nothing is sent with every figure at zero, the
@@ -2042,7 +2055,7 @@ export const TEMAS: Tema[] = [
         // with no sale sends «Hoy no registraste ventas» instead of the close.
         titulo: "No todos los días llegan todos",
         texto:
-          "Si no tienes nada por cobrar ni pedidos por atender, esa mañana no llega el resumen. Los lunes y los jueves, si ese día te llega el resumen por WhatsApp, el de la mañana no se repite en el teléfono. Y si llevas más de una semana sin registrar nada, llegan menos avisos. De lunes a miércoles, si a las 5 no has registrado ventas, el aviso es [[Hoy no registraste ventas]], para que no se te pase anotarlas.",
+          "Si no tienes nada por cobrar ni pedidos por atender, esa mañana no llega el resumen. Los lunes y los jueves, si ese día te tocaba el resumen por WhatsApp, te llega en el teléfono en su lugar, con las mismas cifras. Y si llevas más de una semana sin registrar nada, llegan menos avisos. De lunes a miércoles, si a las 5 no has registrado ventas, el aviso es [[Hoy no registraste ventas]], para que no se te pase anotarlas.",
       },
       {
         // push-settings.tsx and push-prompt-dialog.tsx, the two texts for a blocked permission.
@@ -2059,7 +2072,7 @@ export const TEMAS: Tema[] = [
       {
         titulo: "No son los avisos de WhatsApp",
         texto:
-          "El resumen semanal por WhatsApp se enciende y se apaga aparte, en [[Avisos por WhatsApp]], ahí mismo en [[Notificaciones]]. Puedes tener los dos, uno o ninguno.",
+          "El resumen semanal por WhatsApp se enciende y se apaga aparte, en [[Avisos por WhatsApp]], ahí mismo en [[Notificaciones]]. Si tienes los dos encendidos, lo de los lunes y los jueves te llega al teléfono, no por WhatsApp. El cierre del mes y los avisos de tu cuenta te siguen llegando por WhatsApp.",
       },
     ],
   },
