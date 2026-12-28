@@ -486,9 +486,10 @@ export default function PoliticaDePrivacidadPage() {
             dashboard v0.23.0 (MS-5, migrations 291 and 295): out of stock and running low,
             orders still to attend at 3 p.m., and the Monday and Thursday summary that used to
             go only by WhatsApp. Written by the Release session at the owner's order of that day
-            («Avisos de inventario al teléfono también entra»); the wording is put to him before
-            launch. What is stored for them is the business's own data (which product crossed
-            its number) and a per-device switch, nothing about a person. */}
+            («Avisos de inventario al teléfono también entra»); wording approved by him that same
+            day («Sí, apruebo el texto de la Política de privacidad»). What is stored for them is
+            the business's own data (which product crossed its number) and a per-device switch,
+            nothing about a person. */}
         <li>
           <strong>Avisos en este teléfono</strong>: si el Comercio los activa, le avisamos en su
           teléfono o computadora, aunque no tenga Sevenz abierto, de un pedido nuevo de su
@@ -774,7 +775,9 @@ export default function PoliticaDePrivacidadPage() {
             Max-Age one year, SameSite=Strict). Checked in the code that day: the two copies
             are deleted on sign-out (logout-dialog.tsx), and the cookie's value is not stored
             in any table (migration 294 only passes it along in the «changed» broadcast) nor
-            sent to Mixpanel or Clarity. If any of the three changes, this paragraph changes. */}
+            sent to Mixpanel or Clarity. If any of the three changes, this paragraph changes.
+            Wording approved by the owner on 2026-12-27 («Sí, apruebo el texto de la Política de
+            privacidad»). */}
         <li>
           <strong>
             Lo que la aplicación guarda en su teléfono o computadora para abrir más rápido:
