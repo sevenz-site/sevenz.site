@@ -354,8 +354,11 @@ export const TEMAS: Tema[] = [
         // on 2026-12-18: «Vender» opened the short sheet ending in «Guardar y vender», and
         // «Crear producto» the full flow with the code already in its field. From Catálogo
         // (v0.15.0) there is only «Crear producto»; that screen was not scanned on this run.
+        // v0.23.0 (dashboard d7122c11): the sheet opens with the code, the name and the price, and
+        // «Ver más» unfolds the rest. Seen by the owner on his phone in DEV on 2026-12-27: «Sale
+        // corta con Ver más». The picture shows the choice of door, not the sheet, so it stays.
         texto: "Si ningún producto tiene ese código, elige [[Vender]] o [[Crear producto]].",
-        pista: "[[Vender]] abre una hoja corta para crearlo y venderlo de una vez, con [[Guardar y vender]]. [[Crear producto]] abre el producto completo, con todos sus pasos y el código ya puesto. Si escaneas desde [[Catálogo]], solo sale [[Crear producto]].",
+        pista: "[[Vender]] abre una hoja corta para crearlo y venderlo de una vez, con [[Guardar y vender]]: trae el código, el nombre y el precio, y el resto está en [[Ver más]]. [[Crear producto]] abre el producto completo, con todos sus pasos y el código ya puesto. Si escaneas desde [[Catálogo]], solo sale [[Crear producto]].",
         imagen: "escanear-codigos-de-barras/6",
       },
       {
