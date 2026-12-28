@@ -131,8 +131,12 @@ export const TEMAS: Tema[] = [
         imagen: "registrar-un-fiado/9",
       },
       {
-        texto: "En [[Monto]] escribe lo que te entrega ahora. Si no te entrega nada, déjalo en blanco.",
-        pista: "Lo que no pague ahora es lo que queda fiado. Si te entrega algo, debajo sale [[Método de pago]] para que digas cómo te lo dio.",
+        // v0.23.0 (dashboard 9f48573d, owner's request of 2026-12-27): with «Fiado o crédito»
+        // chosen the field reads «Abono»; it said «Monto» until then. Typing the whole total
+        // lights «De contado» and the label goes back to «Monto»: both read off the dev screen on
+        // 2026-12-27. Pictures 9 to 11 re-taken that day.
+        texto: "En [[Abono]] escribe lo que te entrega ahora. Si no te entrega nada, déjalo en blanco.",
+        pista: "Lo que no pague ahora es lo que queda fiado. Si te entrega algo, debajo sale [[Método de pago]] para que digas cómo te lo dio. Si escribes el total completo, la venta pasa a [[De contado]].",
         imagen: "registrar-un-fiado/10",
       },
       {
@@ -1071,9 +1075,13 @@ export const TEMAS: Tema[] = [
         // v0.20.0: «Agregar producto» became «Crear», in the header of the product step, and
         // the cart line's «Editar» moved into its three-dot menu as «Editar producto». Both
         // opened on the release server on 2026-12-18 («Registrar producto» and «Editar producto»).
+        // v0.23.0 (dashboard d7122c11, owner's request of 2026-12-27): the sheet opens short, with
+        // the name and the sale price only, and «Ver más» at its bottom unfolds the rest. A folded
+        // field that blocks the save is named over the button («Revisa … en Ver más.»). Read off
+        // the dev screen on 2026-12-27; editing opens folded too. A note, so no picture.
         titulo: "Puedes crearlo a mitad de una venta",
         texto:
-          "Si el cliente se lleva algo que no tenías cargado, en la venta pulsa [[Crear]], arriba a la derecha, y lo creas ahí mismo. Si te equivocaste en el nombre o en el precio, en el carrito abre los tres puntos de ese producto, elige [[Editar producto]] y lo corriges.",
+          "Si el cliente se lleva algo que no tenías cargado, en la venta pulsa [[Crear]], arriba a la derecha, y lo creas ahí mismo. La hoja trae solo el nombre y el precio; el costo, las unidades, el inventario, la foto y la descripción están abajo, en [[Ver más]]. Si algo de ahí impide guardarlo, la app te lo dice sobre el botón. Si te equivocaste en el nombre o en el precio, en el carrito abre los tres puntos de ese producto, elige [[Editar producto]] y lo corriges.",
       },
       {
         // v0.14.0 (owner's request of 2026-11-26): «Editar» on any product, from the cart line and
@@ -1083,7 +1091,7 @@ export const TEMAS: Tema[] = [
         texto:
           // v0.20.0: on the cart line it is «Editar producto», inside the three-dot menu; the
           // product's sheet («Ver producto», or a tap on the line) still has «Editar».
-          "En la venta, en el carrito, abre los tres puntos de un producto y elige [[Editar producto]]. También está [[Editar]] en la ficha del producto, que se abre con [[Ver producto]]. Ahí cambias lo básico: nombre, costo, precio, foto, descripción y si se publica. El inventario, el precio al mayor y el resto se editan en [[Catálogo]].",
+          "En la venta, en el carrito, abre los tres puntos de un producto y elige [[Editar producto]]. También está [[Editar]] en la ficha del producto, que se abre con [[Ver producto]]. Ahí cambias lo básico: nombre, costo, precio, foto, descripción y si se publica. El nombre y el precio salen a la vista; lo demás, en [[Ver más]]. El inventario, el precio al mayor y el resto se editan en [[Catálogo]].",
       },
       // The duplicate-name warning (CT-178, v0.8.0). A note and not a step: it only comes
       // up when the name is already in the catalogue. No picture for the same reason.
@@ -1747,6 +1755,11 @@ export const TEMAS: Tema[] = [
     // layaway's fields are on «3/4 Registrar pago», its button reads «Continuar» (it was
     // «Apartar») and the screen that summed up the first payment is gone, so the topic went
     // from 13 steps to 12. Labels read again off the release's screens that day.
+    //
+    // v0.23.0 (dashboard d7122c11 and 9f48573d, owner's requests of 2026-12-27): the layaway pays
+    // like a cash sale or a fiado. The «Detalles de pago» heading and the «Total en …» cards are
+    // gone, the footer carries «Total» and «Paga ahora» over «Continuar», and «Abono inicial
+    // (opcional)» reads «Abono inicial». Pictures 2 to 9 re-taken on the dev screen that day.
     slug: "apartar-un-producto",
     numero: 23,
     grupo: "ocasional",
@@ -1768,8 +1781,8 @@ export const TEMAS: Tema[] = [
         imagen: "apartar-un-producto/2",
       },
       {
-        texto: "Si te deja algo hoy, escríbelo en [[Abono inicial (opcional)]] y elige la moneda en que te lo da.",
-        pista: "Si no abona hoy, déjalo vacío. Si abona, elige también el [[Método de pago]]. Debajo, en [[Equivalencia]], ves lo que queda guardado y qué parte del total es.",
+        texto: "Si te deja algo hoy, escríbelo en [[Abono inicial]] y elige la moneda en que te lo da.",
+        pista: "Si no abona hoy, déjalo vacío. Si abona, elige también el [[Método de pago]]. Debajo, en [[Equivalencia]], ves lo que queda guardado y qué parte del total es; abajo, en [[Paga ahora]], lo mismo junto al total.",
         imagen: "apartar-un-producto/3",
       },
       {
