@@ -2284,7 +2284,7 @@ export const TEMAS: Tema[] = [
         imagen: "ver-las-facturas-de-tus-proveedores/2",
       },
       {
-        texto: "Arriba están sus datos: RIF, teléfono, dirección. Debajo, en [[Facturas]], toca la que quieres ver.",
+        texto: "Arriba están sus datos: RIF o NIT, teléfono, dirección. Debajo, en [[Facturas]], toca la que quieres ver.",
         imagen: "ver-las-facturas-de-tus-proveedores/3",
       },
       {
