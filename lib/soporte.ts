@@ -131,8 +131,12 @@ export const TEMAS: Tema[] = [
         imagen: "registrar-un-fiado/9",
       },
       {
-        texto: "En [[Monto]] escribe lo que te entrega ahora. Si no te entrega nada, déjalo en blanco.",
-        pista: "Lo que no pague ahora es lo que queda fiado. Si te entrega algo, debajo sale [[Método de pago]] para que digas cómo te lo dio.",
+        // v0.23.0 (dashboard 9f48573d, owner's request of 2026-12-27): with «Fiado o crédito»
+        // chosen the field reads «Abono»; it said «Monto» until then. Typing the whole total
+        // lights «De contado» and the label goes back to «Monto»: both read off the dev screen on
+        // 2026-12-27. Pictures 9 to 11 re-taken that day.
+        texto: "En [[Abono]] escribe lo que te entrega ahora. Si no te entrega nada, déjalo en blanco.",
+        pista: "Lo que no pague ahora es lo que queda fiado. Si te entrega algo, debajo sale [[Método de pago]] para que digas cómo te lo dio. Si escribes el total completo, la venta pasa a [[De contado]].",
         imagen: "registrar-un-fiado/10",
       },
       {
@@ -350,8 +354,11 @@ export const TEMAS: Tema[] = [
         // on 2026-12-18: «Vender» opened the short sheet ending in «Guardar y vender», and
         // «Crear producto» the full flow with the code already in its field. From Catálogo
         // (v0.15.0) there is only «Crear producto»; that screen was not scanned on this run.
+        // v0.23.0 (dashboard d7122c11): the sheet opens with the code, the name and the price, and
+        // «Ver más» unfolds the rest. Seen by the owner on his phone in DEV on 2026-12-27: «Sale
+        // corta con Ver más». The picture shows the choice of door, not the sheet, so it stays.
         texto: "Si ningún producto tiene ese código, elige [[Vender]] o [[Crear producto]].",
-        pista: "[[Vender]] abre una hoja corta para crearlo y venderlo de una vez, con [[Guardar y vender]]. [[Crear producto]] abre el producto completo, con todos sus pasos y el código ya puesto. Si escaneas desde [[Catálogo]], solo sale [[Crear producto]].",
+        pista: "[[Vender]] abre una hoja corta para crearlo y venderlo de una vez, con [[Guardar y vender]]: trae el código, el nombre y el precio, y el resto está en [[Ver más]]. [[Crear producto]] abre el producto completo, con todos sus pasos y el código ya puesto. Si escaneas desde [[Catálogo]], solo sale [[Crear producto]].",
         imagen: "escanear-codigos-de-barras/6",
       },
       {
@@ -899,8 +906,8 @@ export const TEMAS: Tema[] = [
         // purpose: no notice existed. CT-162 (migration 183) made it true:
         // the bell warns once a day while a product stays at or under it,
         // and separately when it hits 0. A threshold of 0 turns them off.
-        texto: "Con [[Avísame cuando queden]] decides desde cuántas unidades te avisa la campana de que un producto se está agotando.",
-        pista: "Te avisa una vez al día mientras siga así, y aparte cuando se agota. Si pones 0, no te avisa.",
+        texto: "Con [[Avísame cuando queden]] decides desde cuántas unidades te avisa Sevenz de que un producto se está agotando.",
+        pista: "La campana te avisa una vez al día mientras siga así, y aparte cuando se agota. Si activaste los avisos en tu teléfono, ahí te llega cada vez que baja. Si pones 0, no te avisa.",
         imagen: "ver-tus-reportes/14",
       },
       {
@@ -1071,9 +1078,13 @@ export const TEMAS: Tema[] = [
         // v0.20.0: «Agregar producto» became «Crear», in the header of the product step, and
         // the cart line's «Editar» moved into its three-dot menu as «Editar producto». Both
         // opened on the release server on 2026-12-18 («Registrar producto» and «Editar producto»).
+        // v0.23.0 (dashboard d7122c11, owner's request of 2026-12-27): the sheet opens short, with
+        // the name and the sale price only, and «Ver más» at its bottom unfolds the rest. A folded
+        // field that blocks the save is named over the button («Revisa … en Ver más.»). Read off
+        // the dev screen on 2026-12-27; editing opens folded too. A note, so no picture.
         titulo: "Puedes crearlo a mitad de una venta",
         texto:
-          "Si el cliente se lleva algo que no tenías cargado, en la venta pulsa [[Crear]], arriba a la derecha, y lo creas ahí mismo. Si te equivocaste en el nombre o en el precio, en el carrito abre los tres puntos de ese producto, elige [[Editar producto]] y lo corriges.",
+          "Si el cliente se lleva algo que no tenías cargado, en la venta pulsa [[Crear]], arriba a la derecha, y lo creas ahí mismo. La hoja trae solo el nombre y el precio; el costo, las unidades, el inventario, la foto y la descripción están abajo, en [[Ver más]]. Si algo de ahí impide guardarlo, la app te lo dice sobre el botón. Si te equivocaste en el nombre o en el precio, en el carrito abre los tres puntos de ese producto, elige [[Editar producto]] y lo corriges.",
       },
       {
         // v0.14.0 (owner's request of 2026-11-26): «Editar» on any product, from the cart line and
@@ -1083,7 +1094,7 @@ export const TEMAS: Tema[] = [
         texto:
           // v0.20.0: on the cart line it is «Editar producto», inside the three-dot menu; the
           // product's sheet («Ver producto», or a tap on the line) still has «Editar».
-          "En la venta, en el carrito, abre los tres puntos de un producto y elige [[Editar producto]]. También está [[Editar]] en la ficha del producto, que se abre con [[Ver producto]]. Ahí cambias lo básico: nombre, costo, precio, foto, descripción y si se publica. El inventario, el precio al mayor y el resto se editan en [[Catálogo]].",
+          "En la venta, en el carrito, abre los tres puntos de un producto y elige [[Editar producto]]. También está [[Editar]] en la ficha del producto, que se abre con [[Ver producto]]. Ahí cambias lo básico: nombre, costo, precio, foto, descripción y si se publica. El nombre y el precio salen a la vista; lo demás, en [[Ver más]]. El inventario, el precio al mayor y el resto se editan en [[Catálogo]].",
       },
       // The duplicate-name warning (CT-178, v0.8.0). A note and not a step: it only comes
       // up when the name is already in the catalogue. No picture for the same reason.
@@ -1428,7 +1439,7 @@ export const TEMAS: Tema[] = [
         // the Monday message holds depends on the account (with nothing to collect it is still
         // the old collections summary, owner's decision of that day), so it names no content.
         texto: "En [[Notificaciones]] decides si recibes por WhatsApp el resumen semanal de tu negocio y los avisos de tu cuenta.",
-        pista: "Llega los lunes y, si hay algo que atender, también los jueves. Lo apagas aquí mismo cuando quieras.",
+        pista: "Llega los lunes y, si hay algo que atender, también los jueves. Si activaste los avisos en tu teléfono, te llega ahí en lugar de por WhatsApp. Lo apagas aquí mismo cuando quieras.",
         imagen: "mi-negocio/7",
       },
       {
@@ -1747,6 +1758,11 @@ export const TEMAS: Tema[] = [
     // layaway's fields are on «3/4 Registrar pago», its button reads «Continuar» (it was
     // «Apartar») and the screen that summed up the first payment is gone, so the topic went
     // from 13 steps to 12. Labels read again off the release's screens that day.
+    //
+    // v0.23.0 (dashboard d7122c11 and 9f48573d, owner's requests of 2026-12-27): the layaway pays
+    // like a cash sale or a fiado. The «Detalles de pago» heading and the «Total en …» cards are
+    // gone, the footer carries «Total» and «Paga ahora» over «Continuar», and «Abono inicial
+    // (opcional)» reads «Abono inicial». Pictures 2 to 9 re-taken on the dev screen that day.
     slug: "apartar-un-producto",
     numero: 23,
     grupo: "ocasional",
@@ -1768,8 +1784,8 @@ export const TEMAS: Tema[] = [
         imagen: "apartar-un-producto/2",
       },
       {
-        texto: "Si te deja algo hoy, escríbelo en [[Abono inicial (opcional)]] y elige la moneda en que te lo da.",
-        pista: "Si no abona hoy, déjalo vacío. Si abona, elige también el [[Método de pago]]. Debajo, en [[Equivalencia]], ves lo que queda guardado y qué parte del total es.",
+        texto: "Si te deja algo hoy, escríbelo en [[Abono inicial]] y elige la moneda en que te lo da.",
+        pista: "Si no abona hoy, déjalo vacío. Si abona, elige también el [[Método de pago]]. Debajo, en [[Equivalencia]], ves lo que queda guardado y qué parte del total es; abajo, en [[Paga ahora]], lo mismo junto al total.",
         imagen: "apartar-un-producto/3",
       },
       {
@@ -1998,9 +2014,9 @@ export const TEMAS: Tema[] = [
     grupo: "una-vez",
     titulo: "Avisos en tu teléfono",
     resumen:
-      "Sevenz te avisa en el teléfono aunque no tengas la app abierta: cuando entra un pedido, cada mañana lo que tienes por cobrar y, por la tarde, cómo cerró tu día.",
+      "Sevenz te avisa en el teléfono aunque no tengas la app abierta: cuando entra un pedido, cuando un producto se está agotando, cada mañana lo que tienes por cobrar y, por la tarde, cómo cerró tu día.",
     descripcion:
-      "Cómo activar en Sevenz los avisos en tu teléfono: pedidos nuevos, resumen de la mañana y cierre del día, de la semana y del mes. Qué hacer si están bloqueados o si usas iPhone.",
+      "Cómo activar en Sevenz los avisos en tu teléfono: pedidos nuevos, productos por agotarse, resumen de la mañana y cierre del día, de la semana y del mes. Qué hacer si están bloqueados o si usas iPhone.",
     pasos: [
       {
         texto: "Al abrir Sevenz, en [[Inicio]], sale [[Recibe avisos en este teléfono]]. Pulsa [[Activar]].",
@@ -2019,8 +2035,21 @@ export const TEMAS: Tema[] = [
       },
       {
         texto: "Usa el interruptor [[Avisos en este teléfono]].",
-        pista: "Vale solo para el aparato que tienes en la mano: cada teléfono o computadora se activa por separado. Es un solo interruptor para todos los avisos.",
+        pista: "Vale solo para el aparato que tienes en la mano: cada teléfono o computadora se activa por separado. Si lo apagas, a ese aparato no le llega ninguno.",
         imagen: "avisos-en-tu-telefono/3",
+      },
+      {
+        // Dashboard migrations 291 and 295 (MS-5): the stock notices and their own switch, drawn
+        // only while the device's switch is on. Picture taken on dev.sevenz.site on 2026-12-27
+        // by `dashboard/scripts/ayuda/raw/avisos-inventario-1227-capturas.mjs ayuda`.
+        texto: "Debajo sale [[Avisos de inventario]]. Con él decides si ese teléfono te avisa de los productos que se están agotando.",
+        pista: "Viene encendido y solo sale con [[Avisos en este teléfono]] activado. Si lo apagas, los demás avisos te siguen llegando.",
+        imagen: "avisos-en-tu-telefono/4",
+      },
+      {
+        texto: "Para elegir desde cuántas unidades te avisa, entra a [[Reportes]], toca [[Inventario]] y cambia [[Avísame cuando queden]].",
+        pista: "Si pones 5, te avisa cuando quedan 5 y cada vez que baja más, hasta que se agota. Si pones 0, no te llega ningún aviso de inventario.",
+        imagen: "ver-tus-reportes/14",
       },
     ],
     notas: [
@@ -2029,12 +2058,12 @@ export const TEMAS: Tema[] = [
         // business's own clock.
         titulo: "Qué avisos llegan, y cuándo",
         texto:
-          "Un pedido nuevo de tu catálogo, al momento. El resumen de la mañana, entre las 7 y las 9, con lo que tienes por cobrar, los clientes con el plazo vencido y los pedidos por atender. Y por la tarde, uno solo: el cierre del día a las 5, el viernes el cierre de la semana a las 5:30, y el último día del mes el cierre del mes a las 7 de la noche. Además te avisa cuando un recibo o un aviso de WhatsApp no le llegó a tu cliente.",
+          "Un pedido nuevo de tu catálogo, al momento. Un producto que se está agotando o que se agotó, también al momento: uno por producto, cada vez que baja. A las 3 de la tarde, los pedidos que siguen sin atender. El resumen de la mañana, entre las 7 y las 9, con lo que tienes por cobrar, los clientes con el plazo vencido y los pedidos por atender. Y por la tarde, uno solo: el cierre del día a las 5, el viernes el cierre de la semana a las 5:30, y el último día del mes el cierre del mes a las 7 de la noche. Además te avisa cuando un recibo o un aviso de WhatsApp no le llegó a tu cliente.",
       },
       {
         titulo: "Al tocar un aviso, se abre lo que nombra",
         texto:
-          "El del pedido abre ese pedido. El resumen de la mañana abre [[Inicio]]. Los cierres abren su tarjeta en [[Reportes]]. El de un aviso que no llegó abre [[Notificaciones]]. Y [[Hoy no registraste ventas]] abre una venta nueva.",
+          "El del pedido abre ese pedido, y el de los pedidos sin atender, la lista. El de un producto abre su ficha. El resumen de la mañana abre [[Inicio]], y el de los lunes y los jueves abre [[Reportes]] cuando habla de lo que te deben, de tus ventas o de tus productos. Los cierres abren su tarjeta en [[Reportes]]. El de un aviso que no llegó abre [[Notificaciones]]. Y [[Hoy no registraste ventas]] abre una venta nueva.",
       },
       {
         // morning-summary.ts and closes.ts: nothing is sent with every figure at zero, the
@@ -2042,7 +2071,7 @@ export const TEMAS: Tema[] = [
         // with no sale sends «Hoy no registraste ventas» instead of the close.
         titulo: "No todos los días llegan todos",
         texto:
-          "Si no tienes nada por cobrar ni pedidos por atender, esa mañana no llega el resumen. Los lunes y los jueves, si ese día te llega el resumen por WhatsApp, el de la mañana no se repite en el teléfono. Y si llevas más de una semana sin registrar nada, llegan menos avisos. De lunes a miércoles, si a las 5 no has registrado ventas, el aviso es [[Hoy no registraste ventas]], para que no se te pase anotarlas.",
+          "Si no tienes nada por cobrar ni pedidos por atender, esa mañana no llega el resumen. Los lunes y los jueves, si ese día te tocaba el resumen por WhatsApp, te llega en el teléfono en su lugar, con las mismas cifras. Y si llevas más de una semana sin registrar nada, llegan menos avisos. De lunes a miércoles, si a las 5 no has registrado ventas, el aviso es [[Hoy no registraste ventas]], para que no se te pase anotarlas.",
       },
       {
         // push-settings.tsx and push-prompt-dialog.tsx, the two texts for a blocked permission.
@@ -2059,7 +2088,7 @@ export const TEMAS: Tema[] = [
       {
         titulo: "No son los avisos de WhatsApp",
         texto:
-          "El resumen semanal por WhatsApp se enciende y se apaga aparte, en [[Avisos por WhatsApp]], ahí mismo en [[Notificaciones]]. Puedes tener los dos, uno o ninguno.",
+          "El resumen semanal por WhatsApp se enciende y se apaga aparte, en [[Avisos por WhatsApp]], ahí mismo en [[Notificaciones]]. Si tienes los dos encendidos, lo de los lunes y los jueves te llega al teléfono, no por WhatsApp. El cierre del mes y los avisos de tu cuenta te siguen llegando por WhatsApp.",
       },
     ],
   },
@@ -2067,6 +2096,7 @@ export const TEMAS: Tema[] = [
     // New on 2026-12-19 (dashboard CT-195). Captures by `dashboard/scripts/ayuda/temas/producto-foto.mjs`
     // with an invented invoice read by the real AI, in a test business of dev. Labels read off that
     // screen. The warning for an invoice added before, and the «Revisar» line, were seen the same day.
+    // Steps 5 and 6 (currency and packs) and all ten captures are from 2026-12-27 (dashboard CT-198).
     slug: "crear-productos-con-una-foto",
     numero: 27,
     grupo: "ocasional",
@@ -2089,23 +2119,33 @@ export const TEMAS: Tema[] = [
         imagen: "crear-productos-con-una-foto/4",
       },
       {
-        texto: "Si el producto es nuevo, dice [[Por crear]]. Pulsa [[Crear este producto]].",
+        texto: "Si es una factura, elige arriba en qué moneda guardas sus costos: [[Bolívares]], [[Dólares]] o [[Euros]].",
+        pista: "Debajo dice el cambio que se usa. Si la factura trae su total en bolívares y en dólares, sale de ahí. Si no, es la tasa BCV del día de la factura. En Colombia no sale: los costos van en pesos.",
         imagen: "crear-productos-con-una-foto/5",
+      },
+      {
+        texto: "Si un producto vino en bulto, elige [[Por unidad]] o [[Por bulto]]. Si vino en saco, [[Por saco]] o [[Por kilo]].",
+        pista: "Debajo dice cuánto entra y a qué costo, por ejemplo 24 unidades a $1,10 cada una. Si el bulto no trae esa cantidad, corrígela en [[Unidades por bulto]].",
+        imagen: "crear-productos-con-una-foto/6",
+      },
+      {
+        texto: "Si el producto es nuevo, dice [[Por crear]]. Pulsa [[Crear este producto]].",
+        imagen: "crear-productos-con-una-foto/7",
       },
       {
         texto: "Se abre el producto con lo que se leyó. Revísalo, sigue con [[Continuar]] y al final pulsa [[Crear producto]].",
         pista: "El precio ya viene calculado con 30 % de ganancia sobre el costo. Si quieres otro, cámbialo en el paso [[2/4 Precio]].",
-        imagen: "crear-productos-con-una-foto/6",
+        imagen: "crear-productos-con-una-foto/8",
       },
       {
-        texto: "Si ya lo tienes, dice [[¿Ya lo tienes?]]. Pulsa el botón de sumar, por ejemplo [[Sumar 20 al inventario]], y la cantidad de la factura se suma a la que había.",
-        pista: "Si en realidad es otro, pulsa [[Es otro producto: crearlo]].",
-        imagen: "crear-productos-con-una-foto/7",
+        texto: "Si ya lo tienes, dice [[¿Ya lo tienes?]]. Pulsa el botón de sumar, por ejemplo [[Sumar 40 al inventario]], y lo que entra se suma a lo que había.",
+        pista: "Encima del botón ves cómo quedan el costo y el precio. Si en realidad es otro, pulsa [[Es otro producto: crearlo]].",
+        imagen: "crear-productos-con-una-foto/9",
       },
       {
         texto: "Los que terminas quedan en verde. Sigue con el resto.",
         pista: "Si quieres corregir uno que ya creaste o sumaste, pulsa [[Editar producto]]. Al terminar vuelves a esta lista.",
-        imagen: "crear-productos-con-una-foto/8",
+        imagen: "crear-productos-con-una-foto/10",
       },
     ],
     notas: [
@@ -2116,15 +2156,22 @@ export const TEMAS: Tema[] = [
         cuidado: true,
       },
       {
+        titulo: "Si te avisa de la tasa BCV",
+        texto:
+          "Sale cuando el cambio de la factura está lejos de la tasa BCV de ese día. Puede ser que tu proveedor cobre a otra tasa, o que un número se haya leído mal. Compara el total con el papel antes de seguir.",
+      },
+      {
         titulo: "Si subes la misma factura dos veces",
         texto:
           "La app te avisa qué día ya sumaste ese inventario, y el botón pasa a decir «de todos modos». Si lo pulsas, se cuenta dos veces.",
         cuidado: true,
       },
       {
-        titulo: "El costo no cambia al sumar",
+        // Until 2026-12-27 it said the cost did not change (dashboard CT-194, migration 299).
+        titulo: "Al sumar, el producto toma el costo de la factura",
         texto:
-          "Al sumar al inventario cambia la cantidad, no el costo. Si tu proveedor te subió el precio, corrige el costo en la ficha del producto.",
+          "Si el costo subió y el producto tiene un margen guardado, el precio sube con ese margen. Por ejemplo, un café que costaba $5 y ahora cuesta $6, con 30 % de margen, pasa de $6,50 a $7,80. Si el costo bajó, el precio se queda igual. También se queda igual el precio que escribiste a mano: la app te lo dice, y te avisa si queda por debajo del costo. Una factura anterior a tu última compra no cambia ni el costo ni el precio.",
+        cuidado: true,
       },
       {
         titulo: "Termina antes de cerrar la página",
@@ -2239,7 +2286,12 @@ export const TEMAS: Tema[] = [
         imagen: "ver-las-facturas-de-tus-proveedores/2",
       },
       {
-        texto: "Arriba están sus datos: RIF, teléfono, dirección. Debajo, en [[Facturas]], toca la que quieres ver.",
+        texto: "Arriba están sus datos: RIF o NIT, teléfono, dirección. En [[Costos de sus productos]], toca un producto para ver a cuánto te lo vendió en cada factura.",
+        pista: "En rojo sale cuánto subió desde la compra anterior, y en verde cuánto bajó. Un producto aparece aquí cuando lo creas o lo sumas desde una factura.",
+        imagen: "ver-las-facturas-de-tus-proveedores/10",
+      },
+      {
+        texto: "Más abajo, en [[Facturas]], toca la que quieres ver.",
         imagen: "ver-las-facturas-de-tus-proveedores/3",
       },
       {
@@ -2283,6 +2335,11 @@ export const TEMAS: Tema[] = [
         texto:
           "Se guarda todo lo que tiene impreso, también el nombre de quien compra y los números de la tarjeta, si el papel los trae. Solo la ves tú, y quien de tu equipo tenga permiso de ver tus proveedores: no sale en ningún enlace que compartas.",
         cuidado: true,
+      },
+      {
+        titulo: "También en cada producto",
+        texto:
+          "En la ficha del producto, [[Compras]] enseña todas las facturas con las que lo compraste, de cualquier proveedor: la fecha, la cantidad, el costo y cuánto cambió. Toca una para abrir la factura. Una compra que se sumó sin costo no aparece.",
       },
       {
         titulo: "Para reclamar una garantía",
