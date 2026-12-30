@@ -74,6 +74,7 @@ export const CAPTURAS: Record<string, [number, number]> = {
   "crear-productos-con-una-foto/8": [560, 1213],
   "crear-productos-con-una-foto/9": [560, 777],
   "crear-productos-con-una-foto/10": [560, 657],
+  "crear-productos-con-una-foto/11": [560, 657],
   "crear-un-producto/1": [560, 657],
   "crear-un-producto/2": [560, 657],
   "crear-un-producto/3": [560, 657],

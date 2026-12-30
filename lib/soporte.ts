@@ -2168,6 +2168,11 @@ export const TEMAS: Tema[] = [
         pista: "Si quieres corregir uno que ya creaste o sumaste, pulsa [[Editar producto]]. Al terminar vuelves a esta lista.",
         imagen: "crear-productos-con-una-foto/10",
       },
+      {
+        texto: "Cuando termines, pulsa [[Finalizar]]: vuelves al Catálogo con tus productos.",
+        pista: "Si te falta alguno por crear o sumar, te pregunta antes de salir. Los que no creaste ni sumaste no entran en tu catálogo ni en tu inventario.",
+        imagen: "crear-productos-con-una-foto/11",
+      },
     ],
     notas: [
       {
